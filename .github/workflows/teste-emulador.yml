@@ -10,7 +10,8 @@ on:
       - 'android/**'
       - 'pubspec.yaml'
       - 'assets/**'
-      - 'tool/teste_emulador.sh'
+      - 'tool/teste*.sh'
+      - 'tool/teste*.yaml'
 
 permissions:
   contents: read
@@ -40,43 +41,43 @@ jobs:
             printf 'dependency_overrides:\n  in_app_review:\n    path: packages/in_app_review_stub\n' > pubspec_overrides.yaml
           fi
       - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - name: Compilar APK release offline
         run: flutter build apk --release --flavor offline
-      - name: Conferir ícone e nome no APK
-        run: |
-          APK=build/app/outputs/flutter-apk/app-offline-release.apk
-          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -1)
-          "$AAPT" dump badging "$APK" | grep -E "package:|application-label:|application:" | tee badging.txt
-          grep -q "application-label:'Comanda Eletrônica Grátis'" badging.txt
-          grep -qE "application: label='Comanda Eletrônica Grátis' icon='[^']+'" badging.txt
       - name: Ligar KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Instalar, abrir e testar no emulador
+      - name: Dez testes no emulador
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: bash tool/teste_emulador.sh
+          script: |
+            mkdir -p screenshots
+            APK=build/app/outputs/flutter-apk/app-offline-release.apk PACOTE=br.com.imperiodigital.comandarapida NOME='Comanda Eletrônica Grátis' bash tool/teste1-abre-instala.sh
+            curl -Ls "https://get.maestro.mobile.dev" | bash
+            export PATH="$PATH:$HOME/.maestro/bin"
+            maestro test tool/teste2-telas.yaml
+            PACOTE=br.com.imperiodigital.comandarapida bash tool/teste3-tema-reabrir.sh
+            PACOTE=br.com.imperiodigital.comandarapida bash tool/teste4-celular-fraco.sh
+            PACOTE=br.com.imperiodigital.comandarapida bash tool/teste5-tela-pequena-letra-grande.sh
+            PACOTE=br.com.imperiodigital.comandarapida bash tool/teste6-sem-internet.sh
+            maestro test tool/teste7-salvar-e-conferir.yaml
+            APK=build/app/outputs/flutter-apk/app-offline-release.apk PACOTE=br.com.imperiodigital.comandarapida PERMISSOES_PERMITIDAS='CAMERA ACCESS_FINE_LOCATION READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE' bash tool/teste8-permissoes.sh
+            APK=build/app/outputs/flutter-apk/app-offline-release.apk PACOTE=br.com.imperiodigital.comandarapida bash tool/teste9-abertura-e-tamanho.sh
+            APK=build/app/outputs/flutter-apk/app-offline-release.apk PACOTE=br.com.imperiodigital.comandarapida bash tool/teste10-atualiza-e-volta.sh
+            echo "DEZ-TESTES-OK" | tee resultado.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: prova-teste-emulador
           path: |
+            screenshots/**
             badging.txt
-            launcher.txt
-            pid.txt
-            resumed.txt
-            textos-inicial.txt
-            traducao.txt
-            ui-inicial.xml
-            ui-escuro.xml
-            tela-inicial-claro.png
-            tela-inicial-escuro.png
-            crash.txt
+            permissoes.txt
             resultado.txt
           if-no-files-found: ignore
