@@ -11,10 +11,16 @@ test -s pid.txt || exit 13
 adb shell dumpsys activity activities > activities.txt
 grep -m2 -E "topResumedActivity|mResumedActivity" activities.txt | tee resumed.txt
 grep -q "$PKG" resumed.txt || exit 14
+# Espera a tela inicial carregar de verdade (dump vazio = ainda abrindo).
+for i in $(seq 1 12); do
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml ui-inicial.xml >/dev/null 2>&1
+  grep -o 'text="[^"]*"' ui-inicial.xml | sort -u > textos-inicial.txt
+  grep -q "Comanda Eletrônica Grátis" textos-inicial.txt && break
+  sleep 5
+done
+cat textos-inicial.txt
 adb exec-out screencap -p > tela-inicial-claro.png
-adb shell uiautomator dump /sdcard/ui.xml
-adb pull /sdcard/ui.xml ui-inicial.xml
-grep -o 'text="[^"]*"' ui-inicial.xml | sort -u | tee textos-inicial.txt
 # Tradução pt-BR: a tela inicial não pode mostrar os textos antigos em inglês.
 if grep -qiE 'Welcome to Open POS|How do you want to start|Set up my shop|Try a sample shop' textos-inicial.txt; then
   echo "TELA INICIAL AINDA EM INGLES" | tee traducao.txt

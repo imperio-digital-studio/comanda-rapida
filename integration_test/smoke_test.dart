@@ -19,6 +19,8 @@
 //      sale", "Hold and reopen a ticket" and "Close the day" from Learn.
 // The guides are followed, not scripted: [followDot] taps whatever control
 // the orange dot is on until the end card shows.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -41,7 +43,7 @@ void main() {
     final sw = Stopwatch()..start();
     void step(String s) => debugPrint('STEP $s @ ${sw.elapsed.inSeconds}s');
 
-    app.main();
+    unawaited(app.main());
     await settle(t, 1000);
 
     // ── A. Onboarding (a real shop, Guides on as suggested) ─────────────

@@ -175,9 +175,6 @@ String buildShiftSummary(
   return out.join('\n');
 }
 
-String _title(String s) =>
-    s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
-
 String _row(String label, String value, int columns) {
   // A value wider than the paper is cut with a "~" rather than wrapped.
   if (value.length > columns) value = '${value.substring(0, columns - 1)}~';

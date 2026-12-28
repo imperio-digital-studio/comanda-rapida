@@ -67,7 +67,7 @@ class ApoiarSection extends StatelessWidget {
 /// Desenha [data] como QR Code, com a margem branca que o padrão pede.
 /// O desenho é feito no próprio aparelho: funciona sem internet.
 class _QrCodeView extends StatelessWidget {
-  _QrCodeView({super.key, required this.data, this.size = 180})
+  _QrCodeView({required this.data, this.size = 180})
     : _image = QrImage(
         QrCode.fromData(data: data, errorCorrectLevel: QrErrorCorrectLevel.L),
       );

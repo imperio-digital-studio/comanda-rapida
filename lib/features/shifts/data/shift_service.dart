@@ -46,7 +46,6 @@ class GapInfo {
 String? gapMessage(GapInfo? gap) {
   if (gap == null || !gap.hasActivity) return null;
   final other = gap.refunds + gap.voids;
-  final total = gap.sales + other;
   final parts = [
     if (gap.sales > 0) gap.sales == 1 ? '1 venda' : '${gap.sales} vendas',
     if (other > 0) other == 1 ? '1 estorno ou cancelamento' : '$other estornos ou cancelamentos',

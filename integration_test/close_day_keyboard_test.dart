@@ -13,6 +13,8 @@
 // It prints "SHOT <name>" and then holds still for 4 s, so a script
 // watching the output can take a screenshot from outside
 // (xcrun simctl io <device> screenshot).
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +52,7 @@ void main() {
           'end card ${find.byKey(kOutcome).evaluate().isNotEmpty}');
     }
 
-    app.main();
+    unawaited(app.main());
     await settle(t, 1000);
     if (!mobile) {
       // A phone's size on the desktop, so the form does not fit.
