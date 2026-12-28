@@ -76,7 +76,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     return Scaffold(
       drawer: const PosDrawer(),
       appBar: AppBar(
-        title: const Text('Open POS'),
+        title: const Text('Comanda Rápida'),
         actions: [
           const _ClearCartButton(),
           // Cloud backup status (subscribed, iOS cloud build only).
@@ -104,7 +104,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   value: 'products',
                   child: ListTile(
                     leading: Icon(Icons.inventory_2_outlined),
-                    title: Text('Products'),
+                    title: Text('Produtos'),
                     contentPadding: EdgeInsets.zero,
                   ),
                 ),
@@ -112,7 +112,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   value: 'orders',
                   child: ListTile(
                     leading: Icon(Icons.receipt_long_outlined),
-                    title: Text('Orders'),
+                    title: Text('Pedidos'),
                     contentPadding: EdgeInsets.zero,
                   ),
                 ),
@@ -121,7 +121,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     value: 'customers',
                     child: ListTile(
                       leading: Icon(Icons.people_outline_rounded),
-                      title: Text('Customers'),
+                      title: Text('Clientes'),
                       contentPadding: EdgeInsets.zero,
                     ),
                   ),
@@ -131,7 +131,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     value: 'clear_cart',
                     child: ListTile(
                       leading: Icon(Icons.remove_shopping_cart_outlined),
-                      title: Text('Clear Cart'),
+                      title: Text('Limpar comanda'),
                       contentPadding: EdgeInsets.zero,
                     ),
                   ),
@@ -176,7 +176,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                         controller: _searchCtrl,
                         focusNode: _searchFocus,
                         decoration: InputDecoration(
-                          hintText: 'Search products...',
+                          hintText: 'Buscar produtos...',
                           prefixIcon:
                               const Icon(Icons.search_rounded, size: 20),
                           suffixIcon: filter.search.isNotEmpty
@@ -218,7 +218,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                             ? cs.onSurfaceVariant
                             : cs.primary,
                       ),
-                      tooltip: 'Sort',
+                      tooltip: 'Ordenar',
                       initialValue: filter.sortMode,
                       onSelected: filterN.setSortMode,
                       itemBuilder: (_) => const [
@@ -226,7 +226,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           value: PosSortMode.mostSold,
                           child: ListTile(
                             leading: Icon(Icons.trending_up_rounded),
-                            title: Text('Most sold'),
+                            title: Text('Mais vendidos'),
                             contentPadding: EdgeInsets.zero,
                           ),
                         ),
@@ -234,7 +234,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           value: PosSortMode.nameAZ,
                           child: ListTile(
                             leading: Icon(Icons.sort_by_alpha_rounded),
-                            title: Text('Name A → Z'),
+                            title: Text('Nome A → Z'),
                             contentPadding: EdgeInsets.zero,
                           ),
                         ),
@@ -242,7 +242,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           value: PosSortMode.nameZA,
                           child: ListTile(
                             leading: Icon(Icons.sort_by_alpha_rounded),
-                            title: Text('Name Z → A'),
+                            title: Text('Nome Z → A'),
                             contentPadding: EdgeInsets.zero,
                           ),
                         ),
@@ -250,7 +250,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           value: PosSortMode.priceLH,
                           child: ListTile(
                             leading: Icon(Icons.arrow_upward_rounded),
-                            title: Text('Price low → high'),
+                            title: Text('Preço menor → maior'),
                             contentPadding: EdgeInsets.zero,
                           ),
                         ),
@@ -258,7 +258,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           value: PosSortMode.priceHL,
                           child: ListTile(
                             leading: Icon(Icons.arrow_downward_rounded),
-                            title: Text('Price high → low'),
+                            title: Text('Preço maior → menor'),
                             contentPadding: EdgeInsets.zero,
                           ),
                         ),
@@ -268,7 +268,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                       icon: Icon(filter.isGrid
                           ? Icons.view_list_rounded
                           : Icons.grid_view_rounded),
-                      tooltip: filter.isGrid ? 'List view' : 'Grid view',
+                      tooltip: filter.isGrid ? 'Ver em lista' : 'Ver em grade',
                       onPressed: filterN.toggleView,
                     ),
                   ],
@@ -344,7 +344,7 @@ class _ClearCartButton extends ConsumerWidget {
     final cartEmpty = ref.watch(cartProvider.select((c) => c.isEmpty));
     return IconButton(
       icon: const Icon(Icons.remove_shopping_cart_rounded),
-      tooltip: 'Clear cart',
+      tooltip: 'Limpar comanda',
       onPressed: cartEmpty ? null : () => clearCartWithUndo(context, ref),
     );
   }
@@ -377,7 +377,7 @@ class _ProductArea extends ConsumerWidget {
             : _PosProductList(products: view.products);
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error: $e')),
+      error: (e, _) => Center(child: Text('Erro: $e')),
     );
   }
 }
@@ -478,7 +478,7 @@ class _CategoryRow extends StatelessWidget {
               onTap: onToggleFavoritesOnly,
             ),
             _Chip(
-              label: 'All',
+              label: 'Todos',
               selected: selected == null && !favoritesOnly,
               onTap: onSelectAll,
             ),
