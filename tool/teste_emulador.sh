@@ -15,7 +15,7 @@ grep -q "$PKG" resumed.txt || exit 14
 for i in $(seq 1 12); do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml ui-inicial.xml >/dev/null 2>&1
-  grep -o 'text="[^"]*"' ui-inicial.xml | sort -u > textos-inicial.txt
+  grep -oE '(text|content-desc)="[^"]*"' ui-inicial.xml | sort -u > textos-inicial.txt
   grep -q "Comanda Eletrônica Grátis" textos-inicial.txt && break
   sleep 5
 done
