@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.brandbuilder.openpos"
+        applicationId = "br.com.imperiodigital.comandarapida"
         // 26, not flutter.minSdkVersion (24): Star's StarXpand SDK requires
         // Android 8.0+.
         minSdk = 26
