@@ -5,6 +5,7 @@ import 'package:pos_app/core/providers/hive_provider.dart';
 
 import 'package:pos_app/features/sample_shop/presentation/try_sample_shop_tile.dart';
 import 'package:pos_app/features/settings/presentation/widgets/appearance_section.dart';
+import 'package:pos_app/features/settings/presentation/widgets/apoiar_section.dart';
 import 'package:pos_app/features/settings/presentation/widgets/backup_section.dart';
 import 'package:pos_app/features/settings/presentation/widgets/currency_section.dart';
 import 'package:pos_app/features/settings/presentation/widgets/danger_section.dart';
@@ -43,6 +44,8 @@ class SettingsScreen extends ConsumerWidget {
           ],
           const SettingsSectionHeader('Appearance'),
           const AppearanceSection(),
+          const SettingsSectionHeader('Apoiar o app'),
+          const ApoiarSection(),
           const SettingsSectionHeader('Hardware'),
           const PrinterSection(),
           const SettingsSectionHeader('Data Management'),
