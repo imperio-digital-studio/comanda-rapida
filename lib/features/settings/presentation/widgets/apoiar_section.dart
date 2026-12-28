@@ -69,10 +69,7 @@ class ApoiarSection extends StatelessWidget {
 class _QrCodeView extends StatelessWidget {
   _QrCodeView({super.key, required this.data, this.size = 180})
     : _image = QrImage(
-        QrCode(
-          payload: QrPayload.fromString(data),
-          errorCorrectLevel: QrErrorCorrectLevel.low,
-        ),
+        QrCode.fromData(data: data, errorCorrectLevel: QrErrorCorrectLevel.L),
       );
 
   final String data;
