@@ -76,6 +76,8 @@ jobs:
           name: prova-teste-emulador
           path: |
             screenshots/**
+            depois-terminar.png
+            tool/depois-terminar.png
             badging.txt
             permissoes.txt
             resultado.txt
