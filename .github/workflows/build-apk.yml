@@ -1,8 +1,13 @@
 name: Compilar APK (Comanda Rápida)
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Teste no emulador (Comanda Rápida)"]
+    types: [completed]
+    branches: [main]
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -46,11 +51,12 @@ jobs:
             build/app/outputs/flutter-apk/app-offline-release.apk
             build.log
           if-no-files-found: ignore
-      - name: Publicar APK na Release v1.0.0
-        if: success() && github.ref == 'refs/heads/main'
+      - name: Publicar APK na Release v1.0.1
+        if: success() && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp build/app/outputs/flutter-apk/app-offline-release.apk comanda-rapida-v1.0.0.apk
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "Comanda Rápida v1.0.0" --notes "App grátis de comanda e caixa offline para lanchonetes e pequenos restaurantes. Império Digital. Baixe o APK abaixo e instale no Android."
-          gh release upload v1.0.0 comanda-rapida-v1.0.0.apk --clobber
+          cp build/app/outputs/flutter-apk/app-offline-release.apk comanda-rapida-v1.0.1.apk
+          gh release view v1.0.1 >/dev/null 2>&1 || gh release create v1.0.1 --title "Comanda Rápida v1.0.1" --notes "App grátis de comanda e caixa offline para lanchonetes e pequenos restaurantes. Império Digital. Baixe o APK abaixo e instale no Android."
+          gh release upload v1.0.1 comanda-rapida-v1.0.1.apk --clobber
+
