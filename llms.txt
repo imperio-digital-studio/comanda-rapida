@@ -18,3 +18,5 @@
   CSV, backup em arquivo, tema claro/escuro/automático
 - Não faz: NFC-e/NF-e, pedido online, Pix integrado
 - Privacidade: dados só no aparelho, sem servidor, sem rastreamento
+
+Marca: © 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. Código aberto sob a licença do repositório, atribuições mantidas.
