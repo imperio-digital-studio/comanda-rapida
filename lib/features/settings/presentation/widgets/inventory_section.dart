@@ -18,8 +18,8 @@ class InventorySection extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: ListTile(
         leading: const Icon(Icons.inventory_2_outlined),
-        title: const Text('Low Stock Threshold'),
-        subtitle: Text('Alert when stock is at or below $threshold units'),
+        title: const Text('Limite de estoque baixo'),
+        subtitle: Text('Avisar quando o estoque estiver em $threshold unidades ou abaixo'),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => _editThreshold(context, ref, threshold),
       ),
@@ -61,7 +61,7 @@ class _LowStockSheetState extends ConsumerState<_LowStockSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Low Stock Threshold',
+          Text('Limite de estoque baixo',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 20),
           TextField(
@@ -69,9 +69,9 @@ class _LowStockSheetState extends ConsumerState<_LowStockSheet> {
             autofocus: true,
             keyboardType: TextInputType.number,
             decoration: const InputDecoration(
-              labelText: 'Threshold (units)',
+              labelText: 'Limite (unidades)',
               helperText:
-                  'Products at or below this quantity show a low-stock badge',
+                  'Produtos nesta quantidade ou abaixo mostram aviso de estoque baixo',
               border: OutlineInputBorder(),
             ),
           ),
@@ -93,7 +93,7 @@ class _LowStockSheetState extends ConsumerState<_LowStockSheet> {
                 if (!mounted) return;
                 nav.pop();
               },
-              child: const Text('Save'),
+              child: const Text('Guardar'),
             ),
           ),
         ],

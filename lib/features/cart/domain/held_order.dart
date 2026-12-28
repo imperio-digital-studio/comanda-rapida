@@ -111,7 +111,7 @@ class HeldOrder {
     // No flag (a ticket saved before names were hand-picked): automatic
     // when the label is the customer's name or "Ticket N", else hand-picked.
     final custom = json['customLabel'] as bool? ??
-        (label != json['customerName'] && label != 'Ticket $number');
+        (label != json['customerName'] && label != 'Comanda $number');
     return HeldOrder._fromJson(json, number, label, custom);
   }
 
@@ -219,20 +219,20 @@ class ResumeCheck {
 }
 
 const kTicketTaxRemovedMessage =
-    'The tax on this ticket no longer exists and was removed.';
+    'O imposto desta comanda não existe mais e foi removido.';
 const kTicketTaxOffMessage =
-    'A tax on this ticket is switched off and was removed.';
-const kTicketPaidMessage = 'This ticket was already paid, so it was removed.';
-const kTicketGoneMessage = 'This ticket is no longer available.';
-const kTicketBusyMessage = 'This ticket is being paid. Try again in a moment.';
-const kTicketEmptyMessage = 'None of the items on this ticket exist any more.';
+    'Um imposto desta comanda está desligado e foi removido.';
+const kTicketPaidMessage = 'Esta comanda já foi paga, então foi removida.';
+const kTicketGoneMessage = 'Esta comanda não está mais disponível.';
+const kTicketBusyMessage = 'Esta comanda está sendo paga. Tente de novo daqui a pouco.';
+const kTicketEmptyMessage = 'Nenhum item desta comanda existe mais.';
 
 /// "1 item no longer exists and was removed" / "N items no longer exist and
 /// were removed"; null for none.
 String? removedLinesMessage(int n) => switch (n) {
       0 => null,
-      1 => '1 item no longer exists and was removed',
-      _ => '$n items no longer exist and were removed',
+      1 => '1 item não existe mais e foi removido',
+      _ => '$n itens não existem mais e foram removidos',
     };
 
 /// [ticket] without what is gone: lines whose product is not in
@@ -309,8 +309,8 @@ int heldTicketsWithProduct(Iterable<HeldOrder> tickets, int productId) =>
 /// Warning for deleting a product that is on held tickets; null for none.
 String? productOnHeldTicketsWarning(int n) => switch (n) {
       0 => null,
-      1 => 'This product is on 1 held ticket. It will be removed from it '
-          'when it is resumed.',
-      _ => 'This product is on $n held tickets. It will be removed from them '
-          'when they are resumed.',
+      1 => 'Este produto está em 1 comanda guardada. Ele será removido dela '
+          'quando ela for reaberta.',
+      _ => 'Este produto está em $n comandas guardadas. Ele será removido delas '
+          'quando elas forem reabertas.',
     };

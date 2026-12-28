@@ -68,12 +68,12 @@ class _StoreProfileEditScreenState
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Store Profile')),
+      appBar: AppBar(title: const Text('Perfil da loja')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
         children: [
           // ── Business ──────────────────────────────────────────────────
-          _label('Business', tt, cs),
+          _label('Negócio', tt, cs),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -83,7 +83,7 @@ class _StoreProfileEditScreenState
                     controller: _nameCtrl,
                     textCapitalization: TextCapitalization.words,
                     decoration: const InputDecoration(
-                      labelText: 'Business Name',
+                      labelText: 'Nome do negócio',
                       prefixIcon: Icon(Icons.storefront_rounded),
                       border: OutlineInputBorder(),
                     ),
@@ -92,8 +92,8 @@ class _StoreProfileEditScreenState
                   TextFormField(
                     controller: _taglineCtrl,
                     decoration: const InputDecoration(
-                      labelText: 'Tagline',
-                      hintText: 'e.g. Fresh coffee all day',
+                      labelText: 'Slogan',
+                      hintText: 'ex.: Café fresquinho o dia todo',
                       prefixIcon: Icon(Icons.short_text_rounded),
                       border: OutlineInputBorder(),
                     ),
@@ -104,7 +104,7 @@ class _StoreProfileEditScreenState
                     textCapitalization: TextCapitalization.characters,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                      labelText: 'PAN / Tax Registration No.',
+                      labelText: 'Nº de inscrição fiscal / CNPJ',
                       hintText: 'e.g. 123456789',
                       prefixIcon: Icon(Icons.numbers_rounded),
                       border: OutlineInputBorder(),
@@ -118,7 +118,7 @@ class _StoreProfileEditScreenState
           const SizedBox(height: 20),
 
           // ── Contact ───────────────────────────────────────────────────
-          _label('Contact', tt, cs),
+          _label('Contato', tt, cs),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -132,8 +132,8 @@ class _StoreProfileEditScreenState
                           RegExp(r'[\d\s\+\-\(\)]')),
                     ],
                     decoration: const InputDecoration(
-                      labelText: 'Phone',
-                      hintText: 'Shop phone number, with country code',
+                      labelText: 'Telefone',
+                      hintText: 'Telefone da loja, com código do país',
                       prefixIcon: Icon(Icons.phone_outlined),
                       border: OutlineInputBorder(),
                     ),
@@ -143,8 +143,8 @@ class _StoreProfileEditScreenState
                     controller: _addressCtrl,
                     maxLines: 3,
                     decoration: const InputDecoration(
-                      labelText: 'Address',
-                      hintText: 'Street, town or city',
+                      labelText: 'Endereço',
+                      hintText: 'Rua, bairro ou cidade',
                       prefixIcon: Icon(Icons.location_on_outlined),
                       border: OutlineInputBorder(),
                       alignLabelWithHint: true,
@@ -172,7 +172,7 @@ class _StoreProfileEditScreenState
                       width: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Save Profile'),
+                  : const Text('Salvar perfil'),
             ),
           ),
         ),

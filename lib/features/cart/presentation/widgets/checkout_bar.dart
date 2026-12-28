@@ -52,7 +52,7 @@ class CheckoutBar extends ConsumerWidget {
         final iconButtons = (customersOn ? 66.0 : 0) + (tablesOn ? 66.0 : 0);
         final saveLabel = TextPainter(
           text: TextSpan(
-              text: 'Save', style: Theme.of(context).textTheme.labelLarge),
+              text: 'Guardar', style: Theme.of(context).textTheme.labelLarge),
           textScaler: MediaQuery.textScalerOf(context),
           textDirection: TextDirection.ltr,
           maxLines: 1,
@@ -80,7 +80,7 @@ class CheckoutBar extends ConsumerWidget {
           // ── Save as ticket ─────────────────────────────────────────
           if (held) ...[
             Semantics(
-              hint: 'Saves the ticket. Long press to name it first.',
+              hint: 'Guarda a comanda. Pressione e segure para dar um nome primeiro.',
               child: GestureDetector(
                 // Right-click on desktop.
                 onSecondaryTap: () =>
@@ -93,7 +93,7 @@ class CheckoutBar extends ConsumerWidget {
                     id: kTargetHoldTicket,
                     child: compactSave
                         ? Tooltip(
-                            message: 'Save',
+                            message: 'Guardar',
                             child: OutlinedButton(
                               onPressed: () => saveCartAsTicket(context, ref),
                               onLongPress: () =>
@@ -102,7 +102,7 @@ class CheckoutBar extends ConsumerWidget {
                                   isActive: false),
                               child: const Icon(
                                   Icons.pause_circle_outline_rounded,
-                                  semanticLabel: 'Save'),
+                                  semanticLabel: 'Guardar'),
                             ),
                           )
                         : OutlinedButton.icon(
@@ -112,7 +112,7 @@ class CheckoutBar extends ConsumerWidget {
                             icon: const Icon(
                                 Icons.pause_circle_outline_rounded,
                                 size: 18),
-                            label: const Text('Save'),
+                            label: const Text('Guardar'),
                           ),
                   ),
                 ),
@@ -128,8 +128,8 @@ class CheckoutBar extends ConsumerWidget {
               width: square,
               child: Tooltip(
                 message: assignedCustomerId != null
-                    ? 'Customer assigned'
-                    : 'Assign customer',
+                    ? 'Cliente escolhido'
+                    : 'Escolher cliente',
                 child: OutlinedButton(
                   onPressed: () => context.push('/customers'),
                   style: AppTheme.iconButtonStyle(
@@ -155,7 +155,7 @@ class CheckoutBar extends ConsumerWidget {
               width: square,
               child: Tooltip(
                 message:
-                    assignedTableId != null ? 'Table assigned' : 'Assign table',
+                    assignedTableId != null ? 'Mesa escolhida' : 'Escolher mesa',
                 child: OutlinedButton(
                   onPressed: () => context.push('/tables'),
                   style: AppTheme.iconButtonStyle(

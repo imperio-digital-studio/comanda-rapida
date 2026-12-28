@@ -37,7 +37,7 @@ class CategoriesScreen extends ConsumerWidget {
     return Scaffold(
       drawer: const PosDrawer(),
       appBar: AppBar(
-        title: const Text('Categories'),
+        title: const Text('Categorias'),
         actions: [
           categoriesAsync.maybeWhen(
             data: (cats) => cats.isNotEmpty
@@ -46,7 +46,7 @@ class CategoriesScreen extends ConsumerWidget {
                     child: TextButton.icon(
                       onPressed: () => _showForm(context, ref, null),
                       icon: const Icon(Icons.add_rounded, size: 18),
-                      label: const Text('Add'),
+                      label: const Text('Adicionar'),
                     ),
                   )
                 : const SizedBox.shrink(),
@@ -84,7 +84,7 @@ class CategoriesScreen extends ConsumerWidget {
                 ),
               ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
       floatingActionButton: categoriesAsync.maybeWhen(
         data: (cats) => cats.isEmpty
@@ -130,7 +130,7 @@ class CategoriesScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              existing == null ? 'New Category' : 'Edit Category',
+              existing == null ? 'Nova categoria' : 'Editar categoria',
               style: Theme.of(ctx).textTheme.titleLarge,
             ),
             const SizedBox(height: 20),
@@ -139,7 +139,7 @@ class CategoriesScreen extends ConsumerWidget {
               autofocus: true,
               textCapitalization: TextCapitalization.words,
               decoration: const InputDecoration(
-                labelText: 'Category name',
+                labelText: 'Nome da categoria',
                 border: OutlineInputBorder(),
               ),
               onSubmitted: (_) => _save(ctx, ref, existing, nameCtrl.text),
@@ -147,7 +147,7 @@ class CategoriesScreen extends ConsumerWidget {
             const SizedBox(height: 20),
             FilledButton(
               onPressed: () => _save(ctx, ref, existing, nameCtrl.text),
-              child: Text(existing == null ? 'Add' : 'Save'),
+              child: Text(existing == null ? 'Adicionar' : 'Guardar'),
             ),
           ],
         ),
@@ -181,14 +181,14 @@ class CategoriesScreen extends ConsumerWidget {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AppDialog(
-        title: const Text('Delete category?'),
+        title: const Text('Excluir categoria?'),
         content: Text(
-          '"${cat.name}" will be removed. Products in this category will become uncategorised.',
+          '"${cat.name}" será removida. Produtos nesta categoria ficarão sem categoria.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -196,7 +196,7 @@ class CategoriesScreen extends ConsumerWidget {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -258,7 +258,7 @@ class _CategoryCard extends ConsumerWidget {
           style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         subtitle: Text(
-          count == 1 ? '1 product' : '$count products',
+          count == 1 ? '1 produto' : '$count produtos',
           style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
         trailing: Row(
@@ -276,7 +276,7 @@ class _CategoryCard extends ConsumerWidget {
                   value: 'edit',
                   child: ListTile(
                     leading: Icon(Icons.edit_outlined),
-                    title: Text('Edit'),
+                    title: Text('Editar'),
                     contentPadding: EdgeInsets.zero,
                     visualDensity: VisualDensity.compact,
                   ),
@@ -286,7 +286,7 @@ class _CategoryCard extends ConsumerWidget {
                   child: ListTile(
                     leading: Icon(Icons.delete_outline_rounded,
                         color: Theme.of(context).colorScheme.error),
-                    title: Text('Delete',
+                    title: Text('Excluir',
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.error)),
                     contentPadding: EdgeInsets.zero,

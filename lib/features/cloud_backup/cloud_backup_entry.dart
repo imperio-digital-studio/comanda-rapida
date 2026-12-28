@@ -32,9 +32,9 @@ import 'package:pos_app/features/cloud_backup/state/cloud_providers.dart';
 import 'package:pos_app/features/cloud_backup/state/cloud_restore_keys.dart';
 
 /// Added to the factory reset's confirm text while Cloud backup is on.
-const kCloudResetNote = 'Cloud backup: this signs you out on this device. '
-    'Your cloud backups are not deleted; to delete them, use Delete account '
-    'in Cloud backup first.';
+const kCloudResetNote = 'Backup na nuvem: isso desconecta você neste aparelho. '
+    'Seus backups na nuvem não são apagados; para apagar, use Excluir conta '
+    'em Backup na nuvem primeiro.';
 
 /// The pinned "Cloud backup" item at the bottom of the side nav: only
 /// where Cloud backup exists ([cloudBackupAvailable]: a cloud build on
@@ -174,7 +174,7 @@ Widget cloudBackupSection({required CloudRestoreZip restoreZip}) {
       key: const ValueKey('backup-cloud-off'),
       leading: const Icon(Icons.cloud_outlined),
       title: const Text(kCloudSectionTitle),
-      subtitle: const Text('Off'),
+      subtitle: const Text('Desligado'),
       trailing: const Icon(Icons.chevron_right_rounded),
       onTap: () => context.push(kCloudBackupRoute),
     ),
@@ -204,11 +204,11 @@ String? cloudBackupResetNote(WidgetRef ref) {
 
 /// What the Features screen asks before Cloud backup is switched off
 /// while someone is signed in: the switch stops new backups only.
-const kCloudTurnOffBody = 'This stops new backups only. Your subscription '
-    'continues, and your most recent stored backups are kept while it is '
-    'active. To '
-    'delete backups or to cancel, open Cloud backup before turning this '
-    'off: each backup has Delete, and Manage subscription opens the App '
+const kCloudTurnOffBody = 'Isso para só os backups novos. Sua assinatura '
+    'continua, e seus backups guardados mais recentes ficam enquanto ela estiver '
+    'ativa. Para '
+    'apagar backups ou cancelar, abra Backup na nuvem antes de desligar: '
+    'cada backup tem Excluir, e Gerenciar assinatura abre a App '
     'Store.';
 
 /// [kCloudTurnOffBody] when Cloud backup is being switched off with
@@ -241,8 +241,8 @@ Future<void> eraseCloudBackupLocalState() async {
       break;
     } catch (e) {
       if (attempt >= 2) {
-        debugPrint('Cloud backup: Keychain not erased (${e.runtimeType}); '
-            'it is wiped at the next start');
+        debugPrint('Backup na nuvem: Keychain não apagado (${e.runtimeType}); '
+            'é apagado na próxima abertura');
         if (Hive.isBoxOpen('settings')) {
           await Hive.box<dynamic>('settings').delete(kCloudKeychainOwnedKey);
         }

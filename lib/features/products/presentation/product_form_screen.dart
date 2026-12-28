@@ -80,13 +80,13 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
   /// Live preview line under the unit fields, e.g. "1 box = 12 pcs".
   String get _conversionHint {
     if (!_hasSecondaryUnit) {
-      return 'Stock and prices are per $_unitLabel. '
-          'Add a secondary unit to sell in bulk (e.g. box, dozen).';
+      return 'Estoque e preços são por $_unitLabel. '
+          'Adicione uma segunda unidade para vender em quantidade (ex.: caixa, dúzia).';
     }
     final rate = parseConversionRate(_conversionCtrl.text);
     final rateText = rate == null ? '?' : '$rate';
     return '1 ${_secondaryUnitCtrl.text.trim()} = $rateText $_unitLabel '
-        '(a whole number, $kMinConversionRate or more)';
+        '(um número inteiro, $kMinConversionRate ou mais)';
   }
 
   /// 12.0 → "12", 2.5 → "2.5"
@@ -172,7 +172,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_isComposite && _components.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Add at least one component')),
+        const SnackBar(content: Text('Adicione pelo menos um item')),
       );
       return;
     }
@@ -273,7 +273,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
       if (mounted) {
         setState(() => _loading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Save failed: $e')),
+          SnackBar(content: Text('Falha ao salvar: $e')),
         );
       }
     }
@@ -290,13 +290,13 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tax rates for this product', style: tt.titleSmall),
+          Text('Alíquotas deste produto', style: tt.titleSmall),
           const SizedBox(height: 2),
           Text(
             _ownTaxIds.isEmpty
-                ? 'None picked: the default taxes of each sale apply.'
-                : 'This product uses only these rates, whatever the sale '
-                    'has on.',
+                ? 'Nenhuma escolhida: valem os impostos padrão de cada venda.'
+                : 'Este produto usa só estas alíquotas, independente do que a venda '
+                    'tem ligado.',
             style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
@@ -341,9 +341,9 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 '${_droppedTaxNames.join(', ')} '
-                '${_droppedTaxNames.length == 1 ? 'is' : 'are'} switched off '
-                'and no longer charged on this product'
-                '${_ownTaxIds.isEmpty ? '; it uses the default taxes' : ''}.',
+                '${_droppedTaxNames.length == 1 ? 'está desligada' : 'estão desligadas'} '
+                'e não ${_droppedTaxNames.length == 1 ? 'é' : 'são'} mais cobradas neste produto'
+                '${_ownTaxIds.isEmpty ? \'; ele usa os impostos padrão\' : \'\'}.',
                 key: const ValueKey('product-tax-dropped'),
                 style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               ),
@@ -361,15 +361,15 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AppDialog(
-        title: const Text('Delete product?'),
+        title: const Text('Excluir produto?'),
         content: Text(
-          'This product will be hidden from the catalog. Past order history is preserved.'
+          'Este produto ficará oculto do cardápio. O histórico de pedidos passados é mantido.'
           '${onTickets == null ? '' : '\n\n$onTickets'}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -377,7 +377,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -418,26 +418,26 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
       // ignore: use_build_context_synchronously
       context: context,
       builder: (ctx) => AppDialog(
-        title: Text('Qty of "${picked.name}"'),
+        title: Text('Qtd. de "${picked.name}"'),
         content: TextField(
           controller: qtyCtrl,
           autofocus: true,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           decoration: const InputDecoration(
-            labelText: 'Quantity per bundle',
+            labelText: 'Quantidade por combo',
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.pop(ctx, int.tryParse(qtyCtrl.text) ?? 1),
-            child: const Text('Add'),
+            child: const Text('Adicionar'),
           ),
         ],
       ),
@@ -460,7 +460,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEdit ? 'Edit Product' : 'New Product'),
+        title: Text(_isEdit ? 'Editar produto' : 'Novo produto'),
       ),
       body: Form(
         key: _formKey,
@@ -468,7 +468,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
           children: [
             // ── Basic info ────────────────────────────────────────────────
-            _sectionLabel('Basic Info', tt, cs),
+            _sectionLabel('Informações básicas', tt, cs),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -478,12 +478,12 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                       controller: _nameCtrl,
                       textCapitalization: TextCapitalization.words,
                       decoration: const InputDecoration(
-                        labelText: 'Product name *',
+                        labelText: 'Nome do produto *',
                         prefixIcon: Icon(Icons.label_outline_rounded),
                         border: OutlineInputBorder(),
                       ),
                       validator: (v) => (v == null || v.trim().isEmpty)
-                          ? 'Name is required'
+                          ? 'O nome é obrigatório'
                           : null,
                     ),
                     const SizedBox(height: 14),
@@ -491,8 +491,8 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                       controller: _skuCtrl,
                       textCapitalization: TextCapitalization.characters,
                       decoration: const InputDecoration(
-                        labelText: 'SKU / Barcode',
-                        hintText: 'Auto-generated if blank',
+                        labelText: 'SKU / código de barras',
+                        hintText: 'Gerado automaticamente se em branco',
                         prefixIcon: Icon(Icons.qr_code_rounded),
                         border: OutlineInputBorder(),
                       ),
@@ -502,7 +502,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                       data: (cats) => DropdownButtonFormField<int?>(
                         initialValue: _categoryId,
                         decoration: const InputDecoration(
-                          labelText: 'Category',
+                          labelText: 'Categoria',
                           prefixIcon: Icon(Icons.category_rounded),
                           border: OutlineInputBorder(),
                         ),
@@ -510,7 +510,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                         items: [
                           const DropdownMenuItem(
                               value: null,
-                              child: Text('No category',
+                              child: Text('Sem categoria',
                                   overflow: TextOverflow.ellipsis)),
                           ...cats.map((c) => DropdownMenuItem(
                               value: c.id,
@@ -530,7 +530,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
             const SizedBox(height: 20),
 
             // ── Pricing ───────────────────────────────────────────────────
-            _sectionLabel('Pricing', tt, cs),
+            _sectionLabel('Preços', tt, cs),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -545,13 +545,13 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                             RegExp(r'^\d*\.?\d{0,2}')),
                       ],
                       decoration: const InputDecoration(
-                        labelText: 'Selling price *',
+                        labelText: 'Preço de venda *',
                         prefixIcon: Icon(Icons.sell_outlined),
                         border: OutlineInputBorder(),
                       ),
                       // Zero is allowed: complimentary/promo items are real.
                       validator: (v) => validateMoneyAmount(v,
-                          noun: 'Price', allowZero: true),
+                          noun: 'Preço', allowZero: true),
                     ),
                     if (flags.costProfit) ...[
                       const SizedBox(height: 14),
@@ -565,14 +565,14 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                               RegExp(r'^\d*\.?\d{0,2}')),
                         ],
                         decoration: const InputDecoration(
-                          labelText: 'Purchase price',
-                          hintText: 'Cost per unit (optional)',
+                          labelText: 'Preço de compra',
+                          hintText: 'Custo por unidade (opcional)',
                           prefixIcon: Icon(Icons.shopping_bag_outlined),
                           border: OutlineInputBorder(),
                         ),
                         validator: (v) => validateMoneyAmount(
                           v,
-                          noun: 'Purchase price',
+                          noun: 'Preço de compra',
                           isRequired: false,
                           allowZero: true,
                         ),
@@ -582,9 +582,9 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                       const SizedBox(height: 4),
                       SwitchListTile(
                         key: const ValueKey('product-apply-tax'),
-                        title: const Text('Apply tax'),
+                        title: const Text('Aplicar imposto'),
                         subtitle: const Text(
-                            'Include this product in tax calculations'),
+                            'Incluir este produto no cálculo de impostos'),
                         value: _isTaxable,
                         onChanged: (v) => setState(() => _isTaxable = v),
                         contentPadding: const EdgeInsets.only(left: 4),
@@ -599,7 +599,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
             const SizedBox(height: 20),
 
             // ── Units ─────────────────────────────────────────────────────
-            _sectionLabel('Units', tt, cs),
+            _sectionLabel('Unidades', tt, cs),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -613,7 +613,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                       suggestion: 'pcs',
                       textCapitalization: TextCapitalization.none,
                       decoration: const InputDecoration(
-                        labelText: 'Main unit',
+                        labelText: 'Unidade principal',
                         prefixIcon: Icon(Icons.straighten_rounded),
                         border: OutlineInputBorder(),
                       ),
@@ -631,8 +631,8 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                               controller: _secondaryUnitCtrl,
                               textCapitalization: TextCapitalization.none,
                               decoration: const InputDecoration(
-                                labelText: 'Secondary unit',
-                                hintText: 'box, dozen…',
+                                labelText: 'Segunda unidade',
+                                hintText: 'caixa, dúzia…',
                                 prefixIcon: Icon(Icons.all_inbox_outlined),
                                 border: OutlineInputBorder(),
                               ),
@@ -654,7 +654,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                                 FilteringTextInputFormatter.digitsOnly,
                               ],
                               decoration: const InputDecoration(
-                                labelText: 'Conversion',
+                                labelText: 'Conversão',
                                 hintText: '12',
                                 border: OutlineInputBorder(),
                               ),
@@ -685,18 +685,18 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
 
             // ── Inventory ────────────────────────────────────────────────
             if (flags.stockTracking) ...[
-              _sectionLabel('Inventory', tt, cs),
+              _sectionLabel('Estoque', tt, cs),
               Card(
                 key: const ValueKey('product-inventory'),
                 child: Column(
                   children: [
                     SwitchListTile(
                       secondary: const Icon(Icons.inventory_2_outlined),
-                      title: const Text('Track stock'),
+                      title: const Text('Controlar estoque'),
                       subtitle: Text(
                         _trackStock
-                            ? 'Stock will be deducted on each sale'
-                            : 'Unlimited — stock is not tracked',
+                            ? 'O estoque será baixado a cada venda'
+                            : 'Ilimitado — estoque não é controlado',
                       ),
                       value: _trackStock,
                       onChanged: _isComposite
@@ -723,7 +723,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                           ],
                           decoration: InputDecoration(
                             labelText:
-                                '${_isEdit ? 'Stock quantity' : 'Opening stock'} ($_unitLabel)',
+                                '${_isEdit ? \'Quantidade em estoque\' : \'Estoque inicial\'} ($_unitLabel)',
                             hintText: '0',
                             prefixIcon: const Icon(Icons.numbers_rounded),
                             border: const OutlineInputBorder(),
@@ -739,12 +739,12 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
             ],
 
             // ── Visibility ───────────────────────────────────────────────
-            _sectionLabel('Visibility', tt, cs),
+            _sectionLabel('Visibilidade', tt, cs),
             Card(
               child: SwitchListTile(
-                title: const Text('Hide in POS'),
+                title: const Text('Ocultar na comanda'),
                 subtitle: const Text(
-                    'Product won\'t appear on the POS screen (still usable as a bundle component)'),
+                    'Produto não aparece na tela da comanda (ainda utilizável como item de combo)'),
                 value: _isHiddenInPos,
                 onChanged: (v) => setState(() => _isHiddenInPos = v),
                 secondary: const Icon(Icons.visibility_off_outlined),
@@ -755,15 +755,15 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
 
             // ── Composite / Bundle ────────────────────────────────────────
             if (flags.bundles) ...[
-              _sectionLabel('Bundle', tt, cs),
+              _sectionLabel('Combo', tt, cs),
               Card(
                 key: const ValueKey('product-bundle'),
                 child: Column(
                   children: [
                     SwitchListTile(
-                      title: const Text('Composite / Bundle'),
+                      title: const Text('Composto / Combo'),
                       subtitle: const Text(
-                          'Made up of other products — stock tracked via components'),
+                          'Feito de outros produtos — estoque controlado pelos itens'),
                       value: _isComposite,
                       onChanged: (v) => setState(() => _isComposite = v),
                     ),
@@ -821,7 +821,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                         child: OutlinedButton.icon(
                           onPressed: _pickComponent,
                           icon: const Icon(Icons.add_rounded, size: 18),
-                          label: const Text('Add component'),
+                          label: const Text('Adicionar item'),
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size.fromHeight(44),
                           ),
@@ -842,7 +842,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 child: OutlinedButton.icon(
                   onPressed: _delete,
                   icon: const Icon(Icons.delete_outline_rounded),
-                  label: const Text('Delete Product'),
+                  label: const Text('Excluir produto'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: cs.error,
                     side: BorderSide(color: cs.error.withValues(alpha: 0.5)),
@@ -871,7 +871,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                         width: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(_isEdit ? 'Save Changes' : 'Add product'),
+                    : Text(_isEdit ? 'Salvar alterações' : 'Adicionar produto'),
               ),
             ),
           ),
@@ -912,7 +912,7 @@ class _ComponentPickerSheetState extends State<_ComponentPickerSheet> {
           child: TextField(
             autofocus: true,
             decoration: InputDecoration(
-              hintText: 'Search products…',
+              hintText: 'Buscar produtos…',
               prefixIcon: const Icon(Icons.search_rounded, size: 20),
               filled: true,
               fillColor: cs.surfaceContainerHighest,
@@ -942,7 +942,7 @@ class _ComponentPickerSheetState extends State<_ComponentPickerSheet> {
                       title: Text(p.name),
                       subtitle: Text('SKU: ${p.sku}'),
                       trailing: Text(
-                        'Qty: ${p.stockQuantity}',
+                        'Qtd.: ${p.stockQuantity}',
                         style: TextStyle(color: cs.onSurfaceVariant),
                       ),
                       onTap: () => Navigator.pop(context, p),

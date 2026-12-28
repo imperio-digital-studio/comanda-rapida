@@ -37,7 +37,7 @@ Duration autoBackupBackoff(int failures) => kAutoBackupBackoff[
 const kAutoBackupOpenDelay = Duration(seconds: 20);
 
 /// Shown on the Cloud backup screen.
-const kCloudAutoLine = 'Automatic backup: about daily';
+const kCloudAutoLine = 'Backup automático: mais ou menos diário';
 
 enum AutoBackupTrigger { appOpen, resume, closeDay, background }
 

@@ -208,7 +208,7 @@ class AppSettings {
 
   /// Business name for receipts/print — never blank.
   String get businessNameOrDefault =>
-      businessName.isEmpty ? 'My Store' : businessName;
+      businessName.isEmpty ? 'Minha loja' : businessName;
 
   /// Reads every key from the box, tolerating the loose types older builds
   /// wrote (paper width as String, loyalty rates as int, …).

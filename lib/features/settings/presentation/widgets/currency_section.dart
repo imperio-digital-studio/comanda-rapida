@@ -34,7 +34,7 @@ class CurrencySection extends ConsumerWidget {
             ),
           ),
         ),
-        title: const Text('Currency'),
+        title: const Text('Moeda'),
         subtitle: Text(displayName),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => _showCurrencyPicker(context, ref, code),
@@ -68,7 +68,7 @@ class _CurrencyPickerSheet extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: Text('Select Currency',
+            child: Text('Selecionar moeda',
                 style: Theme.of(context).textTheme.titleLarge),
           ),
         ),

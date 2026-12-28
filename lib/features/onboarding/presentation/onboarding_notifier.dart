@@ -131,7 +131,7 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
     if (s.taxesOn && (all || _passed(OnboardingStep.tax)) && s.taxRate > 0) {
       final taxId = await db.taxDao.upsertRate(
         TaxRatesCompanion.insert(
-          name: s.taxName.isNotEmpty ? s.taxName : 'Tax',
+          name: s.taxName.isNotEmpty ? s.taxName : 'Imposto',
           rate: s.taxRate / 100.0,
           inclusionType: const Value('exclusive'),
           roundingMode: const Value('half_up'),

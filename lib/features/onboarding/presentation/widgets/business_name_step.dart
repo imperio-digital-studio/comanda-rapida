@@ -31,12 +31,12 @@ class BusinessNameStep extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           Text(
-            'What\'s your business called?',
+            'Qual é o nome do seu negócio?',
             style: tt.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
-            'This will appear on receipts and reports.',
+            'Isso vai aparecer nos recibos e relatórios.',
             style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 32),
@@ -45,8 +45,8 @@ class BusinessNameStep extends StatelessWidget {
             autofocus: true,
             textCapitalization: TextCapitalization.words,
             decoration: const InputDecoration(
-              labelText: 'Business name',
-              hintText: 'e.g. Corner Shop',
+              labelText: 'Nome do negócio',
+              hintText: 'ex.: Lanchonete da Esquina',
               prefixIcon: Icon(Icons.business_rounded),
               border: OutlineInputBorder(),
             ),

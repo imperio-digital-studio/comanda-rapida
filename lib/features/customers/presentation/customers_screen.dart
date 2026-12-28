@@ -24,11 +24,11 @@ enum _SortBy { nameAsc, nameDesc, newest, oldest, loyaltyDesc }
 
 extension _SortByLabel on _SortBy {
   String get label => switch (this) {
-        _SortBy.nameAsc => 'Name A–Z',
-        _SortBy.nameDesc => 'Name Z–A',
-        _SortBy.newest => 'Newest first',
-        _SortBy.oldest => 'Oldest first',
-        _SortBy.loyaltyDesc => 'Most loyalty points',
+        _SortBy.nameAsc => 'Nome A–Z',
+        _SortBy.nameDesc => 'Nome Z–A',
+        _SortBy.newest => 'Mais novos primeiro',
+        _SortBy.oldest => 'Mais antigos primeiro',
+        _SortBy.loyaltyDesc => 'Mais pontos de fidelidade',
       };
   IconData get icon => switch (this) {
         _SortBy.nameAsc => Icons.sort_by_alpha_rounded,
@@ -89,7 +89,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child:
-                    Text('Sort by', style: Theme.of(ctx).textTheme.titleMedium),
+                    Text('Ordenar por', style: Theme.of(ctx).textTheme.titleMedium),
               ),
             ),
             for (final option in _SortBy.values)
@@ -132,23 +132,23 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                 controller: _searchCtrl,
                 autofocus: true,
                 decoration: const InputDecoration(
-                  hintText: 'Search customers…',
+                  hintText: 'Buscar clientes…',
                   border: InputBorder.none,
                 ),
                 onChanged: (v) => setState(() => _search = v),
               )
-            : const Text('Customers'),
+            : const Text('Clientes'),
         actions: [
           IconButton(
             icon: const Icon(Icons.sort_rounded),
-            tooltip: 'Sort',
+            tooltip: 'Ordenar',
             onPressed: _showSortSheet,
           ),
           IconButton(
             icon: Icon(
               _showSearch ? Icons.search_off_rounded : Icons.search_rounded,
             ),
-            tooltip: _showSearch ? 'Close search' : 'Search',
+            tooltip: _showSearch ? 'Fechar busca' : 'Buscar',
             onPressed: () => setState(() {
               _showSearch = !_showSearch;
               if (!_showSearch) {
@@ -200,7 +200,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
       floatingActionButton: customersAsync.hasError ||
               customersAsync.valueOrNull?.isEmpty == false

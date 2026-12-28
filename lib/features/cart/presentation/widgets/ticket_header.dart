@@ -126,7 +126,7 @@ class _CustomerRow extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                selectedCustomer?.name ?? 'Select customer (optional)',
+                selectedCustomer?.name ?? 'Selecionar cliente (opcional)',
                 style: tt.bodyMedium?.copyWith(
                   color: selectedCustomer != null
                       ? cs.onSurface

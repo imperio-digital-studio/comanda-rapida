@@ -19,15 +19,15 @@ import 'package:pos_app/features/usage/usage_providers.dart';
 
 /// Shown when Print is tapped with no printer saved. Names the real row:
 /// Settings → Hardware → Thermal Printer.
-const kNoPrinterMessage = 'No printer is set up. Go to Settings, then '
-    'Thermal Printer under Hardware, to add one.';
+const kNoPrinterMessage = 'Nenhuma impressora configurada. Vá em Configurações, depois '
+    'Impressora térmica em Equipamentos, para adicionar uma.';
 
 /// The currency symbol the frozen [text] was written with, read back from
 /// its "Opening cash" line (always present, always money), or null.
 String? frozenSummarySymbol(String text) {
   for (final line in text.split('\n')) {
-    if (!line.startsWith('Opening cash')) continue;
-    final value = line.substring('Opening cash'.length).trim();
+    if (!line.startsWith('Dinheiro de abertura')) continue;
+    final value = line.substring('Dinheiro de abertura'.length).trim();
     final symbol = value
         .replaceFirst(RegExp(r'^-'), '')
         .replaceFirst(RegExp(r'[\d.,]+$'), '')
@@ -121,8 +121,8 @@ class ShiftSummaryPanel extends ConsumerWidget {
         );
         return true;
       },
-      successMessage: 'Sent to $name',
-      failurePrefix: 'Print failed',
+      successMessage: 'Enviado para $name',
+      failurePrefix: 'Falha ao imprimir',
     );
   }
 
@@ -140,7 +140,7 @@ class ShiftSummaryPanel extends ConsumerWidget {
             subject: subject, sharePositionOrigin: origin);
         return true;
       },
-      failurePrefix: 'Share failed',
+      failurePrefix: 'Falha ao compartilhar',
     );
   }
 
@@ -155,7 +155,7 @@ class ShiftSummaryPanel extends ConsumerWidget {
     if (!ok) {
       await Clipboard.setData(ClipboardData(text: text));
       messenger.showSnackBar(const SnackBar(
-          content: Text('No email app found. The summary was copied.')));
+          content: Text('Nenhum app de e-mail achado. O resumo foi copiado.')));
     }
   }
 
@@ -163,7 +163,7 @@ class ShiftSummaryPanel extends ConsumerWidget {
     await Clipboard.setData(ClipboardData(text: text));
     if (context.mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Summary copied')));
+          .showSnackBar(const SnackBar(content: Text('Resumo copiado')));
     }
   }
 
@@ -199,27 +199,27 @@ class ShiftSummaryPanel extends ConsumerWidget {
             FilledButton.icon(
               key: const ValueKey('summary-print'),
               icon: const Icon(Icons.print_rounded),
-              label: const Text('Print'),
+              label: const Text('Imprimir'),
               onPressed: () => _print(context, ref),
             ),
             Builder(
               builder: (bctx) => OutlinedButton.icon(
                 key: const ValueKey('summary-share'),
                 icon: const Icon(Icons.ios_share_rounded),
-                label: const Text('Share'),
+                label: const Text('Compartilhar'),
                 onPressed: () => _share(bctx, ref),
               ),
             ),
             OutlinedButton.icon(
               key: const ValueKey('summary-email'),
               icon: const Icon(Icons.email_outlined),
-              label: const Text('Email'),
+              label: const Text('E-mail'),
               onPressed: () => _email(context, ref),
             ),
             OutlinedButton.icon(
               key: const ValueKey('summary-copy'),
               icon: const Icon(Icons.copy_rounded),
-              label: const Text('Copy'),
+              label: const Text('Copiar'),
               onPressed: () => _copy(context),
             ),
           ],

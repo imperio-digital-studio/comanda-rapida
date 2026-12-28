@@ -44,12 +44,12 @@ class TipTooLargeException implements Exception {
   const TipTooLargeException(this.max);
   final double max;
   @override
-  String toString() => 'Tip is too large (at most $max)';
+  String toString() => 'Gorjeta grande demais (no máximo $max)';
 }
 
 /// "That tip is too large for this sale. The most you can add is 1,000.00."
 String tipTooLargeText(String formattedMax) =>
-    'That tip is too large for this sale. The most you can add is '
+    'Essa gorjeta é grande demais para esta venda. O máximo que você pode adicionar é '
     '$formattedMax.';
 
 /// [percent] of [base], rounded to the cent.

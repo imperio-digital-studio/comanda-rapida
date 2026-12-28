@@ -248,7 +248,7 @@ class _SetupWizardState extends ConsumerState<SetupWizard> {
       ref.read(onboardingNotifierProvider.notifier).setSaving(false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Setup failed: $e')),
+          SnackBar(content: Text('Falha na configuração: $e')),
         );
       }
     }

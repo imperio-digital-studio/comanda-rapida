@@ -72,7 +72,7 @@ class _TicketNameDialogState extends State<_TicketNameDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.tableName != null) ...[
-            Text('Table: ${widget.tableName}',
+            Text('Mesa: ${widget.tableName}',
                 style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 8),
           ],
@@ -86,8 +86,8 @@ class _TicketNameDialogState extends State<_TicketNameDialog> {
             inputFormatters: [LengthLimitingTextInputFormatter(kTicketNameMax)],
             onFieldSubmitted: _done,
             decoration: const InputDecoration(
-              labelText: 'Ticket name (optional)',
-              helperText: 'Up to $kTicketNameMax characters',
+              labelText: 'Nome da comanda (opcional)',
+              helperText: 'Até $kTicketNameMax caracteres',
             ),
           ),
         ],
@@ -95,7 +95,7 @@ class _TicketNameDialogState extends State<_TicketNameDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           key: const ValueKey('ticket-name-confirm'),
@@ -118,8 +118,8 @@ Future<HeldOrder?> holdCartWithName(BuildContext context, WidgetRef ref) async {
       : ref.read(cartTableProvider)?.name;
   final name = await showTicketNameDialog(
     context,
-    title: 'Hold ticket',
-    confirmLabel: 'Hold',
+    title: 'Guardar comanda',
+    confirmLabel: 'Guardar',
     suggestion: held.suggestedLabel(),
     tableName: tableName,
   );
@@ -149,11 +149,11 @@ Future<void> saveCartAsTicket(BuildContext context, WidgetRef ref,
   if (messenger == null || !messenger.mounted) return;
   messenger.hideCurrentSnackBar();
   messenger.showSnackBar(SnackBar(
-    content: Text('Saved as ${ticket.label}'),
+    content: Text('Guardada como ${ticket.label}'),
     duration: const Duration(seconds: 5),
     persist: false,
     action: SnackBarAction(
-      label: 'Name',
+      label: 'Nome',
       onPressed: () async {
         // The checkout bar is gone once the cart is empty: use the
         // navigator's overlay, which outlives it.
@@ -161,8 +161,8 @@ Future<void> saveCartAsTicket(BuildContext context, WidgetRef ref,
         if (host == null || !host.mounted) return;
         final name = await showTicketNameDialog(
           host,
-          title: 'Name ticket',
-          confirmLabel: 'Save',
+          title: 'Nomear comanda',
+          confirmLabel: 'Guardar',
           suggestion: HeldOrdersNotifier.autoLabelOf(ticket),
           initial: ticket.label,
         );
@@ -173,7 +173,7 @@ Future<void> saveCartAsTicket(BuildContext context, WidgetRef ref,
   ));
 }
 
-const kRenameBusyMessage = "Can't rename while it's being paid";
+const kRenameBusyMessage = "Não dá para renomear enquanto está sendo paga";
 
 /// Renames ticket [id]; when that is refused the cashier is told why.
 void renameTicket(ScaffoldMessengerState? messenger, HeldOrdersNotifier held,

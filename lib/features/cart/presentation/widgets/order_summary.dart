@@ -53,8 +53,8 @@ class OrderSummary extends ConsumerWidget {
             _TappableRow(
               key: const ValueKey('summary-discount'),
               label: summary.orderDiscount > 0
-                  ? 'Discount${session.orderDiscountIsPercent ? ' (${formatPercent(session.orderDiscount)})' : ''}'
-                  : '+ Add Discount',
+                  ? 'Desconto${session.orderDiscountIsPercent ? \' (${formatPercent(session.orderDiscount)})\' : \'\'}'
+                  : '+ Adicionar desconto',
               value: summary.orderDiscount > 0
                   ? '− ${fmt.format(summary.orderDiscount)}'
                   : null,
@@ -76,8 +76,8 @@ class OrderSummary extends ConsumerWidget {
             final (index, line) = entry;
             final removable = selectedIds.contains(line.taxRateId);
             final label = '${line.name} (${formatRatePercent(line.rate)}'
-                '${line.isInclusive ? ', incl.' : ''}'
-                '${line.isCompound ? ', on top' : ''})';
+                '${line.isInclusive ? \', incluído\' : \'\'}'
+                '${line.isCompound ? \', por cima\' : \'\'})';
             return Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Row(
@@ -150,7 +150,7 @@ class OrderSummary extends ConsumerWidget {
           if (taxes)
             _TappableRow(
               key: const ValueKey('summary-tax'),
-              label: summary.taxLines.isEmpty ? '+ Add Tax' : 'Change Taxes',
+              label: summary.taxLines.isEmpty ? '+ Adicionar imposto' : 'Mudar impostos',
               value: null,
               addColor: cs.primary,
               tt: tt,
@@ -228,13 +228,13 @@ class _TaxPickerSheetState extends ConsumerState<_TaxPickerSheet> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-          child: Text('Taxes for this sale', style: tt.titleMedium),
+          child: Text('Impostos desta venda', style: tt.titleMedium),
         ),
         if (someOwn)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
             child: Text(
-              'Products with their own tax rates keep them.',
+              'Produtos com alíquotas próprias mantêm as deles.',
               style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
             ),
           ),
@@ -251,7 +251,7 @@ class _TaxPickerSheetState extends ConsumerState<_TaxPickerSheet> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Text("Couldn't load tax rates",
+                        child: Text("Não foi possível carregar as alíquotas",
                             key: const ValueKey('cart-tax-error'),
                             textAlign: TextAlign.center,
                             style: tt.bodyMedium
@@ -326,7 +326,7 @@ class _TaxPickerSheetState extends ConsumerState<_TaxPickerSheet> {
             width: double.infinity,
             child: FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Done'),
+              child: const Text('Pronto'),
             ),
           ),
         ),

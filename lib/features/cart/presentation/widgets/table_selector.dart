@@ -52,8 +52,8 @@ class TableSelectorRow extends ConsumerWidget {
                 selectedTable == null
                     ? (tablesAsync.hasValue && tables.isEmpty
                         ? kNoTablesDefined
-                        : 'Select table (optional)')
-                    : '${selectedTable.name} · ${selectedTable.capacity} seats',
+                        : 'Selecionar mesa (opcional)')
+                    : '${selectedTable.name} · ${selectedTable.capacity} lugares',
                 style: tt.bodyMedium?.copyWith(
                   color: selectedTable != null
                       ? cs.onSurface
@@ -126,7 +126,7 @@ class _TablePickerSheet extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: Text('Select table', style: tt.titleMedium),
+            child: Text('Selecionar mesa', style: tt.titleMedium),
           ),
         ),
         const Divider(height: 1),
@@ -145,8 +145,8 @@ class _TablePickerSheet extends StatelessWidget {
                 title: Text(t.name),
                 subtitle: Text(
                   isOccupied
-                      ? '${t.capacity} seats · already on another ticket'
-                      : '${t.capacity} seats',
+                      ? '${t.capacity} lugares · já está em outra comanda'
+                      : '${t.capacity} lugares',
                   style: TextStyle(
                     color: isOccupied ? cs.error : cs.onSurfaceVariant,
                   ),

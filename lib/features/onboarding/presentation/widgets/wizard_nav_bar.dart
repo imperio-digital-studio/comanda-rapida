@@ -28,7 +28,7 @@ class OnboardingNavBar extends StatelessWidget {
             Expanded(
               child: OutlinedButton(
                 onPressed: saving ? null : onBack,
-                child: const Text('Back'),
+                child: const Text('Voltar'),
               ),
             ),
             const SizedBox(width: 12),
@@ -43,7 +43,7 @@ class OnboardingNavBar extends StatelessWidget {
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : Text(isLast ? 'Finish Setup' : 'Continue'),
+                  : Text(isLast ? 'Terminar configuração' : 'Continuar'),
             ),
           ),
         ],

@@ -14,13 +14,13 @@ class PrinterSection extends ConsumerWidget {
     final name = ref.watch(printerDeviceNameProvider);
     final paper = ref.watch(printerPaperWidthProvider);
     final subtitle = name == null
-        ? 'No printer paired · ${paper}mm'
+        ? 'Nenhuma impressora pareada · ${paper}mm'
         : '$name · ${paper}mm';
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: ListTile(
         leading: const Icon(Icons.print_outlined),
-        title: const Text('Thermal Printer'),
+        title: const Text('Impressora térmica'),
         subtitle: Text(subtitle),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => context.push('/settings/printer'),

@@ -36,8 +36,8 @@ class CartLineItem extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                   item.isSecondaryUnit
-                      ? '${fmt.formatPlain(item.unitPrice)} per ${item.unitLabel}'
-                      : '${fmt.formatPlain(item.unitPrice)} each',
+                      ? '${fmt.formatPlain(item.unitPrice)} por ${item.unitLabel}'
+                      : '${fmt.formatPlain(item.unitPrice)} cada',
                   style: tt.labelSmall
                       ?.copyWith(color: cs.onSurfaceVariant),
                 ),
@@ -73,7 +73,7 @@ class CartLineItem extends ConsumerWidget {
                   ScaffoldMessenger.of(context)
                     ..clearSnackBars()
                     ..showSnackBar(SnackBar(
-                      content: Text('No more ${item.name} in stock'),
+                      content: Text('Saiu de estoque: ${item.name}'),
                       duration: const Duration(seconds: 2),
                     ));
                 },

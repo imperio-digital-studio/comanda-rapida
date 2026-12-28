@@ -118,7 +118,7 @@ class SupabaseLite {
   Future<String> accessToken() async {
     final s = _session ?? await loadSession();
     if (s == null) {
-      throw const CloudApiException(401, 'signed_out', 'Sign in first.');
+      throw const CloudApiException(401, 'signed_out', 'Entre primeiro.');
     }
     if (s.expiresAt.isAfter(_now().add(const Duration(seconds: 60)))) {
       return s.accessToken;
@@ -130,7 +130,7 @@ class SupabaseLite {
         try {
           final s = _session;
           if (s == null) {
-            throw const CloudApiException(401, 'signed_out', 'Sign in first.');
+            throw const CloudApiException(401, 'signed_out', 'Entre primeiro.');
           }
           final r = await _http.post(
               _u('/auth/v1/token', {'grant_type': 'refresh_token'}),
@@ -269,7 +269,7 @@ class SupabaseLite {
     final base = Uri.parse(config.supabaseUrl);
     if (u.scheme != base.scheme || u.host != base.host || u.port != base.port) {
       throw const CloudApiException(
-          502, 'bad_download_url', 'The download link was not valid.');
+          502, 'bad_download_url', 'O link de download não era válido.');
     }
     return u;
   }
@@ -285,12 +285,12 @@ class SupabaseLite {
       {required int expectedBytes,
       void Function(int received, int? total)? onProgress}) async {
     const mismatch = CloudApiException(502, kDownloadSizeMismatch,
-        'The downloaded file is not the size that was listed.');
+        'O arquivo baixado não tem o tamanho listado.');
     final res = await _http.send(http.Request('GET', url));
     if (res.statusCode != 200) {
       await res.stream.drain<void>();
       throw CloudApiException(res.statusCode, 'download_failed',
-          'Download failed (${res.statusCode}).');
+          'Falha no download (${res.statusCode}).');
     }
     final announced = res.contentLength;
     if (announced != null && announced != expectedBytes) {
@@ -352,7 +352,7 @@ class SupabaseLite {
     throw CloudApiException(
         r.statusCode,
         _errorCode(r) ?? 'http_${r.statusCode}',
-        message ?? 'The cloud service answered ${r.statusCode}.',
+        message ?? 'O serviço na nuvem respondeu ${r.statusCode}.',
         details);
   }
 }

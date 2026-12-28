@@ -15,6 +15,12 @@ adb exec-out screencap -p > tela-inicial-claro.png
 adb shell uiautomator dump /sdcard/ui.xml
 adb pull /sdcard/ui.xml ui-inicial.xml
 grep -o 'text="[^"]*"' ui-inicial.xml | sort -u | tee textos-inicial.txt
+# Tradução pt-BR: a tela inicial não pode mostrar os textos antigos em inglês.
+if grep -qiE 'Welcome to Open POS|How do you want to start|Set up my shop|Try a sample shop' textos-inicial.txt; then
+  echo "TELA INICIAL AINDA EM INGLES" | tee traducao.txt
+  exit 17
+fi
+echo "sem textos em ingles na tela inicial" | tee traducao.txt
 adb logcat -d > logcat.txt
 grep -iE "FATAL EXCEPTION" logcat.txt > crash.txt || true
 test ! -s crash.txt || exit 15

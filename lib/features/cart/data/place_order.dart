@@ -176,10 +176,10 @@ Future<int> placeOrder(
         final components = await db.productsDao.getComponents(item.productId);
         for (final comp in components) {
           await deduct(comp.componentProductId, comp.quantity * mainUnits,
-              'Order #$invoiceNo (via ${item.name})');
+              'Pedido #$invoiceNo (via ${item.name})');
         }
       } else {
-        await deduct(item.productId, mainUnits, 'Order #$invoiceNo');
+        await deduct(item.productId, mainUnits, 'Pedido #$invoiceNo');
       }
     }
 

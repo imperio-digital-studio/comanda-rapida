@@ -105,16 +105,16 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: const Text('Reset usage counts?'),
+        title: const Text('Zerar contagens de uso?'),
         content: const Text(
-            'This deletes every count on this device. It cannot be undone.'),
+            'Isso apaga cada contagem neste aparelho. Não pode ser desfeito.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Reset')),
+              child: const Text('Zerar')),
         ],
       ),
     );
@@ -165,7 +165,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
                 ),
             ],
           ),
-          header('Your message'),
+          header('Sua mensagem'),
           TextField(
             key: const ValueKey('feedback-message'),
             controller: _message,
@@ -174,11 +174,11 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
             minLines: 3,
             maxLines: 6,
             decoration: const InputDecoration(
-              hintText: "What's missing, or what would you change?",
+              hintText: "O que falta, ou o que você mudaria?",
               border: OutlineInputBorder(),
             ),
           ),
-          header('Usage details to include'),
+          header('Detalhes de uso para incluir'),
           for (final a in FeatureArea.values)
             CheckboxListTile(
               key: ValueKey('tick-${a.name}'),
@@ -187,7 +187,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
               value: _selection.tickedAreas.contains(a),
               onChanged: (_) =>
                   setState(() => _selection = _selection.toggleArea(a)),
-              title: Text('${a.label} usage counts'),
+              title: Text('Contagens de uso de ${a.label}'),
             ),
           CheckboxListTile(
             key: const ValueKey('tick-app-info'),
@@ -196,7 +196,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
             value: _selection.appInfo,
             onChanged: (v) =>
                 setState(() => _selection = _selection.withAppInfo(v ?? false)),
-            title: const Text('App version, platform, OS, locale, currency'),
+            title: const Text('Versão do app, plataforma, sistema, idioma, moeda'),
           ),
           CheckboxListTile(
             key: const ValueKey('tick-shop-size'),
@@ -206,7 +206,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
             onChanged: (v) => setState(
                 () => _selection = _selection.withShopSize(v ?? false)),
             title: const Text(
-                'Shop size ranges (products, orders in last 7 days, customers)'),
+                'Faixas de tamanho da loja (produtos, pedidos nos últimos 7 dias, clientes)'),
           ),
           // Only when setup stored a business type; unticked by default.
           if (_businessType != null)
@@ -217,7 +217,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
               value: _selection.businessType,
               onChanged: (v) => setState(
                   () => _selection = _selection.withBusinessType(v ?? false)),
-              title: const Text('Business type'),
+              title: const Text('Tipo de negócio'),
             ),
           header(kUsagePreviewHeading),
           Container(
@@ -243,7 +243,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
                       minimumSize: const Size.fromHeight(56)),
                   key: const ValueKey('send-whatsapp'),
                   icon: const Icon(Icons.chat_rounded),
-                  label: const Text('Chat on WhatsApp'),
+                  label: const Text('Conversar no WhatsApp'),
                   onPressed: !canSend
                       ? null
                       : () {
@@ -266,7 +266,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
                 child: TextButton.icon(
                   key: const ValueKey('send-email'),
                   icon: const Icon(Icons.email_outlined),
-                  label: const Text('Or send by email'),
+                  label: const Text('Ou enviar por e-mail'),
                   onPressed: !canSend
                       ? null
                       : () => _send(
@@ -279,9 +279,9 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
               ),
             ],
           ),
-          header('Usage summary'),
+          header('Resumo de uso'),
           Text(
-            'Counts stay on this device and in your backups unless you choose to send '
+            'As contagens ficam neste aparelho e nos seus backups, a menos que você escolha enviar '
             'them.',
             style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
           ),
@@ -293,7 +293,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
           SwitchListTile(
             key: const ValueKey('stop-counting'),
             contentPadding: EdgeInsets.zero,
-            title: const Text('Stop counting'),
+            title: const Text('Parar de contar'),
             // The same flag as Usage counting in Features.
             value: !countingOn,
             onChanged: (stop) => ref
@@ -314,7 +314,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
                         tt.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
               ),
               for (final e in UsageEvent.of(a))
-                Text('${e.name}: ${counts[e]?.count ?? 0}',
+                Text('${e.label}: ${counts[e]?.count ?? 0}',
                     style: tt.bodySmall),
             ],
           if (countingOn) ...[
@@ -324,7 +324,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
               child: OutlinedButton.icon(
                 key: const ValueKey('reset-usage'),
                 icon: const Icon(Icons.restart_alt_rounded),
-                label: const Text('Reset counts'),
+                label: const Text('Zerar contagens'),
                 onPressed: _counter.isLoaded ? _confirmReset : null,
               ),
             ),

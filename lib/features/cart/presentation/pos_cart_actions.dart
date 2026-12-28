@@ -42,8 +42,8 @@ class PosCartActions {
       ..clearSnackBars()
       ..showSnackBar(SnackBar(
         content: Text(cap == 0
-            ? '${p.name} is out of stock'
-            : 'Only $cap in stock for ${p.name}'),
+            ? '${p.name} está sem estoque'
+            : 'Só $cap em estoque de ${p.name}'),
         duration: const Duration(seconds: 2),
       ));
     return false;

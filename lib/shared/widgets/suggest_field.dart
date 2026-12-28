@@ -130,7 +130,7 @@ class _SuggestFieldState extends State<SuggestField> {
       children: [
         Expanded(
           child: Semantics(
-            hint: hasSuggestion ? 'Suggested: $_suggestion' : null,
+            hint: hasSuggestion ? 'Sugerido: $_suggestion' : null,
             child: TextFormField(
               controller: widget.controller,
               focusNode: _focus,
@@ -159,11 +159,11 @@ class _SuggestFieldState extends State<SuggestField> {
                 padding: const EdgeInsets.only(left: 8, top: 12),
                 child: Semantics(
                   button: true,
-                  label: 'Use suggested value $_suggestion',
+                  label: 'Usar valor sugerido $_suggestion',
                   excludeSemantics: true,
                   onTap: _fill,
                   child: ActionChip(
-                    label: const Text('Use'),
+                    label: const Text('Usar'),
                     onPressed: _fill,
                   ),
                 ),

@@ -88,7 +88,7 @@ class _CloseHistoryState extends ConsumerState<CloseHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Past closes')),
+      appBar: AppBar(title: const Text('Fechamentos anteriores')),
       body: FutureBuilder<List<Shift>>(
         future: _future,
         builder: (context, snap) {
@@ -99,7 +99,7 @@ class _CloseHistoryState extends ConsumerState<CloseHistoryScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (!loading && snap.hasError) {
-            return Center(child: Text('Could not load: ${snap.error}'));
+            return Center(child: Text('Não foi possível carregar: ${snap.error}'));
           }
           final rows = snap.data!;
           if (rows.isEmpty) {
@@ -129,7 +129,7 @@ class _CloseHistoryState extends ConsumerState<CloseHistoryScreen> {
                               _limit += kHistoryPage;
                               _future = _fetch();
                             }),
-                    child: const Text('Show older'),
+                    child: const Text('Mostrar mais antigos'),
                   ),
                 );
               }
@@ -157,7 +157,7 @@ class _HistoryRow extends ConsumerWidget {
           from.maybeWhen(data: (f) => f, orElse: () => shift.openedAt),
           closedAt)),
       subtitle: Text(
-        'Net sales ${historyNetSales(shift, fmt)}'
+        'Vendas líquidas ${historyNetSales(shift, fmt)}'
         '  ·  ${historyOverShort(shift, fmt)}',
       ),
       trailing: const Icon(Icons.chevron_right_rounded),
@@ -177,19 +177,19 @@ class CloseDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final shift = ref.watch(_closedShiftProvider(shiftId ?? -1));
     return Scaffold(
-      appBar: AppBar(title: const Text('Day summary')),
+      appBar: AppBar(title: const Text('Resumo do dia')),
       body: shift.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load: $e')),
+        error: (e, _) => Center(child: Text('Não foi possível carregar: $e')),
         data: (s) => s == null
-            ? const Center(child: Text('This close was not found.'))
+            ? const Center(child: Text('Este fechamento não foi achado.'))
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
                   ShiftSummaryPanel(
-                    text: s.summaryText ?? 'No summary was saved.',
+                    text: s.summaryText ?? 'Nenhum resumo foi salvo.',
                     subject:
-                        'End of day, ${summaryTime(s.closedAt ?? s.openedAt)}',
+                        'Fim do dia, ${summaryTime(s.closedAt ?? s.openedAt)}',
                   ),
                 ],
               ),

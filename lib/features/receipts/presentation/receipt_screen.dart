@@ -24,7 +24,7 @@ final _receiptProvider =
     FutureProvider.family<ReceiptBodyData, int>((ref, orderId) async {
   final db = ref.read(databaseProvider);
   final order = await db.ordersDao.getById(orderId);
-  if (order == null) throw Exception('Order #$orderId not found');
+  if (order == null) throw Exception('Pedido #$orderId não encontrado');
   final items = await db.ordersDao.getItems(orderId);
   final taxes = await db.ordersDao.getTaxBreakdown(orderId);
   final businessName = ref.read(settingsProvider).businessNameOrDefault;
@@ -85,7 +85,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Receipt'),
+        title: const Text('Recibo'),
         automaticallyImplyLeading: false,
         actions: [
           receiptAsync.maybeWhen(
@@ -104,7 +104,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
       body: receiptAsync.when(
         data: (data) => ReceiptBody(data: data, fmt: fmt),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
     );
   }
@@ -131,15 +131,15 @@ class _ShareMenu extends StatelessWidget {
         onShared();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Receipt copied')),
+            const SnackBar(content: Text('Recibo copiado')),
           );
         }
       case _ShareAction.sms:
         final phone = await _resolveContact(
           context,
           existing: data.customer?.phone,
-          label: 'Phone number',
-          hint: 'Phone number, with country code',
+          label: 'Número de telefone',
+          hint: 'Número de telefone, com código do país',
           keyboard: TextInputType.phone,
         );
         if (phone == null || !context.mounted) return;
@@ -149,14 +149,14 @@ class _ShareMenu extends StatelessWidget {
         final addr = await _resolveContact(
           context,
           existing: data.customer?.email,
-          label: 'Email address',
+          label: 'Endereço de e-mail',
           hint: 'name@example.com',
           keyboard: TextInputType.emailAddress,
         );
         if (addr == null || !context.mounted) return;
         final uri = Uri.parse(mailtoLink(
           addr,
-          subject: '${data.businessName} — Receipt ${data.order.billNo}',
+          subject: '${data.businessName} — Recibo ${data.order.billNo}',
           body: text,
         ));
         if (await _launch(context, uri, fallbackText: text)) onShared();
@@ -177,7 +177,7 @@ class _ShareMenu extends StatelessWidget {
       await Clipboard.setData(ClipboardData(text: fallbackText));
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('No app found — receipt copied to clipboard'),
+          content: Text('Nenhum app achado — recibo copiado'),
         ),
       );
     }
@@ -195,7 +195,7 @@ class _ShareMenu extends StatelessWidget {
     final result = await showDialog<String>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: const Text('Send to'),
+        title: const Text('Enviar para'),
         content: TextField(
           controller: controller,
           keyboardType: keyboard,
@@ -205,11 +205,11 @@ class _ShareMenu extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, controller.text.trim()),
-            child: const Text('Send'),
+            child: const Text('Enviar'),
           ),
         ],
       ),
@@ -222,14 +222,14 @@ class _ShareMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton<_ShareAction>(
       icon: const Icon(Icons.ios_share_rounded),
-      tooltip: 'Send receipt',
+      tooltip: 'Enviar recibo',
       onSelected: (a) => _handle(context, a),
       itemBuilder: (_) => const [
         PopupMenuItem(
           value: _ShareAction.sms,
           child: ListTile(
             leading: Icon(Icons.sms_outlined),
-            title: Text('Send by SMS'),
+            title: Text('Enviar por SMS'),
             contentPadding: EdgeInsets.zero,
           ),
         ),
@@ -237,7 +237,7 @@ class _ShareMenu extends StatelessWidget {
           value: _ShareAction.email,
           child: ListTile(
             leading: Icon(Icons.mail_outline_rounded),
-            title: Text('Send by Email'),
+            title: Text('Enviar por e-mail'),
             contentPadding: EdgeInsets.zero,
           ),
         ),
@@ -245,7 +245,7 @@ class _ShareMenu extends StatelessWidget {
           value: _ShareAction.copy,
           child: ListTile(
             leading: Icon(Icons.copy_rounded),
-            title: Text('Copy text'),
+            title: Text('Copiar texto'),
             contentPadding: EdgeInsets.zero,
           ),
         ),
@@ -272,7 +272,7 @@ class _NewSaleBar extends StatelessWidget {
           width: double.infinity,
           child: FilledButton.icon(
             icon: const Icon(Icons.add_rounded),
-            label: const Text('New Sale'),
+            label: const Text('Nova venda'),
             onPressed: () => context.go('/pos'),
             style: AppTheme.ctaButtonStyle(cs),
           ),

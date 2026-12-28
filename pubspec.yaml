@@ -1,7 +1,7 @@
 name: pos_app
 description: Comanda Rapida - app gratuito de comanda e caixa offline para lanchonetes e pequenos restaurantes. Imperio Digital.
 publish_to: "none"
-version: 1.0.1+15
+version: 1.0.2+16
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -9,6 +9,8 @@ environment:
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
 
   # ── State Management ──────────────────────────────────────────────────

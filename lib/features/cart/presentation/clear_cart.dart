@@ -6,19 +6,19 @@ import 'package:pos_app/features/cart/presentation/providers/cart_notifier.dart'
 import 'package:pos_app/features/cart/presentation/providers/held_orders_notifier.dart';
 import 'package:pos_app/shared/widgets/app_dialog.dart';
 
-const kCartClearedMessage = 'Cart cleared';
-const kCartClearedUndo = 'Undo';
+const kCartClearedMessage = 'Comanda limpa';
+const kCartClearedUndo = 'Desfazer';
 
 /// Undo after Delete, when lines were added since: the ticket comes back
 /// with its items, the cart keeps what is in it.
 const kCartUndoTicketOnly =
-    "Ticket restored; the cart isn't empty, so its items are in the ticket";
+    "Comanda restaurada; a comanda atual não está vazia, então os itens dela estão na comanda guardada";
 
 /// Undo when the ticket was paid since: nothing comes back.
-const kCartUndoSold = 'That ticket was already paid, so nothing was restored';
+const kCartUndoSold = 'Essa comanda já foi paga, então nada foi restaurado';
 
 /// Undo was tapped but the cart has lines again: nothing is replaced.
-const kCartUndoNotEmpty = "Cart isn't empty — can't undo";
+const kCartUndoNotEmpty = "A comanda não está vazia — não dá para desfazer";
 
 /// How long "Undo" is offered after Clear cart.
 const kCartClearedUndoFor = Duration(seconds: 5);
@@ -79,21 +79,21 @@ Future<void> clearCartWithUndo(BuildContext context, WidgetRef ref) async {
     final choice = await showDialog<ClearChoice>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: const Text('Clear cart?'),
-        content: Text('This cart is open from "${ticket!.label}".'),
+        title: const Text('Limpar a comanda?'),
+        content: Text('Esta comanda está aberta de "${ticket!.label}".'),
         actions: [
           TextButton(
             key: const ValueKey('clear-delete-ticket'),
             style: TextButton.styleFrom(
                 foregroundColor: Theme.of(ctx).colorScheme.error),
             onPressed: () => Navigator.pop(ctx, ClearChoice.deleteTicket),
-            child: Text('Delete ${ticket.label}'),
+            child: Text('Excluir ${ticket.label}'),
           ),
           FilledButton(
             key: const ValueKey('clear-keep-ticket'),
             autofocus: true,
             onPressed: () => Navigator.pop(ctx, ClearChoice.keepTicket),
-            child: const Text('Close, keep ticket'),
+            child: const Text('Fechar, manter a comanda guardada'),
           ),
         ],
       ),
@@ -116,7 +116,7 @@ Future<void> clearCartWithUndo(BuildContext context, WidgetRef ref) async {
   messenger.hideCurrentSnackBar();
   _undoBar = messenger.showSnackBar(SnackBar(
     content: Text(deleted
-        ? 'Cart cleared, ${ticket!.label} deleted'
+        ? 'Comanda limpa, ${ticket!.label} excluída'
         : kCartClearedMessage),
     duration: kCartClearedUndoFor,
     // Undo is the point of the message: it must not stay up waiting for

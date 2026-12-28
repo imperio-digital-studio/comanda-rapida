@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
 import 'package:pos_app/app_root.dart';
 import 'package:pos_app/core/database/product_taxes_live.dart';
@@ -8,8 +10,11 @@ import 'package:pos_app/core/utils/bundled_fonts.dart';
 import 'package:pos_app/features/settings/data/factory_reset.dart';
 import 'package:pos_app/startup.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Datas, meses e widgets do sistema em português do Brasil.
+  Intl.defaultLocale = 'pt_BR';
+  await initializeDateFormatting('pt_BR');
   registerBundledFontLicenses();
 
   // The first frame goes up straight away: AppRoot shows a plain surface

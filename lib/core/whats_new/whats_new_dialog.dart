@@ -11,7 +11,7 @@ import 'package:pos_app/core/providers/hive_provider.dart';
 import 'package:pos_app/core/restart_notice.dart';
 import 'package:pos_app/core/whats_new/release_notes.dart';
 
-const kWhatsNewGotIt = 'Got it';
+const kWhatsNewGotIt = 'Entendi';
 
 /// True from the moment the pop-up is decided on until it is closed. The
 /// usage disclosure waits on it, so its snackbar is not shown (and marked
@@ -63,7 +63,7 @@ Future<void> maybeShowWhatsNew(BuildContext context, WidgetRef ref) async {
     }
     // Not awaited: the dialog stays open until the user closes it.
     unawaited(showWhatsNewDialog(context,
-            notes: plan.show, headline: 'Updated to $kAppVersion')
+            notes: plan.show, headline: 'Atualizado para $kAppVersion')
         .whenComplete(() => whatsNewShowing.value = false));
   } catch (e) {
     whatsNewShowing.value = false;
@@ -211,7 +211,7 @@ class _WhatsNewDialogState extends State<WhatsNewDialog>
         scopesRoute: true,
         explicitChildNodes: true,
         namesRoute: true,
-        label: "What's new. ${widget.headline}",
+        label: "Novidades. ${widget.headline}",
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),
           child: Stack(

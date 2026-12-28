@@ -20,10 +20,10 @@ class InvoiceSection extends ConsumerWidget {
       child: Column(children: [
         ListTile(
           leading: const Icon(Icons.receipt_long_rounded),
-          title: const Text('Invoice Prefix'),
+          title: const Text('Prefixo da conta'),
           subtitle: Text(invoicePrefix.isEmpty
-              ? 'None — bills numbered #1, #2, …'
-              : '$invoicePrefix — bills numbered $invoicePrefix-1, $invoicePrefix-2, …'),
+              ? 'Nenhum — contas numeradas #1, #2, …'
+              : '$invoicePrefix — contas numeradas $invoicePrefix-1, $invoicePrefix-2, …'),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => _editInvoicePrefix(context, ref, invoicePrefix),
         ),
@@ -39,7 +39,7 @@ class InvoiceSection extends ConsumerWidget {
       builder: (ctx) => StatefulBuilder(builder: (ctx, setState) {
         final error = invoicePrefixError(ctrl.text);
         return AppDialog(
-          title: const Text('Invoice prefix'),
+          title: const Text('Prefixo da conta'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -48,7 +48,7 @@ class InvoiceSection extends ConsumerWidget {
                 autofocus: true,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  labelText: 'Prefix',
+                  labelText: 'Prefixo',
                   hintText: 'e.g. 2082/83',
                   border: const OutlineInputBorder(),
                   errorText: error,
@@ -64,9 +64,9 @@ class InvoiceSection extends ConsumerWidget {
               ],
               const SizedBox(height: 12),
               Text(
-                'Bills are numbered without gaps inside a prefix. Setting a new '
-                'prefix (e.g. at fiscal-year start) restarts numbering at 1; '
-                'existing bills keep their numbers.',
+                'Contas são numeradas sem buracos dentro de um prefixo. Definir um novo '
+                'prefixo (ex.: no começo do ano fiscal) recomeça a numeração em 1; '
+                'contas existentes mantêm seus números.',
                 style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                     color: Theme.of(ctx).colorScheme.onSurfaceVariant),
               ),
@@ -75,13 +75,13 @@ class InvoiceSection extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             FilledButton(
               onPressed: error == null
                   ? () => Navigator.pop(ctx, ctrl.text.trim())
                   : null,
-              child: const Text('Save'),
+              child: const Text('Guardar'),
             ),
           ],
         );

@@ -14,6 +14,7 @@ sem conta e sem propaganda. Seus dados ficam só no seu aparelho.
 
 ## O que faz
 
+- Todas as telas e textos internos em português do Brasil
 - Cardápio com categorias e preços em Real (R$)
 - Mesas e comandas em espera (pedido aberto por mesa/cliente)
 - Carrinho com desconto, troco e formas de pagamento

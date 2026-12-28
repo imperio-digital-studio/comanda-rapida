@@ -78,20 +78,20 @@ bool tipsEnabled(WidgetRef ref) => ref.watch(tipsEnabledProvider);
 String? parseTipPresets(String raw, List<double> out) {
   final parts =
       raw.split(RegExp(r'[,\s]+')).where((p) => p.isNotEmpty).toList();
-  if (parts.isEmpty) return 'Enter at least one percentage';
+  if (parts.isEmpty) return 'Digite pelo menos uma porcentagem';
   final values = <double>[];
   for (final p in parts) {
     final parsed = double.tryParse(p.replaceAll('%', ''));
-    if (parsed == null || !parsed.isFinite) return '"$p" is not a number';
+    if (parsed == null || !parsed.isFinite) return '"$p" não é um número';
     // One decimal at most: 12.5 stays, 12.34 becomes 12.3.
     final v = (parsed * 10).round() / 10;
     if (v <= 0 || v > 100) {
-      return 'Each percentage must be above 0 and at most 100';
+      return 'Cada porcentagem deve ser acima de 0 e no máximo 100';
     }
     if (!values.contains(v)) values.add(v);
   }
   if (values.length > kMaxTipPresets) {
-    return 'At most $kMaxTipPresets percentages';
+    return 'No máximo $kMaxTipPresets porcentagens';
   }
   out
     ..clear()
@@ -110,14 +110,14 @@ String tipPercentLabel(double p) =>
     String raw, List<double> others) {
   final parsed = double.tryParse(raw.trim().replaceAll('%', ''));
   if (parsed == null || !parsed.isFinite) {
-    return (value: null, error: 'Enter a number');
+    return (value: null, error: 'Digite um número');
   }
   final v = (parsed * 10).round() / 10;
   if (v <= 0 || v > 100) {
-    return (value: null, error: 'Must be above 0 and at most 100');
+    return (value: null, error: 'Deve ser acima de 0 e no máximo 100');
   }
   if (others.contains(v)) {
-    return (value: null, error: '${tipPercentLabel(v)} is already in the list');
+    return (value: null, error: '${tipPercentLabel(v)} já está na lista');
   }
   return (value: v, error: null);
 }

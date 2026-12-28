@@ -4,16 +4,16 @@ import 'package:pos_app/core/providers/feature_flags.dart';
 import 'package:pos_app/features/features/presentation/features_screen.dart'
     show needsLine;
 
-const kSuggestTitle = "Here's what we suggest";
+const kSuggestTitle = "Aqui está o que sugerimos";
 const kSuggestSubtitle =
-    'Turn on what you need. Switching a feature off never deletes data.';
-const kStartMinimal = 'Start minimal';
-const kSuggestFooter = 'You can change these any time in Features.';
+    'Ligue o que você precisa. Desligar uma função nunca apaga dados.';
+const kStartMinimal = 'Começar no mínimo';
+const kSuggestFooter = 'Você pode mudar isso quando quiser em Funções.';
 
 /// Why the two always-suggested switches are on, under their line.
 const kSuggestWhy = {
-  Feature.reviewReminder: 'Why: helps other shopkeepers find Open POS.',
-  Feature.usageCounting: 'Why: lets you send us usage details, if you choose.',
+  Feature.reviewReminder: 'Por quê: ajuda outros lojistas a achar a Comanda Rápida.',
+  Feature.usageCounting: 'Por quê: deixa você enviar detalhes de uso para a gente, se escolher.',
 };
 
 /// Step 2: every switch pre-set from the preset, one line each, editable.

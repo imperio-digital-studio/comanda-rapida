@@ -52,7 +52,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
             controller: _searchCtrl,
             autofocus: true,
             decoration: InputDecoration(
-              hintText: 'Search customers...',
+              hintText: 'Buscar clientes...',
               prefixIcon: const Icon(Icons.search_rounded, size: 20),
               filled: true,
               fillColor: cs.surfaceContainerHighest,

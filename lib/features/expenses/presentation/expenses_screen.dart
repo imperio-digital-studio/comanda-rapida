@@ -69,7 +69,7 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
 
     return Scaffold(
       drawer: const PosDrawer(),
-      appBar: AppBar(title: const Text('Expenses')),
+      appBar: AppBar(title: const Text('Despesas')),
       body: Column(
         children: [
           // Category filter chips
@@ -144,7 +144,7 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error: $e')),
+              error: (e, _) => Center(child: Text('Erro: $e')),
             ),
           ),
         ],
@@ -186,7 +186,7 @@ class _CategoryChips extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         children: [
           _Chip(
-            label: 'All',
+            label: 'Todos',
             selected: selected == null,
             onTap: () => onSelect(null),
           ),
@@ -314,7 +314,7 @@ class _ExpenseTile extends StatelessWidget {
         child: Icon(Icons.receipt_long_rounded, color: catColor, size: 20),
       ),
       title: Text(
-        category?.name ?? 'Uncategorised',
+        category?.name ?? 'Sem categoria',
         style: tt.bodyLarge,
       ),
       subtitle: Row(
@@ -471,7 +471,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
           children: [
             ListTile(
               leading: const Icon(Icons.camera_alt_rounded),
-              title: const Text('Take a photo'),
+              title: const Text('Tirar uma foto'),
               onTap: () {
                 Navigator.pop(context);
                 _pickImage(ImageSource.camera);
@@ -479,7 +479,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_rounded),
-              title: const Text('Choose from gallery'),
+              title: const Text('Escolher da galeria'),
               onTap: () {
                 Navigator.pop(context);
                 _pickImage(ImageSource.gallery);
@@ -501,9 +501,9 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Camera permission denied'),
+              content: Text('Permissão da câmera negada'),
               action: SnackBarAction(
-                label: 'Settings',
+                label: 'Configurações',
                 onPressed: openAppSettings,
               ),
             ),
@@ -550,19 +550,19 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     final newId = await showDialog<int>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: const Text('New Category'),
+        title: const Text('Nova categoria'),
         content: TextField(
           controller: nameCtrl,
           autofocus: true,
           decoration: const InputDecoration(
-            labelText: 'Category name',
+            labelText: 'Nome da categoria',
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () async {
@@ -576,7 +576,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
               );
               if (ctx.mounted) Navigator.pop(ctx, id);
             },
-            child: const Text('Add'),
+            child: const Text('Adicionar'),
           ),
         ],
       ),
@@ -593,7 +593,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     if (!_formKey.currentState!.validate()) return;
     if (_categoryId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a category')),
+        const SnackBar(content: Text('Selecione uma categoria')),
       );
       return;
     }
@@ -626,7 +626,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
         }
         return true;
       },
-      failurePrefix: 'Save failed',
+      failurePrefix: 'Falha ao salvar',
     );
 
     // Written: only now may the photo it replaced be deleted.
@@ -647,13 +647,13 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AppDialog(
-        title: const Text('Delete expense?'),
+        title: const Text('Excluir despesa?'),
         content:
-            const Text('This will permanently remove this expense record.'),
+            const Text('Isso remove este registro de despesa para sempre.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             // foregroundColor inherited from filledButtonTheme via onPrimary
@@ -662,7 +662,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
               foregroundColor: cs.onError,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -713,7 +713,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                 children: [
                   Expanded(
                     child: Text(
-                      _isEdit ? 'Edit Expense' : 'New Expense',
+                      _isEdit ? 'Editar despesa' : 'Nova despesa',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
@@ -721,7 +721,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                     IconButton(
                       icon: Icon(Icons.delete_outline_rounded, color: cs.error),
                       onPressed: _delete,
-                      tooltip: 'Delete',
+                      tooltip: 'Excluir',
                     ),
                 ],
               ),
@@ -737,11 +737,11 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                 ],
                 autofocus: !_isEdit,
                 decoration: const InputDecoration(
-                  labelText: 'Amount *',
+                  labelText: 'Valor *',
                   prefixIcon: Icon(Icons.attach_money_rounded),
                   border: OutlineInputBorder(),
                 ),
-                validator: (v) => validateMoneyAmount(v, noun: 'Amount'),
+                validator: (v) => validateMoneyAmount(v, noun: 'Valor'),
               ),
               const SizedBox(height: 14),
 
@@ -751,7 +751,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                   key: ValueKey(_categoryId),
                   initialValue: _categoryId,
                   decoration: const InputDecoration(
-                    labelText: 'Category *',
+                    labelText: 'Categoria *',
                     prefixIcon: Icon(Icons.label_outline_rounded),
                     border: OutlineInputBorder(),
                   ),
@@ -766,7 +766,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                         children: [
                           Icon(Icons.add_rounded, size: 18, color: cs.primary),
                           const SizedBox(width: 8),
-                          Text('Add new category',
+                          Text('Adicionar nova categoria',
                               style: TextStyle(color: cs.primary)),
                         ],
                       ),
@@ -789,7 +789,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.calendar_today_outlined),
-                title: const Text('Date'),
+                title: const Text('Data'),
                 subtitle: Text(_expenseDateFormat.format(_date)),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: _pickDate,
@@ -805,7 +805,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                 controller: _notesCtrl,
                 maxLines: 2,
                 decoration: const InputDecoration(
-                  labelText: 'Notes (optional)',
+                  labelText: 'Observações (opcional)',
                   prefixIcon: Icon(Icons.notes_rounded),
                   border: OutlineInputBorder(),
                 ),
@@ -849,7 +849,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                 OutlinedButton.icon(
                   onPressed: _showImageSourceSheet,
                   icon: const Icon(Icons.add_photo_alternate_outlined),
-                  label: const Text('Add Receipt Photo'),
+                  label: const Text('Adicionar foto do recibo'),
                 ),
               const SizedBox(height: 24),
 
@@ -865,7 +865,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(_isEdit ? 'Save Changes' : 'Add Expense'),
+                      : Text(_isEdit ? 'Salvar alterações' : 'Adicionar despesa'),
                 ),
               ),
             ],

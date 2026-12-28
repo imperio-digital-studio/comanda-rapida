@@ -26,7 +26,7 @@ class AuditLogScreen extends ConsumerWidget {
 
     return Scaffold(
       drawer: const PosDrawer(),
-      appBar: AppBar(title: const Text('Audit Log')),
+      appBar: AppBar(title: const Text('Registro de atividades')),
       body: logsAsync.when(
         data: (logs) => logs.isEmpty
             ? const AppEmptyState(
@@ -91,7 +91,7 @@ class AuditLogScreen extends ConsumerWidget {
                 },
               ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
     );
   }
@@ -115,14 +115,14 @@ class AuditLogScreen extends ConsumerWidget {
       };
 
   String _entityLabel(String entityType) => switch (entityType) {
-        'order' => 'Order',
-        'product' => 'Product',
-        'setting' => 'Setting',
-        'tax_rate' => 'Tax Rate',
-        'tax_override' => 'Tax Override',
-        'expense' => 'Expense',
-        'stock' => 'Stock',
-        'customer' => 'Customer',
+        'order' => 'Pedido',
+        'product' => 'Produto',
+        'setting' => 'Configuração',
+        'tax_rate' => 'Alíquota de imposto',
+        'tax_override' => 'Imposto manual',
+        'expense' => 'Despesa',
+        'stock' => 'Estoque',
+        'customer' => 'Cliente',
         _ => entityType,
       };
 
@@ -130,12 +130,34 @@ class AuditLogScreen extends ConsumerWidget {
     if (raw == null) return '';
     try {
       final map = jsonDecode(raw) as Map<String, dynamic>;
-      return map.entries.map((e) => '${e.key}: ${e.value}').join('  ·  ');
+      return map.entries
+          .map((e) => '${_metaLabel(e.key)}: ${_metaValue(e.value)}')
+          .join('  ·  ');
     } catch (_) {
       return raw;
     }
   }
 }
+
+String _metaLabel(String key) => switch (key) {
+      'reason' => 'motivo',
+      'pin_verified' => 'pin verificado',
+      'override_amount' => 'valor manual',
+      _ => key,
+    };
+
+String _metaValue(Object? value) =>
+    value == true ? 'sim' : value == false ? 'não' : '$value';
+
+String _actionLabel(String action) => switch (action) {
+      'void' => 'CANCELAMENTO',
+      'refund' => 'ESTORNO',
+      'delete' => 'EXCLUSÃO',
+      'override' => 'MANUAL',
+      'create' => 'CRIAÇÃO',
+      'update' => 'EDIÇÃO',
+      _ => action.toUpperCase(),
+    };
 
 class _ActionChip extends StatelessWidget {
   const _ActionChip({required this.action, required this.color});
@@ -150,7 +172,7 @@ class _ActionChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
-          action.toUpperCase(),
+          _actionLabel(action),
           style: Theme.of(context)
               .textTheme
               .labelSmall

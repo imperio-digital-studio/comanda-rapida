@@ -45,7 +45,7 @@ class KeychainStore implements CloudSecureStore {
   @override
   Future<void> deleteAll() async {
     final ok = await _channel.invokeMethod<bool>('deleteAll');
-    if (ok != true) throw StateError('Cloud backup sign-in was not erased');
+    if (ok != true) throw StateError('O login do backup na nuvem não foi apagado');
   }
 }
 

@@ -142,8 +142,8 @@ class CartCalculator {
         final other = groupSpecs[g]
             .where((r) => !r.isCompound && !r.isInclusive)
             .firstOrNull;
-        final notice = 'Not charged: ${rateById[spec.id]!.name} can\'t go '
-            'with ${other == null ? 'the other taxes' : rateById[other.id]!.name}';
+        final notice = 'Não cobrado: ${rateById[spec.id]!.name} não pode ir '
+            'com ${other == null ? 'os outros impostos' : rateById[other.id]!.name}';
         if (!taxNotices.contains(notice)) taxNotices.add(notice);
       }
     }

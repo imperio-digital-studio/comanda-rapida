@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import 'package:pos_app/core/theme/tokens.dart';
 import 'package:pos_app/core/utils/percent.dart';
+import 'package:pos_app/features/orders/domain/order_number.dart';
 import 'package:pos_app/features/reports/domain/report_data.dart';
 import 'package:pos_app/features/reports/presentation/widgets/kpi_card.dart';
 import 'package:pos_app/features/reports/presentation/widgets/mini_bar_chart.dart';
@@ -90,13 +91,13 @@ class DashboardBody extends StatelessWidget {
 
         // ── Summary ───────────────────────────────────────────────────────
         if (data.orderCount > 0) ...[
-          _SectionHeader('Summary', cs),
+          _SectionHeader('Resumo', cs),
           Card(
             child: Column(
               children: [
                 ListTile(
                   leading: Icon(Icons.receipt_rounded, color: cs.primary),
-                  title: const Text('Avg. Order Value'),
+                  title: const Text('Valor médio do pedido'),
                   trailing: Text(
                     '$symbol ${_fmt(data.avgOrder)}',
                     style: TextStyle(
@@ -116,10 +117,10 @@ class DashboardBody extends StatelessWidget {
                           color: cs.secondary,
                         ),
                         title: Text(
-                          '${p.method[0].toUpperCase()}${p.method.substring(1)}',
+                          paymentMethodLabel(p.method),
                         ),
                         subtitle:
-                            Text('${p.count} order${p.count == 1 ? '' : 's'}'),
+                            Text('${p.count} ${p.count == 1 ? 'pedido' : 'pedidos'}'),
                         trailing: Text(
                           '$symbol ${_fmt(p.total)}',
                           style: TextStyle(
@@ -132,7 +133,7 @@ class DashboardBody extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                       child: Text(
-                        "Payment totals don't include tips.",
+                        "Os totais de pagamento não incluem gorjetas.",
                         key: const ValueKey('pay-mix-tips-note'),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
@@ -146,12 +147,12 @@ class DashboardBody extends StatelessWidget {
 
         // ── Top products ──────────────────────────────────────────────────
         if (sections.extras && data.topProducts.isNotEmpty) ...[
-          _SectionHeader('Top Products', cs),
+          _SectionHeader('Produtos mais vendidos', cs),
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              'Units sold and sales excl. ${data.taxLabel}, '
-              'after discounts and refunds',
+              'Unidades vendidas e vendas sem ${data.taxLabel}, '
+              'depois de descontos e estornos',
               style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
             ),
           ),
@@ -197,7 +198,7 @@ class DashboardBody extends StatelessWidget {
                                       style: const TextStyle(
                                           fontWeight: FontWeight.w500))),
                               Text(
-                                '${p.qty} sold',
+                                '${p.qty} vendidos',
                                 style: TextStyle(
                                     fontSize: 12,
                                     color: cs.onSurfaceVariant,
@@ -244,14 +245,14 @@ class DashboardBody extends StatelessWidget {
     final cost = sections.costProfit;
     final cards = <Widget>[
       KpiCard(
-        label: 'Revenue (incl. ${data.taxLabel})',
+        label: 'Receita (com ${data.taxLabel})',
         value: '$symbol ${_fmt(data.revenue)}',
         icon: Icons.trending_up_rounded,
         color: cs.primary,
         cs: cs,
       ),
       KpiCard(
-        label: '${data.taxLabel} Collected',
+        label: '${data.taxLabel} coletado',
         value: '$symbol ${_fmt(data.vatCollected)}',
         icon: Icons.receipt_long_rounded,
         color: cs.tertiary,
@@ -259,7 +260,7 @@ class DashboardBody extends StatelessWidget {
       ),
       if (cost)
         KpiCard(
-          label: 'Cost of Goods',
+          label: 'Custo das mercadorias',
           value: '$symbol ${_fmt(data.costOfGoods)}',
           icon: Icons.inventory_2_rounded,
           color: cs.error,
@@ -267,7 +268,7 @@ class DashboardBody extends StatelessWidget {
         ),
       if (sections.expenses)
         KpiCard(
-          label: 'Expenses',
+          label: 'Despesas',
           value: '$symbol ${_fmt(data.expenses)}',
           icon: Icons.trending_down_rounded,
           color: cs.error,
@@ -275,14 +276,14 @@ class DashboardBody extends StatelessWidget {
         ),
       if (cost)
         KpiCard(
-          label: 'Net Profit',
+          label: 'Lucro líquido',
           value: '$symbol ${_fmt(data.profit)}',
           icon: Icons.account_balance_rounded,
           color: data.profit >= 0 ? StatusColors.success(cs) : cs.error,
           cs: cs,
         ),
       KpiCard(
-        label: 'Orders',
+        label: 'Pedidos',
         value: '${data.orderCount}',
         icon: Icons.shopping_bag_rounded,
         color: cs.secondary,
@@ -290,7 +291,7 @@ class DashboardBody extends StatelessWidget {
       ),
       if (sections.tips)
         KpiCard(
-          label: 'Tips',
+          label: 'Gorjetas',
           value: '$symbol ${_fmt(data.netTips)}',
           icon: Icons.volunteer_activism_rounded,
           color: cs.secondary,
@@ -311,7 +312,7 @@ class DashboardBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('${data.taxLabel} Collected by rate',
+              Text('${data.taxLabel} coletado por alíquota',
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -325,9 +326,9 @@ class DashboardBody extends StatelessWidget {
                       Expanded(
                         child: Text(
                           r.isUnnamed
-                              ? 'Tax (unnamed)'
+                              ? 'Imposto (sem nome)'
                               : '${r.name} ${formatRatePercent(r.percent)}'
-                                  '${r.isInclusive ? ' incl.' : ''}',
+                                  '${r.isInclusive ? \' incluído\' : \'\'}',
                           style: const TextStyle(fontSize: 13),
                         ),
                       ),
@@ -346,9 +347,9 @@ class DashboardBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
           child: Text(
-            'Net profit = sales excl. ${data.taxLabel} '
+            'Lucro líquido = vendas sem ${data.taxLabel} '
             '($symbol ${_fmt(data.salesExVat)}) '
-            '− cost of goods${sections.expenses ? ' − expenses' : ''}.',
+            '− custo das mercadorias${sections.expenses ? \' − despesas\' : \'\'}.',
             style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
           ),
         ),
@@ -362,11 +363,10 @@ class DashboardBody extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '${data.uncostedLines} of ${data.soldLines} sold '
-                  'item${data.soldLines == 1 ? '' : 's'} '
-                  'ha${data.uncostedLines == 1 ? 's' : 've'} no purchase '
-                  'price recorded and count as zero cost, so profit is '
-                  'overstated. Set purchase prices on your products.',
+                  '${data.uncostedLines} de ${data.soldLines} itens vendidos '
+                  '${data.uncostedLines == 1 ? 'não tem' : 'não têm'} '
+                  'preço de compra registrado e contam como custo zero, então o lucro está '
+                  'superestimado. Defina preços de compra nos seus produtos.',
                   style: TextStyle(fontSize: 11, color: cs.error),
                 ),
               ),

@@ -24,13 +24,13 @@ class WizardHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Set up your store',
+                'Configure sua loja',
                 style: tt.titleMedium?.copyWith(color: cs.onSurfaceVariant),
               ),
               Row(
                 children: [
                   Text(
-                    '${step + 1} of $count',
+                    '${step + 1} de $count',
                     style: tt.labelMedium?.copyWith(color: cs.onSurfaceVariant),
                   ),
                   if (onSkip != null) ...[
@@ -42,7 +42,7 @@ class WizardHeader extends StatelessWidget {
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text('Skip'),
+                      child: const Text('Pular'),
                     ),
                   ],
                 ],

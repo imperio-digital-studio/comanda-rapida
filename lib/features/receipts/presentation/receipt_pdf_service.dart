@@ -24,7 +24,7 @@ Future<pw.Document> buildReceiptPdf(
   // A typed symbol the fonts can't draw prints as its currency code.
   final fmt = await receiptCurrencyFormatter(shopFmt);
   final doc = pw.Document(theme: fonts.theme);
-  final dateFmt = DateFormat('MM/dd/yyyy hh:mm:ss a');
+  final dateFmt = DateFormat('dd/MM/yyyy HH:mm:ss');
   final symbolLabel = fmt.symbol.trim();
 
   final font = fonts.regular;
@@ -71,7 +71,7 @@ Future<pw.Document> buildReceiptPdf(
           divider(),
           if (order.printCount > 0) ...[
             pw.Center(
-              child: pw.Text('*** COPY OF ORIGINAL ***', style: boldStyle),
+              child: pw.Text('*** CÓPIA DO ORIGINAL ***', style: boldStyle),
             ),
             divider(),
           ],
@@ -83,24 +83,24 @@ Future<pw.Document> buildReceiptPdf(
                   child: customerName == null
                       ? pw.SizedBox()
                       : pw.Text(customerName, style: baseStyle)),
-              pw.Text('Paid Bill No.: ${order.displayNo}', style: baseStyle),
+              pw.Text('Nº da conta paga: ${order.displayNo}', style: baseStyle),
             ],
           ),
           if (data.table != null)
             pw.Padding(
               padding: const pw.EdgeInsets.only(top: 2),
-              child: pw.Text('Table: ${data.table!.name}', style: baseStyle),
+              child: pw.Text('Mesa: ${data.table!.name}', style: baseStyle),
             ),
           divider(),
 
           // ── Items header ────────────────────────────────────────────────
-          pw.Text('Items Ordered', style: headerStyle),
+          pw.Text('Itens pedidos', style: headerStyle),
           pw.SizedBox(height: 4),
           pw.Row(
             children: [
               pw.Expanded(
                 flex: 5,
-                child: pw.Text('Name',
+                child: pw.Text('Nome',
                     style: pw.TextStyle(
                         fontSize: 9,
                         font: fontBold,
@@ -108,9 +108,9 @@ Future<pw.Document> buildReceiptPdf(
                         fontFallback: boldFallback,
                         decoration: pw.TextDecoration.underline)),
               ),
-              _headerCell('Qty', fontBold, boldFallback),
-              _headerCell('Rate ($symbolLabel)', fontBold, boldFallback),
-              _headerCell('Amt ($symbolLabel)', fontBold, boldFallback),
+              _headerCell('Qtd.', fontBold, boldFallback),
+              _headerCell('Preço ($symbolLabel)', fontBold, boldFallback),
+              _headerCell('Valor ($symbolLabel)', fontBold, boldFallback),
             ],
           ),
           pw.SizedBox(height: 2),
@@ -136,31 +136,31 @@ Future<pw.Document> buildReceiptPdf(
           // ── Subtotals ───────────────────────────────────────────────────
           billRow('Total', fmt.format(order.subtotal)),
           if (order.showsDiscount)
-            billRow('Discount', fmt.format(order.discountTotal)),
+            billRow('Desconto', fmt.format(order.discountTotal)),
           ...data.taxes.map((t) => billRow(
                 taxLineLabel(t),
                 fmt.format(t.taxAmount),
               )),
           if (order.loyaltyDiscount > 0)
             billRow(
-              'Loyalty Redeemed (${order.pointsRedeemed} pts)',
+              'Fidelidade usada (${order.pointsRedeemed} pts)',
               '- ${fmt.format(order.loyaltyDiscount)}',
             ),
-          if (order.hasTip) billRow('Tip', fmt.format(order.tipAmount)),
+          if (order.hasTip) billRow('Gorjeta', fmt.format(order.tipAmount)),
           divider(),
-          billRow(order.totalRowLabel('Grand Total'),
+          billRow(order.totalRowLabel('Total geral'),
               fmt.format(order.paidTotal),
               bold: true),
           divider(),
 
           // ── Payment info ────────────────────────────────────────────────
-          pw.Text('Payment', style: headerStyle),
+          pw.Text('Pagamento', style: headerStyle),
           pw.SizedBox(height: 4),
           pw.Row(
             children: [
               pw.Expanded(
                 child: pw.Text(
-                  'Payment Mode: ${order.paymentLabel}',
+                  'Forma de pagamento: ${order.paymentLabel}',
                   style: baseStyle,
                 ),
               ),
@@ -169,31 +169,31 @@ Future<pw.Document> buildReceiptPdf(
           ),
           if (order.tenderedAmount != null) ...[
             pw.SizedBox(height: 2),
-            billRow('Cash Tendered', fmt.format(order.tenderedAmount!)),
-            billRow('Change', fmt.format(order.changeAmount ?? 0)),
+            billRow('Dinheiro recebido', fmt.format(order.tenderedAmount!)),
+            billRow('Troco', fmt.format(order.changeAmount ?? 0)),
           ],
           divider(),
 
           // ── Loyalty points ──────────────────────────────────────────────
           if (order.showsLoyalty) ...[
-            pw.Text('Loyalty Points', style: headerStyle),
+            pw.Text('Pontos de fidelidade', style: headerStyle),
             pw.SizedBox(height: 4),
             if (order.pointsRedeemed > 0)
               billRow(
-                'Redeemed (this sale)',
+                'Usados (nesta venda)',
                 '${order.pointsRedeemed} pts (${fmt.format(order.loyaltyDiscount)})',
               ),
             if (order.pointsEarned > 0)
-              billRow('Earned (this sale)', '+${order.pointsEarned} pts'),
+              billRow('Ganhos (nesta venda)', '+${order.pointsEarned} pts'),
             if (data.customer != null)
-              billRow('Balance', '${data.customer!.loyaltyPoints} pts'),
+              billRow('Saldo', '${data.customer!.loyaltyPoints} pts'),
             pw.SizedBox(height: 20),
           ] else
             pw.SizedBox(height: 12),
 
           pw.Center(
             child: pw.Text(
-              'Thank you for your purchase!',
+              'Obrigado pela compra!',
               style: pw.TextStyle(
                   fontSize: 9,
                   font: fontItalic,

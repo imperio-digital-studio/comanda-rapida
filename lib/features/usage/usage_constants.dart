@@ -14,53 +14,53 @@ const bool kUsageFirstRunDisclosure = true;
 /// to existing installs upgrading to this version alike: it is keyed on
 /// "disclosure shown" being absent from the usage box.
 const kUsageDisclosureText =
-    'Open POS counts which features you use. The counts stay on this device '
-    'and in your backups unless you choose to send them. See them or turn counting off in Usage '
-    'summary.';
+    'A Comanda Rápida conta quais funções você usa. As contagens ficam neste aparelho '
+    'e nos seus backups, a menos que você escolha enviar. Veja elas ou desligue a contagem em Uso '
+    'resumo.';
 
 /// Action label on the disclosure; opens the feedback & usage screen.
-const kUsageDisclosureAction = 'Usage summary';
+const kUsageDisclosureAction = 'Resumo de uso';
 
 /// Title of the feedback & usage screen.
-const kUsageScreenTitle = 'Feedback & usage summary';
+const kUsageScreenTitle = 'Opinião e resumo de uso';
 
 /// Instruction at the top of the feedback & usage screen.
 const kFeedbackInstruction =
-    "Choose the feature you'd like us to improve and tell us what's missing. "
-    'Send only the usage details related to it.';
+    "Escolha a função que você quer que a gente melhore e conte o que falta. "
+    'Envie só os detalhes de uso ligados a ela.';
 
 /// Friendly offline-first line shown under the instruction (UI only; never
 /// part of the sent text).
 const kOfflineFirstLine =
-    'Open POS works offline first. Text-based design and features that work '
-    'without the internet are always our top priority.';
+    'A Comanda Rápida funciona offline primeiro. Design baseado em texto e funções que funcionam '
+    'sem internet são sempre nossa maior prioridade.';
 
 /// Shorter form of [kOfflineFirstLine] used on the timed ask.
-const kOfflineFirstShortLine = 'Open POS works offline first.';
+const kOfflineFirstShortLine = 'A Comanda Rápida funciona offline primeiro.';
 
 /// Under the counts on the Usage summary screen (UI only, not sent):
 /// popping back to a screen counts it again.
-const kUsageScreenCountsNote = 'Screen counts are times the screen was shown.';
+const kUsageScreenCountsNote = 'Contagens de tela são vezes que a tela foi mostrada.';
 
 /// Under "Stop counting" while it is on.
 const kUsageCountingOffNote =
-    'Counting is off. Your earlier counts are kept. The same switch is Usage '
-    'counting in Features.';
+    'A contagem está desligada. Suas contagens anteriores são mantidas. O mesmo interruptor é Contagem de uso '
+    'em Funções.';
 
 /// Question above the feature-area choices.
-const kFeedbackAreaQuestion = 'Which part of Open POS should we improve?';
+const kFeedbackAreaQuestion = 'Que parte da Comanda Rápida devemos melhorar?';
 
 /// The single question of the timed ask (a SnackBar after a receipt is
 /// closed, see `UsageAskController`).
-const kFeedbackAskText = "What's the one thing you'd change about Open POS?";
+const kFeedbackAskText = "Qual é a única coisa que você mudaria na Comanda Rápida?";
 
 /// Action on the timed ask; opens the feedback & usage screen.
-const kFeedbackAskAction = 'Tell us';
+const kFeedbackAskAction = 'Conte para a gente';
 
 /// Support screen row.
-const kFeedbackSupportRowTitle = 'Send feedback & usage';
+const kFeedbackSupportRowTitle = 'Enviar opinião e uso';
 const kFeedbackSupportRowSubtitle =
-    'Tell us what to improve, and see what is counted';
+    'Conte o que melhorar e veja o que é contado';
 
 /// Longest message the shopkeeper can type.
 const kFeedbackMessageMaxLength = 500;
@@ -69,7 +69,7 @@ const kFeedbackMessageMaxLength = 500;
 /// or their mail app (the app itself never sends anything).
 const kUsageWhatsAppNumber = '9779802850777';
 const kUsageEmailAddress = 'mail@brandbuilder.com.np';
-const kUsageEmailSubject = 'Open POS usage summary';
+const kUsageEmailSubject = 'Resumo de uso da Comanda Rápida';
 
 /// wa.me links longer than this go to the share sheet as a .txt file
 /// instead (some WhatsApp builds and browsers truncate long links).
@@ -81,19 +81,19 @@ const kUsageSummaryFileName = 'open-pos-usage-summary.txt';
 /// Shown (with the summary copied to the clipboard) when WhatsApp or the
 /// mail app did not open.
 const kUsageWhatsAppUnavailable =
-    "WhatsApp didn't open. The summary was copied. Send it on WhatsApp to "
+    "O WhatsApp não abriu. O resumo foi copiado. Envie no WhatsApp para "
     '+977 9802850777.';
 const kUsageEmailUnavailable =
-    "No mail app opened. The summary was copied. Email it to "
+    "Nenhum app de e-mail abriu. O resumo foi copiado. Envie por e-mail para "
     '$kUsageEmailAddress.';
 
 /// Shown when a long summary went to the share sheet as a .txt file.
 const kUsageSharedAsFileHint =
-    'The summary is too long for a WhatsApp link, so it was shared as a '
-    'file. Send it on WhatsApp to +977 9802850777 or email it to '
+    'O resumo é longo demais para um link de WhatsApp, então foi compartilhado como '
+    'arquivo. Envie no WhatsApp para +977 9802850777 ou por e-mail para '
     '$kUsageEmailAddress.';
 
 /// Heading of the live preview. The email adds only the fixed subject.
 const kUsagePreviewHeading =
-    'Preview: the text that will be sent (email subject: '
+    'Prévia: o texto que será enviado (assunto do e-mail: '
     '"$kUsageEmailSubject")';

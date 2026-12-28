@@ -16,9 +16,9 @@ import 'package:pos_app/features/guides/presentation/guide_route_observer.dart';
 import 'package:pos_app/features/guides/presentation/guide_signals.dart';
 import 'package:pos_app/features/guides/presentation/guide_target.dart';
 
-const kGuideSkip = 'Skip';
-const kGuideSkipHint = 'Skip guide';
-const kGuideClose = 'Close';
+const kGuideSkip = 'Pular';
+const kGuideSkipHint = 'Pular guia';
+const kGuideClose = 'Fechar';
 
 /// Radius of the dot itself.
 const kGuideDotRadius = 8.0;
@@ -305,7 +305,7 @@ class _GuideLayerState extends ConsumerState<_GuideLayer>
       ));
     } else if (step != null && guide != null) {
       final text = (showDot ? _detourText : null) ?? step.text;
-      final label = 'Guide, step ${state.step + 1} of ${guide.steps.length}: '
+      final label = 'Guia, passo ${state.step + 1} de ${guide.steps.length}: '
           '$text';
       final bubble = _GuideBubble(
         text: text,

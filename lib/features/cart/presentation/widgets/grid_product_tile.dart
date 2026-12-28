@@ -131,7 +131,7 @@ class GridProductTile extends ConsumerWidget {
                 // ── Price ───────────────────────────────────────────────
                 Text(
                   outOfStock
-                      ? 'Out of stock'
+                      ? 'Sem estoque'
                       : fmt.format(product.price),
                   style: tt.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,

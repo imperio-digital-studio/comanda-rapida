@@ -32,10 +32,10 @@ class DangerSection extends ConsumerWidget {
       child: ListTile(
         leading: Icon(Icons.delete_forever_rounded, color: cs.error),
         title: Text(
-          'Factory Reset',
+          'Apagar tudo',
           style: TextStyle(color: cs.error, fontWeight: FontWeight.w600),
         ),
-        subtitle: const Text('Erase all data and restart onboarding'),
+        subtitle: const Text('Apague todos os dados e recomece a configuração'),
         trailing: Icon(Icons.chevron_right_rounded, color: cs.error),
         onTap: () => confirmReset(context, ref),
       ),
@@ -105,7 +105,7 @@ class DangerSection extends ConsumerWidget {
     try {
       await run;
     } catch (e) {
-      debugPrint('Backup before factory reset failed: $e');
+      debugPrint('Falha no backup antes de apagar tudo: $e');
       failed = true;
     }
     if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
@@ -124,7 +124,7 @@ class DangerSection extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -216,7 +216,7 @@ class _ResetDialogState extends State<_ResetDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           style: FilledButton.styleFrom(

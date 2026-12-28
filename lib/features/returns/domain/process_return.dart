@@ -50,11 +50,11 @@ Future<RefundResult> processReturn(
   return db.transaction(() async {
     final order = await db.ordersDao.getById(orderId);
     if (order == null) {
-      throw StateError('Order #$orderId not found');
+      throw StateError('Pedido #$orderId não encontrado');
     }
     if (order.status != 'completed' && order.status != 'refunded') {
       throw StateError(
-          'Order #$orderId is ${order.status} and cannot be refunded');
+          'Pedido #$orderId não pode ser estornado');
     }
 
     final refundable = await refundableAmount(db, order);
@@ -66,25 +66,25 @@ Future<RefundResult> processReturn(
     // A tip-only refund: no goods, just the tip still left.
     final tipOnly = refund == 0 && refundTip && tipLeft > 0;
     if (refund == 0 && refundTip && order.tipAmount > 0 && tipLeft <= 0) {
-      throw StateError('The tip was already refunded.');
+      throw StateError('A gorjeta já foi estornada.');
     }
     if (refundable <= 0 && !tipOnly) {
-      throw StateError('Order #$orderId has nothing left to refund');
+      throw StateError('Pedido #$orderId não tem mais nada para estornar');
     }
     if (!tipOnly && !(refund > 0)) {
       throw ArgumentError.value(
-          amount, 'amount', 'Refund amount must be greater than zero');
+          amount, 'amount', 'O valor do estorno deve ser maior que zero');
     }
     if (refund > refundable) {
       throw ArgumentError.value(amount, 'amount',
-          'Refund amount exceeds the $refundable still refundable');
+          'O valor do estorno passa dos $refundable ainda estornáveis');
     }
     // Read inside the transaction: a concurrent void or refund can't
     // restock twice. A tip-only refund never restocks.
     final restocked = restock && !tipOnly
         ? await applyRestock(
             db, order, await readRestockPlan(db, order, trackStock: trackStock),
-            reasonCode: 'return', note: 'Refund for Order')
+            reasonCode: 'return', note: 'Estorno do pedido')
         : RestockResult.nothing;
 
     final tipBack = tipLeft > 0 && (refundTip || refund >= refundable)

@@ -11,21 +11,21 @@ import 'package:pos_app/features/side_nav/presentation/side_nav.dart';
 import 'package:pos_app/shared/widgets/app_dialog.dart';
 
 const kFeaturesScreenIntro =
-    "Switch off what your shop doesn't use. Nothing is deleted: switch a "
-    'feature back on and its data is still there.';
+    "Desligue o que sua loja não usa. Nada é apagado: ligue uma "
+    'função de novo e os dados dela continuam lá.';
 
-const kTaxesOffTitle = 'Turn off Taxes?';
+const kTaxesOffTitle = 'Desligar Impostos?';
 const kTaxesOffBody =
-    "New sales won't add tax, and neither will held tickets when you finish "
-    'them. Your tax rates and default rate are kept, so they come back when '
-    'you turn Taxes on again.';
+    "Vendas novas não vão adicionar imposto, nem as comandas guardadas quando você terminar "
+    'elas. Suas alíquotas e a alíquota padrão ficam guardadas, então voltam quando '
+    'você ligar Impostos de novo.';
 
 /// Switching End-of-day close off while a day is open.
 const kEndOfDayOpenBody =
-    'A day is open. It stays open and you can close it after turning this '
-    'back on.';
+    'Um dia está aberto. Ele continua aberto e você pode fechar depois de ligar isso '
+    'de novo.';
 
-String _tickets(int n) => n == 1 ? '1 saved ticket' : '$n saved tickets';
+String _tickets(int n) => n == 1 ? '1 comanda guardada' : '$n comandas guardadas';
 
 /// What switching [f] off would hide that is in use right now, as the
 /// confirm text — null when nothing is (then it switches off at once).
@@ -40,26 +40,26 @@ String? hideConfirmBody(Feature f,
     Feature.endOfDay when dayOpen => kEndOfDayOpenBody,
     Feature.taxes => kTaxesOffBody,
     Feature.heldTickets when heldTickets > 0 =>
-      '${_tickets(heldTickets)} will be hidden until you turn this back on. '
-          'Nothing is deleted.',
+      '${_tickets(heldTickets)} ficarão ocultas até você ligar isso de novo. '
+          'Nada é apagado.',
     Feature.tables when tableTickets > 0 =>
-      '${tableTickets == 1 ? '1 open ticket has' : '$tableTickets open tickets have'} '
-          'a table. Tables will be hidden until you turn this back on. '
-          'Nothing is deleted.',
+      '${tableTickets == 1 ? '1 comanda aberta tem' : '$tableTickets comandas abertas têm'} '
+          'uma mesa. As mesas ficarão ocultas até você ligar isso de novo. '
+          'Nada é apagado.',
     Feature.customers when cartCustomer =>
-      'The customer on the current sale will be hidden until you turn this '
-          'back on. It is still saved with the sale.',
+      'O cliente da venda atual ficará oculto até você ligar isso '
+          'de novo. Ele continua salvo com a venda.',
     _ => null,
   };
 }
 
 /// "Needs Customers" under a child whose parent is off.
-String needsLine(Feature parent) => 'Needs ${parent.label}';
+String needsLine(Feature parent) => 'Precisa de ${parent.label}';
 
 /// The recount line shown once Stock tracking is back on.
 String stockRecountText(DateTime since) =>
-    "Stock wasn't tracked from ${DateFormat('d MMM yyyy').format(since)}. "
-    'Recount your stock.';
+    "O estoque não foi contado desde ${DateFormat('d MMM yyyy').format(since)}. "
+    'Conte seu estoque de novo.';
 
 /// Text-only list: a name, one line on what it does, and a switch.
 class FeaturesScreen extends ConsumerStatefulWidget {
@@ -128,18 +128,18 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
         context: context,
         builder: (ctx) => AppDialog(
           title: Text(
-              f == Feature.taxes ? kTaxesOffTitle : 'Turn off ${f.label}?'),
+              f == Feature.taxes ? kTaxesOffTitle : 'Desligar ${f.label}?'),
           content: Text(body),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+                child: const Text('Cancelar')),
             FilledButton(
                 key: f == Feature.taxes
                     ? const ValueKey('taxes-off-confirm')
                     : const ValueKey('feature-off-confirm'),
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Turn off')),
+                child: const Text('Desligar')),
           ],
         ),
       );
@@ -156,7 +156,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
 
     return Scaffold(
       drawer: const PosDrawer(),
-      appBar: AppBar(title: const Text('Features')),
+      appBar: AppBar(title: const Text('Funções')),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
@@ -228,7 +228,7 @@ class StockRecountLine extends ConsumerWidget {
           TextButton(
             onPressed: () =>
                 ref.read(settingsProvider.notifier).dismissStockRecount(),
-            child: const Text('Done'),
+            child: const Text('Pronto'),
           ),
         ],
       ),

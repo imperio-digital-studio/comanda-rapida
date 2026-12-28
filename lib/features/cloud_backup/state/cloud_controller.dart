@@ -41,35 +41,35 @@ enum CloudStage {
 
 /// Plain messages shown in the cloud UI.
 const kCloudOffline =
-    "Couldn't reach Cloud backup. Check the connection and try again.";
+    "Não foi possível alcançar o backup na nuvem. Confira a conexão e tente de novo.";
 const kCloudPurchaseUnconfirmed =
-    "We couldn't confirm the purchase yet. Try Restore purchases.";
-const kCloudNeedsSubscription = 'An active subscription is needed to back up.';
+    "Ainda não conseguimos confirmar a compra. Tente Restaurar compras.";
+const kCloudNeedsSubscription = 'É preciso uma assinatura ativa para fazer backup.';
 
 /// Sign in with Apple did not finish (not a cancel).
-const kCloudAppleFailed = "Couldn't sign in with Apple. Try again.";
+const kCloudAppleFailed = "Não foi possível entrar com a Apple. Tente de novo.";
 
 /// Delete account: the Apple sheet was closed. Nothing was sent.
-const kCloudNotDeleted = 'Account not deleted.';
+const kCloudNotDeleted = 'Conta não excluída.';
 
 /// Delete account: the server still wants a recent sign-in.
 const kCloudDeleteNeedsSignIn =
-    'For safety, sign in with Apple again, then delete.';
+    'Por segurança, entre com a Apple de novo e depois exclua.';
 
 /// Delete account: this session does not know its Apple ID (saved before
 /// it was kept). Nothing was sent.
 const kCloudDeleteSignInAgain =
-    'Sign out and sign in again, then delete your account.';
+    'Saia e entre de novo, depois exclua sua conta.';
 
 /// Delete account: the fresh sign-in came back as another account.
 /// Nothing was deleted.
 const kCloudDeleteNotConfirmed =
-    "Couldn't confirm this account. Nothing was deleted.";
+    "Não foi possível confirmar esta conta. Nada foi excluído.";
 
 /// Delete account: the Apple sheet answered for a different Apple ID.
 /// Nothing was sent.
 const kCloudOtherAppleId =
-    'Use the Apple Account you signed in with to delete this account.';
+    'Use a Conta Apple com que você entrou para excluir esta conta.';
 
 /// How long the plan buttons stay off after the store's purchase sheet
 /// has closed without the store saying how it ended. A purchase, a
@@ -79,39 +79,39 @@ const kCloudPurchaseSettle = Duration(seconds: 20);
 /// "Back up now" while the sample shop is loaded: practice data is never
 /// uploaded.
 const kCloudSampleShop =
-    'This is a sample shop. Cloud backup starts when you start your real shop.';
-const kCloudSignInFirst = 'Sign in to back up to the cloud.';
-const kCloudRestoreFirstTitle = 'Restore your shop first?';
-const kCloudRestoreFirstBody = 'This account already has cloud backups, '
-    'and this device has not made or restored one yet. Restore the latest '
-    'to bring your shop here, or start backing up this device anyway.';
-const kCloudNewerBackup = 'This backup was made by a newer version of Open '
-    'POS. Update the app to restore it.';
-const kCloudTooLarge = 'This backup is over 250 MB with receipt photos.';
-const kCloudNoPhotosNote = 'Backed up without receipt photos (over 250 MB).';
-const kCloudStopped = 'The backup was stopped.';
-const kCloudDeleteFailed = "Couldn't delete that backup. Try again.";
+    'Esta é uma loja de exemplo. O backup na nuvem começa quando você começar sua loja de verdade.';
+const kCloudSignInFirst = 'Entre para fazer backup na nuvem.';
+const kCloudRestoreFirstTitle = 'Restaurar sua loja primeiro?';
+const kCloudRestoreFirstBody = 'Esta conta já tem backups na nuvem, '
+    'e este aparelho ainda não fez nem restaurou nenhum. Restaure o mais recente '
+    'para trazer sua loja para cá, ou comece a fazer backup deste aparelho mesmo assim.';
+const kCloudNewerBackup = 'Este backup foi feito por uma versão mais nova da Comanda '
+    'Rápida. Atualize o app para restaurar.';
+const kCloudTooLarge = 'Este backup passa de 250 MB com as fotos de recibos.';
+const kCloudNoPhotosNote = 'Backup feito sem fotos de recibos (passa de 250 MB).';
+const kCloudStopped = 'O backup foi parado.';
+const kCloudDeleteFailed = "Não foi possível excluir esse backup. Tente de novo.";
 
 /// begin-upload answered for a backup id other than the one this device
 /// chose. The upload is abandoned.
 const kCloudUploadMismatch =
-    "Cloud backup answered for a different backup. Nothing was uploaded. "
-    'Try again.';
+    "O backup na nuvem respondeu por outro backup. Nada foi enviado. "
+    'Tente de novo.';
 
 /// This device backed up later than the newest backup the server lists:
 /// at least one backup is missing from the list (deleted, or not shown).
 const kCloudMissingBackups =
-    'Newer backups from this device are missing from the list.';
+    'Backups mais novos deste aparelho não estão na lista.';
 
 /// The downloaded file is not the one that was uploaded (its SHA-256
 /// differs from the listed one), or it cannot be read as a backup. The
 /// SHA-256 is a check for a damaged file and nothing more.
-const kCloudDamaged = "This backup is damaged and can't be restored.";
+const kCloudDamaged = "Este backup está danificado e não pode ser restaurado.";
 
 /// A cloud backup from before 2026-12-06 (a test build): it has no
 /// SHA-256 in the list and is not a backup zip this app can read.
-const kCloudOldBackup = 'This backup was made by a test version of Open '
-    "POS and can't be restored. Delete it and back up again.";
+const kCloudOldBackup = 'Este backup foi feito por uma versão de teste da Comanda '
+    "Rápida e não pode ser restaurado. Exclua ele e faça backup de novo.";
 
 /// What a downloaded backup's own manifest says: the Open POS database
 /// version, when it was made and (when written) on which device.
@@ -198,7 +198,7 @@ class CloudController extends ChangeNotifier {
     this.status,
     CloudUploadState? uploadState,
     required this.schemaVersion,
-    this.deviceLabel = 'iPhone or iPad',
+    this.deviceLabel = 'iPhone ou iPad',
     this.maxBackupBytes = kCloudMaxBackupBytes,
     bool Function()? isSampleShop,
     this.apple = const PluginAppleSignIn(),
@@ -622,7 +622,7 @@ class CloudController extends ChangeNotifier {
           // Local steps (snapshot, checksum) read the shop's files: a
           // restore waits for them to end rather than giving up.
           uploadState.localStep = true;
-          _progress('Making the backup', null);
+          _progress('Fazendo o backup', null);
           zip = await (includePhotos
               ? makeSnapshot(dir, deviceName)
               : (makeSnapshotNoPhotos ?? makeSnapshot)(dir, deviceName));
@@ -632,7 +632,7 @@ class CloudController extends ChangeNotifier {
               tooLarge = includePhotos;
               throw UploadException(includePhotos
                   ? kCloudTooLarge
-                  : 'This backup is over 250 MB even without receipt photos.');
+                  : 'Este backup passa de 250 MB mesmo sem fotos de recibos.');
             }
             // Automatic: the same backup without the photos, and a note.
             await zip.delete();
@@ -640,7 +640,7 @@ class CloudController extends ChangeNotifier {
             zip = await (makeSnapshotNoPhotos ?? makeSnapshot)(dir, deviceName);
             if (await zip.length() > maxBackupBytes) {
               throw UploadException(
-                  'This backup is over 250 MB even without receipt photos.');
+                  'Este backup passa de 250 MB mesmo sem fotos de recibos.');
             }
             note = kCloudNoPhotosNote;
           }
@@ -686,7 +686,7 @@ class CloudController extends ChangeNotifier {
               !ticket.objectPath.startsWith('$userId/')) {
             throw UploadException(kCloudUploadMismatch);
           }
-          _progress('Uploading', 0);
+          _progress('Enviando', 0);
           await TusUploader(
             client: api.httpClient,
             accessToken: api.accessToken,
@@ -695,7 +695,7 @@ class CloudController extends ChangeNotifier {
             cancelled: () => uploadState.cancelRequested,
           ).upload(zip, ticket.objectPath,
               onProgress: (s, total) =>
-                  _progress('Uploading', total == 0 ? 1 : s / total));
+                  _progress('Enviando', total == 0 ? 1 : s / total));
           _stopIfAsked();
           await api.invoke('finish-upload', {'backup_id': ticket.uploadId});
           uploadId = null;
@@ -789,19 +789,19 @@ class CloudController extends ChangeNotifier {
       final zip = File(p.join(dir.path, 'cloud-restore-${b.id}.zip'));
       var keep = false;
       try {
-        _progress('Downloading', null);
+        _progress('Baixando', null);
         final url = await api.downloadUrl(b.id);
         try {
           await api.download(url, zip,
               expectedBytes: b.sizeBytes,
               onProgress: (r, t) =>
-                  _progress('Downloading', t == null || t == 0 ? null : r / t));
+                  _progress('Baixando', t == null || t == 0 ? null : r / t));
         } on CloudApiException catch (e) {
           if (e.code != kDownloadSizeMismatch) rethrow;
           error = kCloudDamaged;
           return;
         }
-        _progress('Checking', null);
+        _progress('Verificando', null);
         if (await sha256OfFile(zip) != want) {
           error = kCloudDamaged;
           return;

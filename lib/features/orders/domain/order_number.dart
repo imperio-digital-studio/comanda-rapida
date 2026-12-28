@@ -22,9 +22,15 @@ extension OrderNumberX on Order {
   String get billNo => formatBillNo(
       id: id, invoiceNo: invoiceNo, invoicePrefix: invoicePrefix);
 
-  /// The payment method as a receipt prints it: `Cash`, `Card`. An order
-  /// with none on record (an old CSV import) reads `Not recorded`.
-  String get paymentLabel => paymentMethod.isEmpty
-      ? 'Not recorded'
-      : '${paymentMethod[0].toUpperCase()}${paymentMethod.substring(1)}';
+  /// The payment method as a receipt prints it: `Dinheiro`, `Cartão`. An
+  /// order with none on record (an old CSV import) reads `Não registrado`.
+  String get paymentLabel => paymentMethodLabel(paymentMethod);
 }
+
+/// Stored payment method (`cash`, `card`, …) as the user reads it.
+String paymentMethodLabel(String method) => switch (method) {
+      '' => 'Não registrado',
+      'cash' => 'Dinheiro',
+      'card' => 'Cartão',
+      _ => '${method[0].toUpperCase()}${method.substring(1)}',
+    };

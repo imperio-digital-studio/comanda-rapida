@@ -36,7 +36,7 @@ class TablesScreen extends ConsumerWidget {
       drawer: const PosDrawer(),
       appBar: AppBar(
         leading: showBack ? const BackButton() : null,
-        title: const Text('Tables'),
+        title: const Text('Mesas'),
       ),
       floatingActionButton: tablesAsync.hasError ||
               tablesAsync.valueOrNull?.isEmpty == false
@@ -50,7 +50,7 @@ class TablesScreen extends ConsumerWidget {
           : null,
       body: tablesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
         data: (tables) {
           if (tables.isEmpty) {
             return AppEmptyState(
@@ -110,14 +110,14 @@ class TablesScreen extends ConsumerWidget {
   }) {
     if (isCurrentCart) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${table.name} is already on this ticket')),
+        SnackBar(content: Text('${table.name} já está nesta comanda')),
       );
       return;
     }
     ref.read(cartSessionProvider.notifier).setTable(table.id);
     final msg = occupant == null
-        ? '${table.name} assigned'
-        : '${table.name} reassigned (was on ticket for $occupant)';
+        ? '${table.name} atribuída'
+        : '${table.name} reatribuída (estava na comanda de $occupant)';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(msg)),
     );
@@ -142,21 +142,21 @@ class TablesScreen extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: Text('Delete ${table.name}?'),
+        title: Text('Excluir ${table.name}?'),
         content: const Text(
-          'This removes the table from the floor list. Past orders that '
-          'referenced it keep their record.',
+          'Isso remove a mesa da lista do salão. Pedidos passados que '
+          'referenciaram ela mantêm o registro.',
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
             style: FilledButton.styleFrom(
                 backgroundColor: Theme.of(ctx).colorScheme.error,
                 foregroundColor: Theme.of(ctx).colorScheme.onError),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -169,7 +169,7 @@ class TablesScreen extends ConsumerWidget {
         await db.tablesDao.deleteById(table.id);
         return true;
       },
-      failurePrefix: 'Delete failed',
+      failurePrefix: 'Falha ao excluir',
     );
   }
 }
@@ -237,7 +237,7 @@ class _TableCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        isOccupied ? 'Occupied' : 'Free',
+                        isOccupied ? 'Ocupada' : 'Livre',
                         style: tt.labelSmall?.copyWith(
                           color: accent,
                           fontWeight: FontWeight.bold,
@@ -249,7 +249,7 @@ class _TableCard extends StatelessWidget {
                   PopupMenuButton<_TableAction>(
                     icon: Icon(Icons.more_vert_rounded,
                         color: cs.onSurfaceVariant),
-                    tooltip: 'Table actions',
+                    tooltip: 'Ações da mesa',
                     onSelected: (a) {
                       switch (a) {
                         case _TableAction.edit:
@@ -263,7 +263,7 @@ class _TableCard extends StatelessWidget {
                         value: _TableAction.edit,
                         child: ListTile(
                           leading: Icon(Icons.edit_outlined),
-                          title: Text('Edit'),
+                          title: Text('Editar'),
                           contentPadding: EdgeInsets.zero,
                         ),
                       ),
@@ -272,7 +272,7 @@ class _TableCard extends StatelessWidget {
                         child: ListTile(
                           leading: Icon(Icons.delete_outline_rounded,
                               color: cs.error),
-                          title: Text('Delete',
+                          title: Text('Excluir',
                               style: TextStyle(color: cs.error)),
                           contentPadding: EdgeInsets.zero,
                         ),
@@ -294,7 +294,7 @@ class _TableCard extends StatelessWidget {
                   Icon(Icons.people_alt_outlined,
                       size: 16, color: cs.onSurfaceVariant),
                   const SizedBox(width: 4),
-                  Text('${table.capacity} seats',
+                  Text('${table.capacity} lugares',
                       style: tt.bodySmall
                           ?.copyWith(color: cs.onSurfaceVariant)),
                 ],
@@ -357,7 +357,7 @@ class _TableFormState extends ConsumerState<_TableForm> {
     final name = _nameCtrl.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Name is required')),
+        const SnackBar(content: Text('O nome é obrigatório')),
       );
       return;
     }
@@ -382,7 +382,7 @@ class _TableFormState extends ConsumerState<_TableForm> {
         );
         return true;
       },
-      failurePrefix: 'Save failed',
+      failurePrefix: 'Falha ao salvar',
     );
     if (mounted) setState(() => _saving = false);
     if (ok == true && mounted) Navigator.pop(context);
@@ -397,15 +397,15 @@ class _TableFormState extends ConsumerState<_TableForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(isEdit ? 'Edit Table' : 'Add Table',
+          Text(isEdit ? 'Editar mesa' : 'Adicionar mesa',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           TextField(
             controller: _nameCtrl,
             autofocus: !isEdit,
             decoration: const InputDecoration(
-              labelText: 'Name / number',
-              hintText: 'T1, Window 4, Patio 2…',
+              labelText: 'Nome / número',
+              hintText: 'M1, Janela 4, Varanda 2…',
               border: OutlineInputBorder(),
             ),
             textInputAction: TextInputAction.next,
@@ -416,7 +416,7 @@ class _TableFormState extends ConsumerState<_TableForm> {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(
-              labelText: 'Seats',
+              labelText: 'Lugares',
               border: OutlineInputBorder(),
             ),
           ),
@@ -424,7 +424,7 @@ class _TableFormState extends ConsumerState<_TableForm> {
           TextField(
             controller: _notesCtrl,
             decoration: const InputDecoration(
-              labelText: 'Notes (optional)',
+              labelText: 'Observações (opcional)',
               border: OutlineInputBorder(),
             ),
             maxLines: 2,
@@ -440,7 +440,7 @@ class _TableFormState extends ConsumerState<_TableForm> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : Text(isEdit ? 'Save changes' : 'Add table'),
+                  : Text(isEdit ? 'Salvar alterações' : 'Adicionar mesa'),
             ),
           ),
           const SizedBox(height: 8),

@@ -7,7 +7,7 @@ const _kSupportWhatsAppDigits = '9779802850777';
 
 /// Shown when nothing could open the WhatsApp chat.
 const kSupportWhatsAppUnavailable =
-    "WhatsApp didn't open. Message us on WhatsApp at $kSupportWhatsAppDisplay.";
+    "O WhatsApp não abriu. Fale com a gente no WhatsApp em $kSupportWhatsAppDisplay.";
 
 /// How long the "didn't open" messages stay up.
 const kLinkFailureMessageDuration = Duration(seconds: 8);
@@ -60,7 +60,7 @@ const kSupportEmail = 'support@rebuzzpos.com';
 
 /// Shown when no mail app opened.
 const kSupportMailUnavailable =
-    'No mail app opened. Email us at $kSupportEmail.';
+    'Nenhum app de e-mail abriu. Envie e-mail para $kSupportEmail.';
 
 /// Opens a new email to support in the mail app. Never throws: false from
 /// `launchUrl` and a `PlatformException` both give false.
@@ -88,7 +88,7 @@ Future<void> openSupportMailOrExplain(
 }
 
 /// Shown when the browser did not open the RebuzzPOS site.
-const kSiteUnavailable = "Couldn't open the browser. Visit rebuzzpos.com.";
+const kSiteUnavailable = "Não foi possível abrir o navegador. Visite rebuzzpos.com.";
 
 /// Opens rebuzzpos.com in the browser, and when nothing opens says so.
 /// A user-initiated hand-off; never throws.

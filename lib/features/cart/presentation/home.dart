@@ -320,7 +320,7 @@ class _ThemeToggleButton extends ConsumerWidget {
       ThemeMode.system =>
         MediaQuery.platformBrightnessOf(context) == Brightness.dark,
     };
-    final label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    final label = dark ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
     return IconButton(
       icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
       tooltip: label,

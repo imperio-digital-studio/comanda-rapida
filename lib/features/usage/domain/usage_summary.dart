@@ -194,7 +194,7 @@ bool canSendUsageSummary(UsageSelection s, String message) =>
 
 // ── The payload ──────────────────────────────────────────────────────────────
 
-const kUsageSummaryHeader = 'Open POS feedback and usage summary';
+const kUsageSummaryHeader = 'Opinião e resumo de uso da Comanda Rápida';
 
 /// Line that starts the shopkeeper's own words; everything after it is the
 /// message. It is always the last section, so nothing typed can be
@@ -228,11 +228,11 @@ String buildUsageSummary({
     for (final a in FeatureArea.values)
       if (selection.picked.contains(a)) a.label,
   ];
-  if (picked.isNotEmpty) lines.add('Improve: ${picked.join(', ')}');
+  if (picked.isNotEmpty) lines.add('Melhorar: ${picked.join(\', \')}');
 
   for (final area in FeatureArea.values) {
     if (!selection.tickedAreas.contains(area)) continue;
-    lines.add('${area.label} usage:');
+    lines.add('Uso de ${area.label}:');
     for (final e in UsageEvent.of(area)) {
       final c = counts[e];
       final n = c?.count ?? 0;
@@ -242,8 +242,8 @@ String buildUsageSummary({
           ? ''
           : first == last
               ? ' ($first)'
-              : ' ($first to $last)';
-      lines.add('- ${e.name}: ${n < 0 ? 0 : n}$when');
+              : ' ($first até $last)';
+      lines.add('- ${e.label}: ${n < 0 ? 0 : n}$when');
     }
   }
 
@@ -252,22 +252,22 @@ String buildUsageSummary({
         p.hasMatch(v) ? v : fallback;
     final os = env.osMajorVersion;
     lines
-        .add('App: Open POS ${safe(env.appVersion, _versionPattern, 'unknown')}'
-            ', ${safe(env.platform, _platformPattern, 'other')}'
+        .add('App: Comanda Rápida ${safe(env.appVersion, _versionPattern, \'desconhecida\')}'
+            ', ${safe(env.platform, _platformPattern, \'outra\')}'
             ', OS ${os == null || os < 0 || os > 999 ? 'unknown' : os}'
-            ', locale ${safe(env.locale, _localePattern, 'unknown')}'
-            ', currency ${safe(env.currencyCode, _currencyPattern, 'other')}');
+            ', idioma ${safe(env.locale, _localePattern, \'desconhecido\')}'
+            ', moeda ${safe(env.currencyCode, _currencyPattern, \'outra\')}');
   }
 
   if (selection.shopSize && shop != null) {
-    lines.add('Shop size: products ${sizeBucket(shop.products)}'
-        ', orders in last 7 days ${sizeBucket(shop.ordersLast7Days)}'
-        ', customers ${sizeBucket(shop.customers)}');
+    lines.add('Tamanho da loja: produtos ${sizeBucket(shop.products)}'
+        ', pedidos nos últimos 7 dias ${sizeBucket(shop.ordersLast7Days)}'
+        ', clientes ${sizeBucket(shop.customers)}');
   }
 
   // A fixed label from the enum, never stored text.
   if (selection.businessType && businessType != null) {
-    lines.add('Business type: ${businessType.usageLabel}');
+    lines.add('Tipo de negócio: ${businessType.usageLabel}');
   }
 
   final text = normalizeFeedbackMessage(message);

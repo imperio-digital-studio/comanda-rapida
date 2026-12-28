@@ -1,15 +1,15 @@
 /// The parts of Open POS a shopkeeper can ask us to improve. Every
 /// [UsageEvent] belongs to exactly one of them.
 enum FeatureArea {
-  selling('Selling'),
-  receiptsPrinting('Receipts & printing'),
-  productsStock('Products & stock'),
-  customersLoyalty('Customers & loyalty'),
-  reports('Reports'),
-  expenses('Expenses'),
+  selling('Vendas'),
+  receiptsPrinting('Recibos e impressão'),
+  productsStock('Produtos e estoque'),
+  customersLoyalty('Clientes e fidelidade'),
+  reports('Relatórios'),
+  expenses('Despesas'),
   backup('Backup'),
-  importExport('Import/export'),
-  other('Other');
+  importExport('Importar/exportar'),
+  other('Outros');
 
   const FeatureArea(this.label);
 
@@ -80,6 +80,45 @@ enum UsageEvent {
   const UsageEvent(this.area);
 
   final FeatureArea area;
+
+  /// Nome legível em português, para a tela de uso e o resumo enviado.
+  String get label => switch (this) {
+        UsageEvent.screenSell => 'Tela da comanda',
+        UsageEvent.screenPayment => 'Tela de pagamento',
+        UsageEvent.screenOrders => 'Tela de pedidos',
+        UsageEvent.screenOrderDetail => 'Tela de detalhe do pedido',
+        UsageEvent.screenTables => 'Tela de mesas',
+        UsageEvent.saleCompleted => 'Venda concluída',
+        UsageEvent.refundIssued => 'Estorno feito',
+        UsageEvent.orderVoided => 'Pedido cancelado',
+        UsageEvent.ticketHeld => 'Comanda guardada',
+        UsageEvent.discountApplied => 'Desconto aplicado',
+        UsageEvent.productSearched => 'Produto buscado',
+        UsageEvent.screenReceipt => 'Tela do recibo',
+        UsageEvent.screenPrinterSetup => 'Tela da impressora',
+        UsageEvent.receiptPrinted => 'Recibo impresso',
+        UsageEvent.receiptShared => 'Recibo compartilhado',
+        UsageEvent.screenProducts => 'Tela de produtos',
+        UsageEvent.screenProductForm => 'Tela de formulário de produto',
+        UsageEvent.screenCategories => 'Tela de categorias',
+        UsageEvent.screenInventory => 'Tela de estoque',
+        UsageEvent.screenCustomers => 'Tela de clientes',
+        UsageEvent.customerAddedToSale => 'Cliente adicionado à venda',
+        UsageEvent.loyaltyPointsRedeemed => 'Pontos de fidelidade usados',
+        UsageEvent.reportViewed => 'Relatório visto',
+        UsageEvent.screenExpenses => 'Tela de despesas',
+        UsageEvent.expenseAdded => 'Despesa adicionada',
+        UsageEvent.screenBackup => 'Tela de backup',
+        UsageEvent.backupCreated => 'Backup criado',
+        UsageEvent.backupRestored => 'Backup restaurado',
+        UsageEvent.csvImported => 'CSV importado',
+        UsageEvent.csvExported => 'CSV exportado',
+        UsageEvent.screenSettings => 'Tela de configurações',
+        UsageEvent.screenStoreProfile => 'Tela de perfil da loja',
+        UsageEvent.screenTaxSettings => 'Tela de impostos',
+        UsageEvent.screenAuditLog => 'Tela de registro de atividades',
+        UsageEvent.screenHelp => 'Tela de ajuda',
+      };
 
   /// The events of [area], in declaration order.
   static List<UsageEvent> of(FeatureArea area) => [

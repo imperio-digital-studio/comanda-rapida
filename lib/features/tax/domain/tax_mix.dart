@@ -14,11 +14,11 @@ String? taxMixProblem(Iterable<TaxRate> rates) {
       .where((r) => !r.isCompound && r.inclusionType != 'inclusive')
       .firstOrNull;
   if (inclusiveOnTop == null || exclusiveSide == null) return null;
-  return "${inclusiveOnTop.name} is in the price and on top of other taxes, "
-      "so it can't go with ${exclusiveSide.name}, which is added to the price.";
+  return "${inclusiveOnTop.name} está no preço e por cima de outros impostos, "
+      "então não pode ir com ${exclusiveSide.name}, que é adicionado ao preço.";
 }
 
 /// "Exclusive", "Inclusive · on top", … for lists of rates.
 String taxRateKindLabel(TaxRate r) =>
-    '${r.inclusionType == 'inclusive' ? 'Inclusive' : 'Exclusive'}'
-    '${r.isCompound ? ' · on top' : ''}';
+    '${r.inclusionType == 'inclusive' ? 'Incluído' : 'Exclusivo'}'
+    '${r.isCompound ? \' · por cima\' : \'\'}';

@@ -9,7 +9,7 @@ const Duration kLongGap = Duration(hours: 12);
 
 /// The note stored on an automatic gap close.
 const kGapCloseNote =
-    'Till was closed. Recorded automatically; cash was not counted.';
+    'O caixa estava fechado. Registrado automaticamente; o dinheiro não foi contado.';
 
 /// Sales, refunds and voids made between the last close and now, while no
 /// shift was open. By the DAO's rule they land in the next shift opened.
@@ -48,21 +48,19 @@ String? gapMessage(GapInfo? gap) {
   final other = gap.refunds + gap.voids;
   final total = gap.sales + other;
   final parts = [
-    if (gap.sales > 0) gap.sales == 1 ? '1 sale' : '${gap.sales} sales',
-    if (other > 0) other == 1 ? '1 refund or void' : '$other refunds or voids',
+    if (gap.sales > 0) gap.sales == 1 ? '1 venda' : '${gap.sales} vendas',
+    if (other > 0) other == 1 ? '1 estorno ou cancelamento' : '$other estornos ou cancelamentos',
   ];
-  final was = total == 1 ? 'was' : 'were';
-  final they = total == 1 ? 'It is' : 'They are';
-  return '${parts.join(' and ')} $was made while the till was closed. '
-      '$they included in this day.';
+  return 'Houve ${parts.join(' e ')} com o caixa fechado. '
+      'Isso entra neste dia.';
 }
 
 /// Shown under the opening cash when it comes from an uncounted close.
 const kOpeningFromUncountedNote =
-    'Expected cash from the last day (not counted)';
+    'Dinheiro esperado do último dia (não contado)';
 
 /// Shown under the opening cash when it comes from a counted close.
-const kOpeningFromCountedNote = 'Cash counted at the last close';
+const kOpeningFromCountedNote = 'Dinheiro contado no último fechamento';
 
 /// The opening cash to suggest, and where it came from.
 class OpeningSuggestion {
@@ -80,17 +78,17 @@ class OpeningSuggestion {
 /// Shown on the close screen when the device clock is behind the window
 /// start: what it records now falls before the window and is never counted.
 const kClockBehindNote =
-    "This device's clock is earlier than the last close. Sales recorded "
-    "with the earlier time aren't in this day.";
+    "O relógio deste aparelho está antes do último fechamento. Vendas registradas "
+    "com o horário anterior não estão neste dia.";
 
 /// The open-form line when a day has been closed before.
-const kTillClosedNote = 'No day is open. You can keep selling; sales made '
-    'while the till is closed are counted in the next day you open.';
+const kTillClosedNote = 'Nenhum dia está aberto. Você pode continuar vendendo; vendas feitas '
+    'com o caixa fechado contam no próximo dia que você abrir.';
 
 /// The open-form line before the first day ever: there is no earlier close
 /// for the window to start from, so it starts at the opening.
 const kFirstDayNote =
-    "This is your first day. Sales made before you open it aren't included.";
+    "Este é seu primeiro dia. Vendas feitas antes de abrir não entram.";
 
 /// [kClockBehindNote] when [now] is before [windowStart], else null.
 String? clockBehindNote(DateTime now, DateTime? windowStart) =>
@@ -104,12 +102,12 @@ String? longOpenNote(DateTime windowStart, DateTime now) {
   final String n;
   if (d < const Duration(days: 2)) {
     final h = d.inHours;
-    n = h == 1 ? '1 hour' : '$h hours';
+    n = h == 1 ? '1 hora' : '$h horas';
   } else {
     final days = d.inDays;
-    n = days == 1 ? '1 day' : '$days days';
+    n = days == 1 ? '1 dia' : '$days dias';
   }
-  return 'This day has been open for $n.';
+  return 'Este dia está aberto há $n.';
 }
 
 /// Till-session operations on top of [ShiftsDao]: the clock clamp, the gap
@@ -182,7 +180,7 @@ class ShiftService {
       _dao.transaction(() async {
         final last = await _dao.lastClosedShift();
         if (last == null) {
-          throw const ShiftStateException('There is no earlier close');
+          throw const ShiftStateException('Não há fechamento anterior');
         }
         final at = _clamp(now ?? DateTime.now(), last.closedAt);
         final opening = (await suggestedOpeningCash())?.amount ?? 0;
@@ -206,7 +204,7 @@ class ShiftService {
     for (final r in await db.taxDao.getAll()) {
       if (r.isActive && r.name.trim().isNotEmpty) return r.name.trim();
     }
-    return 'Tax';
+    return 'Imposto';
   }
 
   static DateTime _clamp(DateTime t, DateTime? floor) =>

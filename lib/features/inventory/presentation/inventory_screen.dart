@@ -59,12 +59,12 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                 controller: _searchCtrl,
                 autofocus: true,
                 decoration: const InputDecoration(
-                  hintText: 'Search products...',
+                  hintText: 'Buscar produtos...',
                   border: InputBorder.none,
                 ),
                 onChanged: (v) => setState(() => _search = v),
               )
-            : const Text('Inventory'),
+            : const Text('Estoque'),
         actions: [
           IconButton(
             icon: Icon(
@@ -83,7 +83,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
               Icons.sort_by_alpha_rounded,
               color: cs.onSurfaceVariant,
             ),
-            tooltip: _sortAZ ? 'Sort Z→A' : 'Sort A→Z',
+            tooltip: _sortAZ ? 'Ordenar Z→A' : 'Ordenar A→Z',
             onPressed: () => setState(() => _sortAZ = !_sortAZ),
           ),
         ],
@@ -176,7 +176,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
     );
   }

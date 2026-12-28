@@ -35,7 +35,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         from: _customRange!.start,
         to: _customRange!.end
             .add(const Duration(hours: 23, minutes: 59, seconds: 59)),
-        label: 'Custom Range',
+        label: 'Período personalizado',
       );
     }
     return ReportQuery(from: _period.from, to: _period.to, label: _period.label);
@@ -65,14 +65,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     return Scaffold(
       drawer: const PosDrawer(),
       appBar: AppBar(
-        title: const Text('Reports'),
+        title: const Text('Relatórios'),
         actions: [
           IconButton(
             icon: Icon(
               Icons.calendar_month_rounded,
               color: _customRange != null ? cs.primary : null,
             ),
-            tooltip: 'Custom date range',
+            tooltip: 'Período personalizado',
             onPressed: _pickDateRange,
           ),
         ],
@@ -154,7 +154,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(32),
-                      child: Center(child: Text('Error: $e')),
+                      child: Center(child: Text('Erro: $e')),
                     ),
                   ],
                 ),

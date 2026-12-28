@@ -55,7 +55,7 @@ Future<void> confirmAndRestoreBackup(
   } catch (e) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Not a usable backup: $e')),
+        SnackBar(content: Text('Backup não utilizável: $e')),
       );
     }
     return;
@@ -67,31 +67,31 @@ Future<void> confirmAndRestoreBackup(
   if (!context.mounted) return;
   final photos = manifest.photos.isEmpty
       ? ''
-      : ', with ${manifest.photos.length} '
-          'receipt photo${manifest.photos.length == 1 ? '' : 's'}';
+      : ', com ${manifest.photos.length} '
+          'foto${manifest.photos.length == 1 ? '' : 's'} de recibo';
   final head = origin == null
-      ? 'Backup from $when ($size)$photos.'
-      : '$origin\n\nSize: $size$photos.';
+      ? 'Backup de $when ($size)$photos.'
+      : '$origin\n\nTamanho: $size$photos.';
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (context) => AppDialog(
       title:
-          Text(warning ? 'Not the date in the list' : 'Restore this backup?'),
+          Text(warning ? 'Não é a data da lista' : 'Restaurar este backup?'),
       content: Text(
         key: const ValueKey('restore-confirm-text'),
         '$head\n\n'
-        '${manifest.photosIncluded ? '' : "This backup doesn't include "
-            'receipt photos; the ones on this device are kept.\n\n'}'
-        'This REPLACES all current data — products, orders, customers, '
-        'settings — with the backup. The app will restart.\n\n'
-        'Tip: create a fresh backup first if you might need today\'s data.',
+        '${manifest.photosIncluded ? '' : 'Este backup não inclui '
+            'fotos de recibos; as deste aparelho são mantidas.\n\n'}'
+        'Isso SUBSTITUI todos os dados atuais — produtos, pedidos, clientes, '
+        'configurações — pelo backup. O app vai reiniciar.\n\n'
+        'Dica: crie um backup novo primeiro se puder precisar dos dados de hoje.',
       ),
       actions: [
         TextButton(
           key: const ValueKey('restore-confirm-cancel'),
           autofocus: warning,
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           key: const ValueKey('restore-confirm-restore'),
@@ -100,7 +100,7 @@ Future<void> confirmAndRestoreBackup(
             foregroundColor: Theme.of(context).colorScheme.onError,
           ),
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Restore & restart'),
+          child: const Text('Restaurar e reiniciar'),
         ),
       ],
     ),
@@ -155,7 +155,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Backup failed: $e')),
+          SnackBar(content: Text('Falha no backup: $e')),
         );
       }
     } finally {
@@ -167,7 +167,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['zip'],
-      dialogTitle: 'Choose a POS backup (.zip)',
+      dialogTitle: 'Escolha um backup da Comanda Rápida (.zip)',
     );
     final path = result?.files.single.path;
     if (path == null) return;
@@ -209,13 +209,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       usage.record(UsageEvent.csvExported);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$type exported successfully')),
+          SnackBar(content: Text('Exportação concluída: $type')),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Export failed: $e')),
+          SnackBar(content: Text('Falha ao exportar: $e')),
         );
       }
     } finally {
@@ -228,7 +228,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AppDialog(
-        title: Text('Import $type?'),
+        title: Text('Importar $type?'),
         content: Text(isOrders
             ? csvImportExplanation.orders
             : isExpenses
@@ -239,11 +239,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Proceed'),
+            child: const Text('Continuar'),
           ),
         ],
       ),
@@ -299,7 +299,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content: Text(
-                  'Import failed, nothing was changed: ${e is FormatException ? e.message : e}')),
+                  'Falha ao importar, nada foi alterado: ${e is FormatException ? e.message : e}')),
         );
       }
     } finally {
@@ -319,11 +319,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Backup & Restore'),
+        title: const Text('Backup e restauração'),
         actions: [
           Builder(
             builder: (buttonContext) => IconButton(
-              tooltip: 'Back up everything',
+              tooltip: 'Fazer backup de tudo',
               icon: const Icon(Icons.archive_outlined),
               onPressed: _isSnapshotting
                   ? null
@@ -335,18 +335,18 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _SectionHeader('Full backup', cs, tt),
+          _SectionHeader('Backup completo', cs, tt),
           _BackupTile(
-            title: 'Back up everything',
-            subtitle: 'Sales, catalog, customers & settings in one .zip',
+            title: 'Fazer backup de tudo',
+            subtitle: 'Vendas, cardápio, clientes e configurações em um .zip',
             icon: Icons.archive_outlined,
             color: cs.primary,
             onTap: _isSnapshotting ? null : _createFullBackup,
             isLoading: _isSnapshotting,
           ),
           _BackupTile(
-            title: 'Restore from file',
-            subtitle: 'Replace all data with a backup .zip, then restart',
+            title: 'Restaurar de arquivo',
+            subtitle: 'Substitua todos os dados por um backup .zip e reinicie',
             icon: Icons.settings_backup_restore_rounded,
             color: cs.error,
             onTap: _isSnapshotting ? null : (_) => _restoreFromFile(),
@@ -371,7 +371,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                             await endAutoBackupPrunePause();
                             if (mounted) setState(() {});
                           },
-                          child: const Text('Dismiss'),
+                          child: const Text('Dispensar'),
                         ),
                       ),
                     ],
@@ -383,110 +383,110 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           _buildInfoCard(cs, tt),
           if (csv) ...[
             const SizedBox(height: 24),
-            _SectionHeader('Products', cs, tt),
+            _SectionHeader('Produtos', cs, tt),
             _BackupTile(
-              title: 'Export Products',
-              subtitle: 'Download your catalog as CSV',
+              title: 'Exportar produtos',
+              subtitle: 'Baixe seu cardápio como CSV',
               icon: Icons.upload_rounded,
               color: cs.primary,
               onTap: _isExporting
                   ? null
-                  : (origin) => _runExport('Products',
+                  : (origin) => _runExport('Produtos',
                       () => repo.exportProducts(shareOrigin: origin)),
               isLoading: _isExporting,
             ),
             _BackupTile(
-              title: 'Import Products',
-              subtitle: 'Upload CSV to restore or update catalog',
+              title: 'Importar produtos',
+              subtitle: 'Envie um CSV para restaurar ou atualizar o cardápio',
               icon: Icons.download_rounded,
               color: cs.secondary,
               onTap: _isImporting
                   ? null
-                  : (_) => _confirmAndImport('Products', true),
+                  : (_) => _confirmAndImport('Produtos', true),
               isLoading: _isImporting,
             ),
             if (flags.customers) ...[
               const SizedBox(height: 20),
-              _SectionHeader('Customers', cs, tt),
+              _SectionHeader('Clientes', cs, tt),
               _BackupTile(
-                title: 'Export Customers',
-                subtitle: 'Download customer list as CSV',
+                title: 'Exportar clientes',
+                subtitle: 'Baixe a lista de clientes como CSV',
                 icon: Icons.people_outline_rounded,
                 color: cs.primary,
                 onTap: _isExporting
                     ? null
-                    : (origin) => _runExport('Customers',
+                    : (origin) => _runExport('Clientes',
                         () => repo.exportCustomers(shareOrigin: origin)),
                 isLoading: _isExporting,
               ),
               _BackupTile(
-                title: 'Import Customers',
-                subtitle: 'Upload CSV to restore customers',
+                title: 'Importar clientes',
+                subtitle: 'Envie um CSV para restaurar clientes',
                 icon: Icons.person_add_alt_1_rounded,
                 color: cs.secondary,
                 onTap: _isImporting
                     ? null
-                    : (_) => _confirmAndImport('Customers', false),
+                    : (_) => _confirmAndImport('Clientes', false),
                 isLoading: _isImporting,
               ),
             ],
             if (flags.expenses) ...[
               const SizedBox(height: 20),
-              _SectionHeader('Financials', cs, tt),
+              _SectionHeader('Financeiro', cs, tt),
               _BackupTile(
-                title: 'Export Expenses',
-                subtitle: 'Download business expenses as CSV',
+                title: 'Exportar despesas',
+                subtitle: 'Baixe as despesas do negócio como CSV',
                 icon: Icons.account_balance_wallet_outlined,
                 color: cs.primary,
                 onTap: _isExporting
                     ? null
-                    : (origin) => _runExport('Expenses',
+                    : (origin) => _runExport('Despesas',
                         () => repo.exportExpenses(shareOrigin: origin)),
                 isLoading: _isExporting,
               ),
               _BackupTile(
-                title: 'Import Expenses',
-                subtitle: 'Upload CSV to restore expenses',
+                title: 'Importar despesas',
+                subtitle: 'Envie um CSV para restaurar despesas',
                 icon: Icons.receipt_long_rounded,
                 color: cs.secondary,
                 onTap: _isImporting
                     ? null
                     : (_) =>
-                        _confirmAndImport('Expenses', false, isExpenses: true),
+                        _confirmAndImport('Despesas', false, isExpenses: true),
                 isLoading: _isImporting,
               ),
             ],
             const SizedBox(height: 20),
-            _SectionHeader('Sales & History', cs, tt),
+            _SectionHeader('Vendas e histórico', cs, tt),
             _BackupTile(
-              title: 'Export Order History',
-              subtitle: 'Full database of orders and items',
+              title: 'Exportar histórico de pedidos',
+              subtitle: 'Banco completo de pedidos e itens',
               icon: Icons.history_rounded,
               color: cs.primary,
               onTap: _isExporting
                   ? null
-                  : (origin) => _runExport('Order History',
+                  : (origin) => _runExport('Histórico de pedidos',
                       () => repo.exportOrders(shareOrigin: origin)),
               isLoading: _isExporting,
             ),
             _BackupTile(
-              title: 'Import Order History',
-              subtitle: 'Reconstruct orders from CSV',
+              title: 'Importar histórico de pedidos',
+              subtitle: 'Reconstrua pedidos de um CSV',
               icon: Icons.upload_file_rounded,
               color: cs.secondary,
               onTap: _isImporting
                   ? null
-                  : (_) => _confirmAndImport('Orders', false, isOrders: true),
+                  : (_) => _confirmAndImport('Pedidos', false, isOrders: true),
               isLoading: _isImporting,
             ),
             _BackupTile(
-              title: 'Export Sales Report',
-              subtitle: 'Concise summary for accounting',
+              title: 'Exportar relatório de vendas',
+              subtitle: 'Resumo enxuto para a contabilidade',
               icon: Icons.analytics_outlined,
               color: cs.tertiary,
               onTap: _isExporting
                   ? null
-                  : (origin) => _runExport('Sales Report',
+                  : (origin) => _runExport('Relatório de vendas',
                       () => repo.exportSalesReport(shareOrigin: origin)),
               isLoading: _isExporting,
             ),
@@ -511,16 +511,16 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             children: [
               Icon(Icons.info_outline_rounded, color: cs.primary, size: 20),
               const SizedBox(width: 12),
-              Text('Data Management Guide',
+              Text('Guia de gerenciamento de dados',
                   style: tt.labelLarge?.copyWith(
                       color: cs.primary, fontWeight: FontWeight.bold)),
             ],
           ),
           const SizedBox(height: 8),
           Text(
-            '• Full backup (.zip) is the complete, restorable copy — keep one off-device.\n'
-            '• CSV exports below are for spreadsheets; CSV import cannot rebuild tax lines, stock history or audit log.\n'
-            '• CSV IMPORT ORDER: Products → Customers → Expenses → Orders.',
+            '• O backup completo (.zip) é a cópia completa e restaurável — guarde uma fora do aparelho.\n'
+            '• As exportações CSV abaixo são para planilhas; a importação CSV não reconstrói linhas de imposto, histórico de estoque nem registro de atividades.\n'
+            '• ORDEM DE IMPORTAÇÃO CSV: Produtos → Clientes → Despesas → Pedidos.',
             style:
                 tt.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.5),
           ),
@@ -629,8 +629,8 @@ class _BackupTile extends StatelessWidget {
 // ── Auto-backup tile ─────────────────────────────────────────────────────────
 
 /// Shown on the auto-backup tile: automatic backups skip receipt photos.
-const kAutoBackupNoPhotosNote = "Automatic backups don't include receipt "
-    'photos. Create a backup manually to save them.';
+const kAutoBackupNoPhotosNote = "Backups automáticos não incluem fotos de "
+    'recibos. Crie um backup na mão para salvar elas.';
 
 class _AutoBackupTile extends ConsumerWidget {
   const _AutoBackupTile({required this.onOpen});
@@ -668,14 +668,14 @@ class _AutoBackupTile extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Device backups',
+                    Text('Backups no aparelho',
                         style: tt.titleSmall
                             ?.copyWith(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
                     Text(
                       enabled
-                          ? 'Daily on launch · last $last · keeps $kAutoBackupKeep'
-                          : 'Auto-backup off · tap to browse',
+                          ? 'Diário ao abrir · último $last · guarda $kAutoBackupKeep'
+                          : 'Backup automático desligado · toque para ver',
                       style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                     ),
                     Text(
@@ -687,7 +687,7 @@ class _AutoBackupTile extends ConsumerWidget {
                       builder: (context, err, _) => err == null
                           ? const SizedBox.shrink()
                           : Text(
-                              'Last auto-backup failed: $err',
+                              'Último backup automático falhou: $err',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: tt.bodySmall?.copyWith(color: cs.error),
@@ -780,9 +780,9 @@ class _LocalSnapshotsSheet extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
             child: Row(
               children: [
-                Text('Device backups', style: tt.titleMedium),
+                Text('Backups no aparelho', style: tt.titleMedium),
                 const Spacer(),
-                Text('${files.length} on device',
+                Text('${files.length} no aparelho',
                     style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
               ],
             ),

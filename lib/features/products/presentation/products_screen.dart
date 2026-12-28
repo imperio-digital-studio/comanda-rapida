@@ -55,18 +55,18 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                 controller: _searchCtrl,
                 autofocus: true,
                 decoration: const InputDecoration(
-                  hintText: 'Search products...',
+                  hintText: 'Buscar produtos...',
                   border: InputBorder.none,
                 ),
                 onChanged: filter.setSearch,
               )
-            : const Text('Products'),
+            : const Text('Produtos'),
         actions: [
           IconButton(
             icon: Icon(
               _showSearch ? Icons.search_off_rounded : Icons.search_rounded,
             ),
-            tooltip: _showSearch ? 'Close search' : 'Search',
+            tooltip: _showSearch ? 'Fechar busca' : 'Buscar',
             onPressed: () => setState(() {
               _showSearch = !_showSearch;
               if (!_showSearch) {
@@ -93,7 +93,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                 value: 'categories',
                 child: ListTile(
                   leading: Icon(Icons.category_rounded),
-                  title: Text('Manage Categories'),
+                  title: Text('Gerenciar categorias'),
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
@@ -102,7 +102,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                   value: 'tax',
                   child: ListTile(
                     leading: Icon(Icons.percent_rounded),
-                    title: Text('Manage Tax Rates'),
+                    title: Text('Gerenciar alíquotas'),
                     contentPadding: EdgeInsets.zero,
                   ),
                 ),
@@ -113,7 +113,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                   leading: Icon(
                     f.sortAZ ? Icons.sort_by_alpha_rounded : Icons.sort_rounded,
                   ),
-                  title: Text(f.sortAZ ? 'Sort: A → Z' : 'Sort: Z → A'),
+                  title: Text(f.sortAZ ? 'Ordenar: A → Z' : 'Ordenar: Z → A'),
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
@@ -129,8 +129,8 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                     ),
                     title: Text(
                       f.outOfStockOnly
-                          ? 'Show All Products'
-                          : 'Out of Stock Only',
+                          ? 'Mostrar todos os produtos'
+                          : 'Só sem estoque',
                     ),
                     contentPadding: EdgeInsets.zero,
                   ),
@@ -163,7 +163,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                       size: 14, color: cs.onErrorContainer),
                   const SizedBox(width: 6),
                   Text(
-                    'Showing out-of-stock only',
+                    'Mostrando só sem estoque',
                     style: TextStyle(
                         fontSize: 12,
                         color: cs.onErrorContainer,
@@ -238,7 +238,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error: $e')),
+              error: (e, _) => Center(child: Text('Erro: $e')),
             ),
           ),
         ],
@@ -283,7 +283,7 @@ class _CategoryChips extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         children: [
           _Chip(
-              label: 'All',
+              label: 'Todos',
               selected: selected == null,
               onTap: () => onSelect(null)),
           ...categories.map((c) => _Chip(
@@ -447,19 +447,19 @@ class _StockBadge extends StatelessWidget {
     if (outOfStock) {
       bg = cs.errorContainer;
       fg = cs.onErrorContainer;
-      label = 'Out of stock';
+      label = 'Sem estoque';
     } else if (qty == 0) {
       bg = cs.surfaceContainerHighest;
       fg = cs.onSurfaceVariant;
-      label = 'Unlimited';
+      label = 'Ilimitado';
     } else if (lowStock) {
       fg = StatusColors.warning(cs);
       bg = fg.withValues(alpha: 0.12);
-      label = '$qty left';
+      label = '$qty restantes';
     } else {
       bg = cs.secondaryContainer;
       fg = cs.onSecondaryContainer;
-      label = '$qty in stock';
+      label = '$qty em estoque';
     }
 
     return Container(

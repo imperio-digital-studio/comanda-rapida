@@ -49,12 +49,12 @@ class ReleaseNote {
 
 /// Shown under the bullets of every release.
 const kWhatsNewOfflineLine =
-    'Your data stays on this device. No account, no internet needed.';
+    'Seus dados ficam neste aparelho. Sem conta, sem precisar de internet.';
 
 /// The footer where Cloud backup exists on this install.
 const kWhatsNewCloudLine =
-    'Works fully offline. Your data stays on this device unless you turn on '
-    'Cloud backup.';
+    'Funciona totalmente offline. Seus dados ficam neste aparelho, a menos que você ligue o '
+    'backup na nuvem.';
 
 /// The footer for this install; [cloud] is injectable for tests.
 String whatsNewFooter({bool? cloud}) =>
@@ -67,42 +67,42 @@ const kReleaseNotes = <ReleaseNote>[
   ReleaseNote(
     version: '1.3.0',
     major: true,
-    title: 'Taxes per product, a sample shop and a tidier menu',
+    title: 'Impostos por produto, loja de exemplo e menu mais organizado',
     bullets: [
-      'Taxes: set a rate on each product, and switch taxes on or off for '
-          'each sale.',
-      'Learn by doing: follow the orange dot to add a product in your shop, '
-          'or to make a sale, hold a ticket and close the day in the sample '
-          'shop.',
-      'The side menu folds into groups, empty screens show what to do next, '
-          'held tickets can have your own names, and the app has a new icon.',
-      'Fixes: the discount preview, held-ticket totals and CSV import '
-          'rounding now match the cart. Dialogs fit small screens and large '
-          'text.',
-      'Support: WhatsApp is now the main way to reach us, from Help > '
-          'Support.',
+      'Impostos: defina a alíquota em cada produto e ligue ou desligue os impostos em '
+          'cada venda.',
+      'Aprenda fazendo: siga o ponto laranja para adicionar um produto na sua loja, '
+          'ou para fazer uma venda, guardar uma comanda e fechar o dia na loja de '
+          'exemplo.',
+      'O menu lateral se agrupa, telas vazias mostram o próximo passo, '
+          'as comandas guardadas podem ter seus nomes e o app tem um ícone novo.',
+      'Correções: a prévia do desconto, os totais das comandas guardadas e o arredondamento da importação CSV '
+          'agora batem com a comanda. Janelas cabem em telas pequenas e letras grandes'
+          'de texto.',
+      'Suporte: o WhatsApp agora é o principal jeito de falar com a gente, em Ajuda > '
+          'Suporte.',
     ],
-    iosBullet: 'On iPhone and iPad, Open POS data is no longer part of '
-        'iCloud or computer backups. Make a backup file in the app.',
-    iosCloudBullet: 'On iPhone and iPad, Open POS data is no longer part of '
-        'iCloud or computer backups. Make a backup file in the app, or turn '
-        'on the optional, paid Cloud backup (Sign in with Apple) in '
-        'Features.',
+    iosBullet: 'No iPhone e no iPad, os dados da Comanda Rápida não fazem mais parte dos '
+        'backups do iCloud ou do computador. Faça um arquivo de backup no app.',
+    iosCloudBullet: 'No iPhone e no iPad, os dados da Comanda Rápida não fazem mais parte dos '
+        'backups do iCloud ou do computador. Faça um arquivo de backup no app ou ligue '
+        'o backup na nuvem opcional e pago (Entrar com Apple) em '
+        'Funções.',
   ),
   ReleaseNote(
     version: '1.2.0',
     major: true,
-    title: 'Tips, end-of-day close and feature switches',
+    title: 'Gorjetas, fechamento do dia e liga/desliga de funções',
     bullets: [
-      'Tips: add a tip at payment. Tips show on receipts and in reports. '
-          'Off until you turn it on in Features.',
-      'End-of-day close: count the cash drawer and see the day\'s summary. '
-          'Off until you turn it on in Features.',
-      'Features: turn off the parts of the app your shop doesn\'t use.',
-      'Refunds and voids can put sold items back in stock.',
-      'Opens faster: the first screen appears sooner.',
-      'Safer reset: the app makes a backup before a factory reset, and can '
-          'finish a reset that was interrupted.',
+      'Gorjetas: adicione gorjeta no pagamento. As gorjetas aparecem nos recibos e relatórios. '
+          'Desligado até você ligar em Funções.',
+      'Fechamento do dia: conte o caixa e veja o resumo do dia. '
+          'Desligado até você ligar em Funções.',
+      'Funções: desligue as partes do app que sua loja não usa.',
+      'Estornos e cancelamentos podem devolver itens vendidos ao estoque.',
+      'Abre mais rápido: a primeira tela aparece mais cedo.',
+      'Apagar mais seguro: o app faz um backup antes de apagar tudo e consegue '
+          'terminar um apagamento que foi interrompido.',
     ],
   ),
 ];

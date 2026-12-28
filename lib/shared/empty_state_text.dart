@@ -11,108 +11,108 @@ library;
 const kBackToCartExtra = 'back-to-cart';
 
 // ── Buttons ──────────────────────────────────────────────────────────────────
-const kAddProduct = 'Add product';
-const kAddCategory = 'Add category';
-const kAddCustomer = 'Add customer';
-const kAddExpense = 'Add expense';
-const kAddTaxRate = 'Add tax rate';
-const kAddTable = 'Add table';
-const kStartSale = 'Start a sale';
-const kBrowseProducts = 'Browse products';
-const kCloseDayButton = 'Close day';
-const kBackUpEverything = 'Back up everything';
-const kTurnOn = 'Turn on';
-const kClearSearch = 'Clear search';
-const kClearFilter = 'Clear filter';
-const kClearFilters = 'Clear filters';
+const kAddProduct = 'Adicionar produto';
+const kAddCategory = 'Adicionar categoria';
+const kAddCustomer = 'Adicionar cliente';
+const kAddExpense = 'Adicionar despesa';
+const kAddTaxRate = 'Adicionar alíquota';
+const kAddTable = 'Adicionar mesa';
+const kStartSale = 'Começar uma venda';
+const kBrowseProducts = 'Ver produtos';
+const kCloseDayButton = 'Fechar o dia';
+const kBackUpEverything = 'Fazer backup de tudo';
+const kTurnOn = 'Ligar';
+const kClearSearch = 'Limpar busca';
+const kClearFilter = 'Limpar filtro';
+const kClearFilters = 'Limpar filtros';
 
 // ── Sales ────────────────────────────────────────────────────────────────────
-const kEmptySalesTitle = 'No products yet';
-const kEmptySalesBody = 'Add a product to make your first sale.';
+const kEmptySalesTitle = 'Ainda sem produtos';
+const kEmptySalesBody = 'Adicione um produto para fazer sua primeira venda.';
 
 // ── Products ─────────────────────────────────────────────────────────────────
-const kEmptyProductsTitle = 'No products yet';
-const kEmptyProductsBody = 'Everything you sell is listed here.';
+const kEmptyProductsTitle = 'Ainda sem produtos';
+const kEmptyProductsBody = 'Tudo que você vende está listado aqui.';
 
 // ── Inventory ────────────────────────────────────────────────────────────────
-const kEmptyInventoryTitle = 'No products yet';
-const kEmptyInventoryBody = 'See how much of each product you have left.';
-const kEmptyInventoryNoneTrackedTitle = 'No stock tracked yet';
+const kEmptyInventoryTitle = 'Ainda sem produtos';
+const kEmptyInventoryBody = 'Veja quanto resta de cada produto.';
+const kEmptyInventoryNoneTrackedTitle = 'Ainda sem estoque controlado';
 
 // ── Categories ───────────────────────────────────────────────────────────────
-const kEmptyCategoriesTitle = 'No categories yet';
-const kEmptyCategoriesBody = 'Group your products so they are faster to find.';
+const kEmptyCategoriesTitle = 'Ainda sem categorias';
+const kEmptyCategoriesBody = 'Agrupe seus produtos para achar mais rápido.';
 
 // ── Customers ────────────────────────────────────────────────────────────────
-const kEmptyCustomersTitle = 'No customers yet';
-const kEmptyCustomersBody = "Keep your regular customers' details here.";
+const kEmptyCustomersTitle = 'Ainda sem clientes';
+const kEmptyCustomersBody = "Mantenha os dados dos seus clientes frequentes aqui.";
 
 // ── Orders ───────────────────────────────────────────────────────────────────
-const kEmptyOrdersTitle = 'No orders yet';
-const kEmptyOrdersBody = 'Every sale you complete is saved here.';
+const kEmptyOrdersTitle = 'Ainda sem pedidos';
+const kEmptyOrdersBody = 'Cada venda que você conclui fica salva aqui.';
 
 // ── Expenses ─────────────────────────────────────────────────────────────────
-const kEmptyExpensesTitle = 'No expenses yet';
-const kEmptyExpensesBody = 'Record what you spend to run your business.';
+const kEmptyExpensesTitle = 'Ainda sem despesas';
+const kEmptyExpensesBody = 'Registre o que você gasta para tocar seu negócio.';
 
 // ── Tax ──────────────────────────────────────────────────────────────────────
-const kEmptyTaxTitle = 'No tax rates yet';
-const kEmptyTaxBody = 'Add the taxes you charge on sales.';
+const kEmptyTaxTitle = 'Ainda sem alíquotas de imposto';
+const kEmptyTaxBody = 'Adicione os impostos que você cobra nas vendas.';
 
 // ── Tables ───────────────────────────────────────────────────────────────────
-const kEmptyTablesTitle = 'No tables yet';
-const kEmptyTablesBody = 'Keep track of which table each order is for.';
+const kEmptyTablesTitle = 'Ainda sem mesas';
+const kEmptyTablesBody = 'Acompanhe para qual mesa é cada pedido.';
 
 // ── Cart ─────────────────────────────────────────────────────────────────────
-const kEmptyCartTitle = 'Your cart is empty';
-const kEmptyCartBody = 'Items you add to this sale appear here.';
+const kEmptyCartTitle = 'Sua comanda está vazia';
+const kEmptyCartBody = 'Itens que você adiciona a esta venda aparecem aqui.';
 
 // ── Reports ──────────────────────────────────────────────────────────────────
-String emptyReportsTitle(String period) => 'No sales for $period';
+String emptyReportsTitle(String period) => 'Sem vendas: $period';
 const kEmptyReportsNeverSoldBody =
-    'Your sales totals for this period appear here.';
+    'Seus totais de vendas deste período aparecem aqui.';
 
 // ── Past closes ──────────────────────────────────────────────────────────────
-const kEmptyClosesTitle = 'No closed days yet';
-const kEmptyClosesBody = 'Each day you close is saved here with its totals.';
+const kEmptyClosesTitle = 'Ainda sem dias fechados';
+const kEmptyClosesBody = 'Cada dia que você fecha fica salvo aqui com os totais.';
 
 // ── Held tickets ─────────────────────────────────────────────────────────────
-const kEmptyHeldTitle = 'No held tickets';
-const kEmptyHeldBody = 'Save a sale to finish it later.';
-const kEmptyArchivedTitle = 'No archived tickets';
-const kEmptyArchivedBody = 'Tickets you archive are kept here.';
+const kEmptyHeldTitle = 'Sem comandas guardadas';
+const kEmptyHeldBody = 'Guarde uma venda para terminar depois.';
+const kEmptyArchivedTitle = 'Sem comandas arquivadas';
+const kEmptyArchivedBody = 'Comandas que você arquiva ficam aqui.';
 
 // ── Audit log ────────────────────────────────────────────────────────────────
-const kEmptyAuditTitle = 'No activity yet';
-const kEmptyAuditBody = 'Important actions in your shop are recorded here.';
+const kEmptyAuditTitle = 'Ainda sem atividades';
+const kEmptyAuditBody = 'Ações importantes na sua loja são registradas aqui.';
 
 // ── Device backups ───────────────────────────────────────────────────────────
-const kEmptyDeviceBackupsTitle = 'No automatic backups yet';
-const kEmptyDeviceBackupsBody = 'Once your shop has data, a backup is made '
-    'when you open the app, at most once a day.';
-const kEmptyDeviceBackupsOffTitle = 'Automatic backups are off';
+const kEmptyDeviceBackupsTitle = 'Ainda sem backups automáticos';
+const kEmptyDeviceBackupsBody = 'Quando sua loja tiver dados, um backup é feito '
+    'quando você abre o app, no máximo uma vez por dia.';
+const kEmptyDeviceBackupsOffTitle = 'Backups automáticos estão desligados';
 const kEmptyDeviceBackupsOffBody =
-    'Turn them on to keep a copy of your shop on this device.';
-const kEmptyDeviceBackupsSampleTitle = 'Automatic backups are paused';
+    'Ligue eles para manter uma cópia da sua loja neste aparelho.';
+const kEmptyDeviceBackupsSampleTitle = 'Backups automáticos estão pausados';
 const kEmptyDeviceBackupsSampleBody =
-    'They resume when you leave the sample shop.';
+    'Eles voltam quando você sai da loja de exemplo.';
 
 // ── Bundle components ────────────────────────────────────────────────────────
-const kEmptyComponentsTitle = 'No components added yet';
-const kEmptyComponentsBody = 'Add the products that make up this bundle.';
-const kPickerNoProducts = 'No products yet';
-const kPickerNoMatch = 'No products match your search';
+const kEmptyComponentsTitle = 'Ainda sem itens adicionados';
+const kEmptyComponentsBody = 'Adicione os produtos que formam este combo.';
+const kPickerNoProducts = 'Ainda sem produtos';
+const kPickerNoMatch = 'Nenhum produto bate com sua busca';
 
 // ── No search or filter results (no teaching sentence) ───────────────────────
 // Says "search" only when a search is all that is set.
-const kNoFavoritesHint = 'No favorites yet — tap the star on any product';
-const kNoResults = 'No results';
-const kNoProductsMatchSearch = 'No products match your search';
-const kNoProductsMatchFilter = 'No products match this filter';
-const kNoCustomersMatch = 'No customers match your search';
-const kNoExpensesInCategory = 'No expenses in this category';
-String noOrdersMatch(String query) => 'No orders match "$query"';
+const kNoFavoritesHint = 'Ainda sem favoritos — toque na estrela em qualquer produto';
+const kNoResults = 'Sem resultados';
+const kNoProductsMatchSearch = 'Nenhum produto bate com sua busca';
+const kNoProductsMatchFilter = 'Nenhum produto bate com este filtro';
+const kNoCustomersMatch = 'Nenhum cliente bate com sua busca';
+const kNoExpensesInCategory = 'Sem despesas nesta categoria';
+String noOrdersMatch(String query) => 'Nenhum pedido bate com "$query"';
 
 // ── Dead-end rows and pickers on the cart ────────────────────────────────────
-const kNoTablesDefined = 'No tables defined';
-const kNoTaxRatesConfigured = 'No tax rates configured';
+const kNoTablesDefined = 'Nenhuma mesa definida';
+const kNoTaxRatesConfigured = 'Nenhuma alíquota configurada';

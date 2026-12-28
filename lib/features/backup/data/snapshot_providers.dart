@@ -47,8 +47,8 @@ const kAutoBackupKeep = 7;
 const kStartFreshKeptBackupsKey = 'start_fresh_kept_backups';
 
 /// The Backup & Restore line while those backups are kept.
-const kPrunePausedNotice = 'Backups from before Start fresh are kept. '
-    'Restore one, or dismiss to let new backups replace them.';
+const kPrunePausedNotice = 'Backups de antes do Começar do zero são mantidos. '
+    'Restaure um, ou dispense para os backups novos substituírem eles.';
 
 /// The backups kept by "Start fresh", or null when none are (one key read).
 Set<String>? autoBackupsKeptByStartFresh() {
@@ -173,31 +173,31 @@ Future<RestoreRecovery?> recoverInterruptedRestoreAtStartup(
 /// Shown instead of the app when [recoverInterruptedRestoreAtStartup]
 /// returns null.
 const kRecoveryFailedMessage =
-    "A restore was interrupted and the app couldn't finish undoing it, so "
-    "it hasn't opened your data yet. Your previous data is still saved on "
-    'this device. Tap "Try again". If this keeps happening, contact support.';
+    "Uma restauração foi interrompida e o app não conseguiu desfazer, então "
+    "ainda não abriu seus dados. Seus dados anteriores continuam salvos "
+    'neste aparelho. Toque em "Tentar de novo". Se continuar acontecendo, fale com o suporte.';
 
 /// Toast for the first frame after [recoverInterruptedRestoreAtStartup].
 String? restoreRecoveryNotice(RestoreRecovery? r) => switch (r) {
       RestoreRecovery.rolledBack =>
-        'A restore was interrupted. Your previous data was put back.',
+        'Uma restauração foi interrompida. Seus dados anteriores foram colocados de volta.',
       RestoreRecovery.recoveredWithoutJournal =>
-        "A restore was interrupted and its progress record couldn't be "
-            'read. Your previous data was put back, but some receipt photos '
-            'from the backup may remain. Please check your recent records.',
+        "Uma restauração foi interrompida e o registro de progresso não pôde ser "
+            'lido. Seus dados anteriores foram colocados de volta, mas algumas fotos de recibos '
+            'do backup podem ter ficado. Confira seus registros recentes.',
       RestoreRecovery.recoveredWithoutJournalUncertain =>
-        "A restore was interrupted and its progress record couldn't be "
-            'read. Your previous data may have been put back. Please check '
-            'your recent records.',
+        "Uma restauração foi interrompida e o registro de progresso não pôde ser "
+            'lido. Seus dados anteriores podem ter sido colocados de volta. Confira '
+            'seus registros recentes.',
       RestoreRecovery.missingFilesPutBack =>
-        'A restore was interrupted and some data was missing. The saved '
-            'copy was put back. Please check your recent records.',
+        'Uma restauração foi interrompida e faltavam alguns dados. A cópia '
+            'salva foi colocada de volta. Confira seus registros recentes.',
       RestoreRecovery.none || RestoreRecovery.completed || null => null,
     };
 
 /// Shown after "Try again" finds that the restore had in fact been
 /// accepted (its commit was recorded but the app could not confirm it).
-const kRestoreCompletedOnRetryNotice = 'The backup was restored.';
+const kRestoreCompletedOnRetryNotice = 'O backup foi restaurado.';
 
 /// How long a restart notice stays up: long ones (the recovery notices
 /// that ask the shopkeeper to check their records) get twice as long.
@@ -312,7 +312,7 @@ class SnapshotCoordinator {
       await _ref.read(shareFilesProvider)(
         [XFile(zip.path, mimeType: 'application/zip')],
         subject: p.basename(zip.path),
-        text: 'POS full backup',
+        text: 'Backup completo da Comanda Rápida',
         sharePositionOrigin: shareOrigin,
       );
     } finally {

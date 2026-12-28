@@ -103,14 +103,14 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
     return Scaffold(
       drawer: const PosDrawer(),
       appBar: AppBar(
-        title: const Text('Orders'),
+        title: const Text('Pedidos'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(56),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: SearchBar(
               controller: _searchController,
-              hintText: 'Search by bill no., customer or amount…',
+              hintText: 'Buscar por nº da conta, cliente ou valor…',
               leading: const Icon(Icons.search_rounded, size: 20),
               trailing: _query.isNotEmpty
                   ? [
@@ -136,7 +136,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (history.error != null && history.orders.isEmpty) {
-      return Center(child: Text('Error: ${history.error}'));
+      return Center(child: Text('Erro: ${history.error}'));
     }
     if (history.orders.isEmpty) {
       if (history.search.isEmpty) {
@@ -228,9 +228,9 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
       final d = DateTime(o.createdAt.year, o.createdAt.month, o.createdAt.day);
       final String label;
       if (d == today) {
-        label = 'Today';
+        label = 'Hoje';
       } else if (d == yesterday) {
-        label = 'Yesterday';
+        label = 'Ontem';
       } else {
         label = fmt.format(d);
       }
@@ -260,7 +260,7 @@ class _LoadMore extends StatelessWidget {
                 )
               : TextButton(
                   onPressed: onPressed,
-                  child: const Text('Show older orders'),
+                  child: const Text('Mostrar pedidos mais antigos'),
                 ),
         ),
       );
@@ -293,7 +293,7 @@ class _SummaryBar extends StatelessWidget {
         children: [
           Expanded(
             child: _StatCell(
-              label: "Today's sales",
+              label: "Vendas de hoje",
               value: orderCount.toString(),
               icon: Icons.receipt_long_rounded,
               cs: cs,
@@ -303,7 +303,7 @@ class _SummaryBar extends StatelessWidget {
           Container(width: 1, height: 40, color: cs.outlineVariant),
           Expanded(
             child: _StatCell(
-              label: "Today's revenue",
+              label: "Receita de hoje",
               value: fmt.format(revenue),
               icon: Icons.attach_money_rounded,
               cs: cs,
@@ -396,7 +396,7 @@ class _OrderCard extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          'Order ${order.billNo}',
+                          'Pedido ${order.billNo}',
                           style: tt.bodyMedium
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
@@ -461,7 +461,7 @@ class _OrderCard extends StatelessWidget {
                   ),
                   if (order.discountTotal > 0)
                     Text(
-                      '−${fmt.format(order.discountTotal)} off',
+                      '−${fmt.format(order.discountTotal)} de desconto',
                       style: tt.labelSmall?.copyWith(
                           color: cs.onSurfaceVariant,
                           fontFamily: AppFonts.mono, fontFamilyFallback: AppFonts.monoFallback),
@@ -489,9 +489,9 @@ class _OrderCard extends StatelessWidget {
       method == 'cash' ? Icons.payments_rounded : Icons.credit_card_rounded;
 
   String _methodLabel(String method) => switch (method) {
-        'cash' => 'Cash',
-        'card' => 'Card',
-        'split' => 'Split',
+        'cash' => 'Dinheiro',
+        'card' => 'Cartão',
+        'split' => 'Dividido',
         _ => method,
       };
 }
@@ -507,9 +507,9 @@ class _StatusDot extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final (label, color) = switch (status) {
-      'voided' => ('Voided', cs.error),
-      'refunded' => ('Refund', cs.tertiary),
-      'held' => ('Held', cs.secondary),
+      'voided' => ('Cancelado', cs.error),
+      'refunded' => ('Estornado', cs.tertiary),
+      'held' => ('Guardado', cs.secondary),
       _ => (null, cs.primary), // completed — dot only
     };
 

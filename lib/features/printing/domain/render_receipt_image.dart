@@ -71,7 +71,7 @@ Future<List<Uint8List>> _rasterise(Uint8List pdf) async {
     pages.add(await page.toPng());
   }
   if (pages.isEmpty) {
-    throw StateError('Receipt produced no printable page');
+    throw StateError('O recibo não gerou página imprimível');
   }
   return pages;
 }

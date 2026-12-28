@@ -32,11 +32,11 @@ int? parseConversionRate(String? raw) {
 /// a secondary unit).
 String? validateConversionRate(String? raw) {
   final text = raw?.trim() ?? '';
-  if (text.isEmpty) return 'Required';
+  if (text.isEmpty) return 'Obrigatório';
   final value = double.tryParse(text);
-  if (value == null || !value.isFinite) return 'Enter a number';
-  if (value != value.roundToDouble()) return 'Whole number only';
-  if (value < kMinConversionRate) return 'Must be $kMinConversionRate or more';
-  if (value > kMaxConversionRate) return 'Too large';
+  if (value == null || !value.isFinite) return 'Digite um número';
+  if (value != value.roundToDouble()) return 'Só número inteiro';
+  if (value < kMinConversionRate) return 'Deve ser $kMinConversionRate ou mais';
+  if (value > kMaxConversionRate) return 'Grande demais';
   return null;
 }

@@ -51,7 +51,7 @@ class StarBluetoothPrinter implements ReceiptPrinter {
         if (address == null || address.isEmpty) return;
         _found[address] = DiscoveredPrinter(
           address: address,
-          name: map['name'] as String? ?? 'Star printer',
+          name: map['name'] as String? ?? 'Impressora Star',
           transport: PrinterTransport.bluetoothClassic,
           driver: PrinterDriver.star,
         );

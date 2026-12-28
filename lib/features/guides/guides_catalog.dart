@@ -48,7 +48,7 @@ const kTargetConfirmClose = 'close-day-confirm';
 const kTargetClearFilter = 'pos-clear-filter';
 
 /// The line while a search or filter hides every product the step needs.
-const kGuideClearFilterLine = 'No products match. Tap Clear to show them all.';
+const kGuideClearFilterLine = 'Nenhum produto bate. Toque em Limpar para mostrar todos.';
 
 /// A search or filter on the sales screen that shows no product.
 const _clearFilter =
@@ -56,14 +56,14 @@ const _clearFilter =
 
 // ── Make your first sale ─────────────────────────────────────────────────────
 
-const kFirstSaleTitle = 'Make your first sale';
+const kFirstSaleTitle = 'Faça sua primeira venda';
 const kFirstSaleDescription =
-    'Sell one item in the sample shop, from tap to receipt.';
-const kFirstSaleStepProduct = 'Tap a product to add it to the sale.';
-const kFirstSaleStepCart = 'Tap the cart button to see the sale.';
-const kFirstSaleStepCheckout = 'Tap Checkout to take payment.';
-const kFirstSaleStepConfirm = 'Cash is chosen for you. Tap Confirm & Charge.';
-const kFirstSaleDone = 'Done. You made a sale and this is its receipt.';
+    'Venda um item na loja de exemplo, do toque ao recibo.';
+const kFirstSaleStepProduct = 'Toque em um produto para adicionar à venda.';
+const kFirstSaleStepCart = 'Toque no botão da comanda para ver a venda.';
+const kFirstSaleStepCheckout = 'Toque em Finalizar venda para receber o pagamento.';
+const kFirstSaleStepConfirm = 'O dinheiro já vem escolhido. Toque em Confirmar e cobrar.';
+const kFirstSaleDone = 'Pronto. Você fez uma venda e este é o recibo dela.';
 
 bool _onReceipt(GuideWorld w, GuideWorld _) => w.under('/receipt/');
 
@@ -110,11 +110,11 @@ final kFirstSaleGuide = Guide(
 
 // ── Add a product ────────────────────────────────────────────────────────────
 
-const kAddProductTitle = 'Add a product';
-const kAddProductDescription = 'Add a product of your own, ready to sell.';
-const kAddProductStepOpen = 'Tap Add product.';
-const kAddProductStepSave = 'Type a name and a price, then tap Add product.';
-const kAddProductDone = 'Done. Your product is saved and ready to sell.';
+const kAddProductTitle = 'Adicione um produto';
+const kAddProductDescription = 'Adicione um produto seu, pronto para vender.';
+const kAddProductStepOpen = 'Toque em Adicionar produto.';
+const kAddProductStepSave = 'Digite um nome e um preço, depois toque em Adicionar produto.';
+const kAddProductDone = 'Pronto. Seu produto está salvo e pronto para vender.';
 
 bool _productAdded(GuideWorld w, GuideWorld start) =>
     w.products > start.products;
@@ -148,14 +148,14 @@ final kAddProductGuide = Guide(
 
 // ── Hold and reopen a ticket ─────────────────────────────────────────────────
 
-const kHoldTicketTitle = 'Hold and reopen a ticket';
+const kHoldTicketTitle = 'Guarde e reabra uma comanda';
 const kHoldTicketDescription =
-    'Park a sale as a ticket, then bring it back, in the sample shop.';
-const kHoldTicketStepProduct = 'Tap a product to start a sale.';
-const kHoldTicketStepSave = 'Tap Save to hold this sale as a ticket.';
+    'Estacione uma venda como comanda e traga de volta, na loja de exemplo.';
+const kHoldTicketStepProduct = 'Toque em um produto para começar uma venda.';
+const kHoldTicketStepSave = 'Toque em Guardar para guardar esta venda como comanda.';
 const kHoldTicketStepResume =
-    'Tap the held tickets bar, then your ticket, to bring it back.';
-const kHoldTicketDone = 'Done. Your ticket is back in the cart.';
+    'Toque na barra de comandas guardadas, depois na sua comanda, para trazer de volta.';
+const kHoldTicketDone = 'Pronto. Sua comanda está de volta.';
 
 bool _ticketHeld(GuideWorld w, GuideWorld start) =>
     w.heldTickets.difference(start.heldTickets).isNotEmpty ||
@@ -208,13 +208,13 @@ final kHoldTicketGuide = Guide(
 
 // ── Close the day ────────────────────────────────────────────────────────────
 
-const kCloseDayTitle = 'Close the day';
+const kCloseDayTitle = 'Feche o dia';
 const kCloseDayDescription =
-    'Open the till, count the cash and close the day, in the sample shop.';
-const kCloseDayStepOpen = 'Enter the opening cash, then tap Open.';
+    'Abra o caixa, conte o dinheiro e feche o dia, na loja de exemplo.';
+const kCloseDayStepOpen = 'Digite o dinheiro de abertura, depois toque em Abrir.';
 const kCloseDayStepClose =
-    'Enter the cash you counted, tap Close day, then confirm.';
-const kCloseDayDone = 'Done. The day is closed and its summary is saved.';
+    'Digite o dinheiro que você contou, toque em Fechar o dia, depois confirme.';
+const kCloseDayDone = 'Pronto. O dia está fechado e o resumo está salvo.';
 
 bool _dayClosed(GuideWorld w, GuideWorld start) =>
     w.daysClosed > start.daysClosed;

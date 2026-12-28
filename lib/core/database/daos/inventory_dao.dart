@@ -51,7 +51,7 @@ class InventoryDao extends DatabaseAccessor<AppDatabase>
   Future<Map<int, int>?> stockToRestock(int orderId) async {
     final order = await (select(orders)..where((o) => o.id.equals(orderId)))
         .getSingleOrNull();
-    if (order == null) throw StateError('Order #$orderId not found');
+    if (order == null) throw StateError('Pedido #$orderId não encontrado');
     if (order.stockLinked == null) return null;
     final rows = await customSelect(
       'SELECT product_id, -SUM(delta) AS qty FROM stock_adjustments '

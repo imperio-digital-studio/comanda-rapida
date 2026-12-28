@@ -21,27 +21,26 @@ import 'package:pos_app/features/sample_shop/presentation/try_sample_shop_tile.d
 import 'package:pos_app/shared/widgets/app_dialog.dart';
 
 /// A sample-shop guide asked for in a real shop that has data.
-const kGuideNeedsSampleTitle = 'Practice in the sample shop';
+const kGuideNeedsSampleTitle = 'Pratique na loja de exemplo';
 const kGuideNeedsSampleBody =
-    'This guide makes a practice sale, ticket or cash count, so it runs only '
-    'in the sample shop. Your shop already has data, and the sample shop '
-    'never opens over it. The steps are also written out in Help > Learn.';
+    'Este guia faz uma venda, comanda ou contagem de caixa de treino, então roda só '
+    'na loja de exemplo. Sua loja já tem dados, e a loja de exemplo '
+    'nunca abre por cima deles. Os passos também estão escritos em Ajuda > Aprender.';
 const kGuideOk = 'OK';
 
 /// The one-time offer after setup: [kGuideOfferBody] in the sample shop
 /// (Make your first sale), [kGuideOfferBodyRealShop] in a real shop (Add a
 /// product); see [firstRunGuideFor].
-const kGuideOfferTitle = 'Learn by doing?';
+const kGuideOfferTitle = 'Aprender fazendo?';
 const kGuideOfferBody =
-    'Follow the orange dot to make your first sale. It takes about a '
-    'minute, in the sample shop, so practice sales stay out of your real '
-    'sales.';
+    'Siga o ponto laranja para fazer sua primeira venda. Leva mais ou menos um '
+    'minuto, na loja de exemplo, então as vendas de treino ficam fora das suas vendas de verdade.';
 const kGuideOfferBodyRealShop =
-    'Follow the orange dot to add your first product. It takes about a '
-    'minute.';
-const kGuideOfferWhere = 'Guides are always in Help > Learn.';
-const kGuideOfferNo = 'Not now';
-const kGuideOfferYes = 'Show me';
+    'Siga o ponto laranja para adicionar seu primeiro produto. Leva mais ou menos um '
+    'minuto.';
+const kGuideOfferWhere = 'Os guias estão sempre em Ajuda > Aprender.';
+const kGuideOfferNo = 'Agora não';
+const kGuideOfferYes = 'Mostra aí';
 
 /// True while the first-run offer is decided on or open. The usage
 /// disclosure waits on it, so the two never stack.

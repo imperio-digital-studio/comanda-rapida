@@ -52,7 +52,7 @@ List<int> escPosRasterBytesSync(
   for (final page in pages) {
     final decoded = img.decodePng(page);
     if (decoded == null) {
-      throw StateError('Receipt image could not be decoded');
+      throw StateError('Não foi possível decodificar a imagem do recibo');
     }
     // Grayscale first: the raster encoder thresholds per pixel, and an
     // anti-aliased PDF render otherwise speckles thin glyph strokes.

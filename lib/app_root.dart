@@ -370,12 +370,12 @@ class AppRootState extends State<AppRoot> {
         released = true;
       } catch (e) {
         error = e;
-        debugPrint('Restore: releasing the stores failed: $e');
+        debugPrint('Restaurar: falha ao liberar os dados: $e');
         notice = kRestoreRejectedNotice;
         try {
           await _reopenStores();
         } catch (e2) {
-          debugPrint('Restore: reopening failed: $e2');
+          debugPrint('Restaurar: falha ao reabrir: $e2');
           fatal = kRestoreReopenFailedMessage;
         }
       }
@@ -392,7 +392,7 @@ class AppRootState extends State<AppRoot> {
             release: _releaseStores,
             journal: SnapshotService.journalFileFor(File(dbPath)),
           );
-          notice = 'Backup restored';
+          notice = 'Backup restaurado';
           await mergeReviewStateAfterRestore(reviewBefore); // never throws
           await mergeUsageAfterRestore(usageBefore); // never throws
           await cloudBackupKeysAfterRestore(cloudBefore,
@@ -402,13 +402,13 @@ class AppRootState extends State<AppRoot> {
               .record(UsageEvent.backupRestored);
         } on RestoreFatalException catch (e) {
           error = e;
-          debugPrint('Restore: $e');
+          debugPrint('Restaurar: $e');
           fatal = kRestoreReopenFailedMessage;
           // The disk may hold the backup: the merge marker stays for
           // _retryOpen / the next launch.
         } on RestoreRolledBackException catch (e) {
           error = e;
-          debugPrint('Restore: $e');
+          debugPrint('Restaurar: $e');
           notice = kRestoreRolledBackNotice;
           // Back on the old box: the merge finds nothing to change.
           await mergeReviewStateAfterRestore(reviewBefore);
@@ -416,13 +416,13 @@ class AppRootState extends State<AppRoot> {
           await cloudBackupKeysAfterRestore(cloudBefore);
         } catch (e) {
           error = e;
-          debugPrint('Restore rejected: $e');
+          debugPrint('Restauração recusada: $e');
           notice = kRestoreRejectedNotice;
         }
       }
     } catch (e) {
       error ??= e;
-      debugPrint('Restore: $e');
+      debugPrint('Restaurar: $e');
       fatal ??= kRestoreReopenFailedMessage;
     } finally {
       // Merged (or nothing was swapped): the marker has done its job.
@@ -655,7 +655,7 @@ class AppRootState extends State<AppRoot> {
       final recovered = await (widget.recoverForRetry ??
           recoverInterruptedRestoreAtStartup)();
       if (recovered == null) {
-        throw StateError('the interrupted restore could not be undone');
+        throw StateError('a restauração interrompida não pôde ser desfeita');
       }
       await _reopenStores();
       // A factory reset that stopped part-way (here or before a kill) is
@@ -678,7 +678,7 @@ class AppRootState extends State<AppRoot> {
       }
     } catch (e) {
       dbError = e;
-      debugPrint('Try again: still unable to open the data: $e');
+      debugPrint('Tentar de novo: ainda não foi possível abrir os dados: $e');
       fatal = kStillUnableMessage;
     } finally {
       if (mounted) {
@@ -729,7 +729,7 @@ class AppRootState extends State<AppRoot> {
       await (widget.restoreForTest ?? restoreFrom)(zip);
       return;
     } catch (e) {
-      debugPrint('Restore from the open-failure screen failed: $e');
+      debugPrint('Restaurar pela tela de falha ao abrir falhou: $e');
     }
     // Still no data that opens (the old file is the damaged one): back to
     // the same screen with both exits, the picker again and plain words —
@@ -918,10 +918,10 @@ const kStartupLineDelay = Duration(milliseconds: 500);
 const kStartupLineMinVisible = Duration(milliseconds: 250);
 
 /// The launch surface's line while the database opens…
-const kOpeningAppText = 'Opening Open POS…';
+const kOpeningAppText = 'Abrindo a Comanda Rápida…';
 
 /// …and while it is being migrated to this version's schema.
-const kUpdatingDataText = 'Updating your data…';
+const kUpdatingDataText = 'Atualizando seus dados…';
 
 /// Launch-screen background: Android's launch window is
 /// `?android:colorBackground` of Theme.Light / Theme.Black (white, or black
@@ -977,19 +977,19 @@ class StartupSurface extends StatelessWidget {
 
 /// Plain restore outcomes: the details go to the log, never on screen.
 const kRestoreRejectedNotice =
-    "That backup couldn't be restored. Your data was not changed.";
+    "Não foi possível restaurar esse backup. Seus dados não foram alterados.";
 const kRestoreRolledBackNotice =
-    "That backup couldn't be opened, so your previous data was put back.";
-const kRestoreReopenFailedMessage = "Open POS couldn't reopen its data "
-    'after the restore. Try again; if this keeps happening, contact support.';
-const kStillUnableMessage = "Open POS still couldn't open its data. Try "
-    'again; if this keeps happening, contact support.';
+    "Não foi possível abrir esse backup, então seus dados anteriores foram colocados de volta.";
+const kRestoreReopenFailedMessage = "A Comanda Rápida não conseguiu reabrir seus dados "
+    'depois da restauração. Tente de novo; se continuar acontecendo, fale com o suporte.';
+const kStillUnableMessage = "A Comanda Rápida ainda não conseguiu abrir seus dados. Tente "
+    'de novo; se continuar acontecendo, fale com o suporte.';
 
 /// The splash shown while a backup is restored.
-const kRestoringSplashText = 'Restoring backup…';
+const kRestoringSplashText = 'Restaurando backup…';
 
 /// Error-screen heading for a failed restore or startup recovery.
-const kRestoreFailedTitle = 'Restore failed';
+const kRestoreFailedTitle = 'Falha ao restaurar';
 
 /// What the error screen says when the database would not open.
 ({
@@ -1010,6 +1010,7 @@ class _RestoringSplash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        locale: const Locale('pt', 'BR'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.plainLight,
         home: Scaffold(
@@ -1059,6 +1060,7 @@ class _ResetChoiceScreenState extends State<_ResetChoiceScreen> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        locale: const Locale('pt', 'BR'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.plainLight,
         home: Scaffold(
@@ -1194,7 +1196,7 @@ class _RestoreFailedScreen extends StatelessWidget {
             ),
           SimpleDialogOption(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
         ],
       ),
@@ -1211,7 +1213,7 @@ class _RestoreFailedScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -1231,6 +1233,7 @@ class _RestoreFailedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        locale: const Locale('pt', 'BR'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.plainLight,
         home: Scaffold(
@@ -1260,7 +1263,7 @@ class _RestoreFailedScreen extends StatelessWidget {
                     if (onRetry != null) ...[
                       FilledButton(
                         onPressed: onRetry,
-                        child: const Text('Try again'),
+                        child: const Text('Tentar de novo'),
                       ),
                       const SizedBox(height: 8),
                     ],
@@ -1292,7 +1295,7 @@ class _RestoreFailedScreen extends StatelessWidget {
                       builder: (context) => TextButton.icon(
                         onPressed: () => openSupportWhatsAppOrExplain(context),
                         icon: const Icon(Icons.chat_rounded),
-                        label: const Text('Contact support on WhatsApp '
+                        label: const Text('Falar com o suporte no WhatsApp '
                             '($kSupportWhatsAppDisplay)'),
                       ),
                     ),

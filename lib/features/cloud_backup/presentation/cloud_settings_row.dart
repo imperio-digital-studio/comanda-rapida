@@ -17,17 +17,17 @@ String cloudRowSubtitle(CloudController c) {
     case CloudStage.loading:
       return 'Checking…';
     case CloudStage.signedOut:
-      return 'Not signed in';
+      return 'Não conectado';
     case CloudStage.unreachable:
-      return "Couldn't reach Cloud backup";
+      return "Não foi possível alcançar o backup na nuvem";
     case CloudStage.subscribe:
-      return 'No subscription';
+      return 'Sem assinatura';
     case CloudStage.ready:
       final last = c.backups.isEmpty
-          ? 'no backup yet'
-          : 'last backup '
+          ? 'ainda sem backup'
+          : 'último backup '
               '${DateFormat.MMMd().add_jm().format(c.backups.first.createdAt)}';
-      return c.access.canUpload ? last : 'Restore only · $last';
+      return c.access.canUpload ? last : 'Só restaurar · $last';
   }
 }
 

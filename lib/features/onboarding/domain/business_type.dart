@@ -4,13 +4,13 @@ import 'package:pos_app/core/providers/feature_flags.dart';
 /// under the settings key `business_type`; read back only through
 /// [parseBusinessType].
 enum BusinessType {
-  foodTruck('Food truck or stand', 'food truck or stand'),
-  cafe('Café or counter service', 'cafe or counter'),
-  restaurant('Restaurant with tables', 'restaurant with tables'),
-  retail('Retail shop', 'retail shop'),
-  marketStall('Market stall or craft seller', 'market stall or craft seller'),
-  services('Services (salon, repair)', 'services'),
-  other('Something else', 'something else');
+  foodTruck('Food truck ou barraca', 'food truck ou barraca'),
+  cafe('Café ou atendimento no balcão', 'café ou balcão'),
+  restaurant('Restaurante com mesas', 'restaurante com mesas'),
+  retail('Loja de varejo', 'loja de varejo'),
+  marketStall('Barraca de feira ou artesão', 'barraca de feira ou artesão'),
+  services('Serviços (salão, conserto)', 'services'),
+  other('Outra coisa', 'outra coisa');
 
   const BusinessType(this.label, this.usageLabel);
 

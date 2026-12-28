@@ -4,6 +4,7 @@ import 'package:pos_app/core/database/daos/shifts_dao.dart';
 import 'package:pos_app/core/utils/currency_formatter.dart';
 import 'package:pos_app/core/utils/money.dart';
 import 'package:pos_app/core/utils/percent.dart';
+import 'package:pos_app/features/orders/domain/order_number.dart';
 
 /// Receipt columns for a paper width: 58mm prints 32, 80mm prints 48.
 int summaryColumnsFor(int paperMm) => paperMm == 58 ? 32 : 48;
@@ -11,15 +12,15 @@ int summaryColumnsFor(int paperMm) => paperMm == 58 ? 32 : 48;
 /// Why net sales or tax can be below zero. Shown on the close screen and
 /// written into the frozen summary's NOTES.
 const kBelowZeroNote =
-    'Net is below zero because a sale from an earlier day was voided or '
-    'refunded.';
+    'O líquido está abaixo de zero porque uma venda de um dia anterior foi cancelada ou '
+    'estornada.';
 
 /// Shown in place of an amount when the drawer was not counted.
-const kNotCounted = 'Not counted';
+const kNotCounted = 'Não contado';
 
 /// "Over", "Short" or "Balanced" for an over/short in whole cents.
 String overShortLabel(int cents) =>
-    cents > 0 ? 'Over' : (cents < 0 ? 'Short' : 'Balanced');
+    cents > 0 ? 'Sobrando' : (cents < 0 ? 'Faltando' : 'Batendo');
 
 /// "10 Jun 2026 09:30" — unambiguous in any locale.
 String summaryTime(DateTime t) => DateFormat('d MMM yyyy HH:mm').format(t);
@@ -29,18 +30,18 @@ String summaryRange(DateTime from, DateTime to) {
   final sameDay =
       from.year == to.year && from.month == to.month && from.day == to.day;
   if (sameDay) {
-    return '${DateFormat('d MMM yyyy, HH:mm').format(from)} to '
+    return '${DateFormat(\'d MMM yyyy, HH:mm\').format(from)} até '
         '${DateFormat('HH:mm').format(to)}';
   }
-  return '${summaryTime(from)} to ${summaryTime(to)}';
+  return '${summaryTime(from)} até ${summaryTime(to)}';
 }
 
 /// A per-rate tax row's name: "CGST 9%", "VAT 13% incl.", or
 /// "Tax (unnamed)" for tax on orders that carry no rate rows.
 String shiftTaxRateLabel(ShiftTaxRate r) => r.isUnnamed
-    ? 'Tax (unnamed)'
+    ? 'Imposto (sem nome)'
     : '${r.name} ${formatRatePercent(r.percent)}'
-        '${r.isInclusive ? ' incl.' : ''}';
+        '${r.isInclusive ? \' incluído\' : \'\'}';
 
 /// The plain-text end-of-day summary, at most [columns] wide (32 or 48).
 /// Pure: called once inside `ShiftsDao.closeShift` and stored; it is never
@@ -78,18 +79,18 @@ String buildShiftSummary(
     }
   }
 
-  centre(shopName.trim().isEmpty ? 'My Store' : shopName.trim());
-  centre('END OF DAY');
+  centre(shopName.trim().isEmpty ? 'Minha loja' : shopName.trim());
+  centre('FIM DO DIA');
   rule('=');
   out
-    ..add('From: ${summaryTime(f.from)}')
-    ..add('To:   ${summaryTime(f.to)}');
+    ..add('De: ${summaryTime(f.from)}')
+    ..add('Até:  ${summaryTime(f.to)}');
   rule();
 
-  row('Sales', money(f.grossSales));
-  row('- Refunds', neg(f.refunds.amount));
-  row('- Voids', neg(f.voids.amount));
-  row('= Net sales', money(f.netSales));
+  row('Vendas', money(f.grossSales));
+  row('- Estornos', neg(f.refunds.amount));
+  row('- Cancelamentos', neg(f.voids.amount));
+  row('= Vendas líquidas', money(f.netSales));
   {
     // Keep "(net)" when a long tax name has to be cut.
     void taxRow(String label, double value) {
@@ -98,14 +99,14 @@ String buildShiftSummary(
       final name = label.length <= room
           ? label
           : (room > 0 ? label.substring(0, room) : '');
-      row('$name (net)', taxValue);
+      row('$name (líquido)', taxValue);
     }
 
     // The day's own tax: one rate charged → its name; several → "Tax",
     // with a row per rate under it; none → the shop's name for its tax.
     final rates = f.taxByRate;
     final label = rates.length >= 2
-        ? 'Tax'
+        ? 'Imposto'
         : (rates.length == 1 && !rates.single.isUnnamed
             ? rates.single.name
             : taxName);
@@ -119,46 +120,46 @@ String buildShiftSummary(
   // Tips already taken are money in the drawer whatever the Tips switch
   // says now, so the line shows whenever the window has any.
   if (f.tipsCollected != 0 || f.tipsReturned != 0) {
-    row('Tips (net)', money(f.netTips));
+    row('Gorjetas (líquidas)', money(f.netTips));
   }
-  row('Orders', '${f.sales.count}');
+  row('Pedidos', '${f.sales.count}');
   rule();
 
-  out.add('BY PAYMENT METHOD');
+  out.add('POR FORMA DE PAGAMENTO');
   final methods = {
     ...f.sales.byMethod.keys,
     ...f.refunds.byMethod.keys,
     ...f.voids.byMethod.keys,
   }.toList()
     ..sort((a, b) => a == 'cash' ? -1 : (b == 'cash' ? 1 : a.compareTo(b)));
-  if (methods.isEmpty) out.add('None');
+  if (methods.isEmpty) out.add('Nenhum');
   for (final m in methods) {
     final net =
         roundMoney(f.sales[m].total - f.refunds[m].total - f.voids[m].total);
-    row(_title(m), money(net));
+    row(paymentMethodLabel(m), money(net));
   }
   rule();
 
-  out.add('CASH DRAWER');
-  row('Opening cash', money(close.openingCash));
-  row('+ Cash sales', money(f.cashSales));
-  if (f.cashTips != 0) row('+ Cash tips', money(f.cashTips));
+  out.add('GAVETA DO CAIXA');
+  row('Dinheiro de abertura', money(close.openingCash));
+  row('+ Vendas em dinheiro', money(f.cashSales));
+  if (f.cashTips != 0) row('+ Gorjetas em dinheiro', money(f.cashTips));
   // Refunds and voids tip-free, as in the sales block above; the tips they
   // handed back are their own line, so every line adds up.
-  row('- Cash refunds', neg(f.refunds.cash.amount));
-  row('- Cash voids', neg(f.voids.cash.amount));
+  row('- Estornos em dinheiro', neg(f.refunds.cash.amount));
+  row('- Cancelamentos em dinheiro', neg(f.voids.cash.amount));
   if (f.cashTipsReturned != 0) {
-    row('- Cash tips returned', neg(f.cashTipsReturned));
+    row('- Gorjetas em dinheiro devolvidas', neg(f.cashTipsReturned));
   }
-  row('- Paid out', neg(close.paidOut));
-  row('= Expected cash', money(close.expectedCash));
+  row('- Saídas', neg(close.paidOut));
+  row('= Dinheiro esperado', money(close.expectedCash));
   final counted = close.countedCash;
   final cents = close.overShortCents;
   if (counted == null || cents == null) {
     // Not counted: there is nothing to be over or short against.
-    row('Counted cash', kNotCounted);
+    row('Dinheiro contado', kNotCounted);
   } else {
-    row('Counted cash', money(counted));
+    row('Dinheiro contado', money(counted));
     row(overShortLabel(cents), cents == 0 ? '' : money(close.overShort!.abs()));
   }
 

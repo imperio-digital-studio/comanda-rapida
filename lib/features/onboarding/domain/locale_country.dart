@@ -47,11 +47,11 @@ String? regionFromLocaleName(String? name) {
 /// the last resort if the country data lacks it).
 const kFallbackCountry = CountryDefault(
   code: 'US',
-  name: 'United States',
+  name: 'Estados Unidos',
   currency: 'USD',
   symbol: r'$',
   timezone: 'America/New_York',
-  taxName: 'Sales Tax',
+  taxName: 'Imposto de vendas',
   taxRate: 0,
 );
 
@@ -64,7 +64,7 @@ const kUnmatchedCountry = CountryDefault(
   currency: 'USD',
   symbol: r'$',
   timezone: '',
-  taxName: 'Tax',
+  taxName: 'Imposto',
   taxRate: 0,
 );
 

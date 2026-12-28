@@ -272,7 +272,7 @@ class _NavGroup extends StatelessWidget {
           button: true,
           expanded: expanded,
           label: marked ? '$name, seção atual' : name,
-          hint: expanded ? 'Collapse' : 'Expand',
+          hint: expanded ? 'Recolher' : 'Expandir',
           excludeSemantics: true,
           onTap: onToggle,
           child: InkWell(

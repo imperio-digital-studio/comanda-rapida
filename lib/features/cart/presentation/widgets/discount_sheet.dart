@@ -66,12 +66,12 @@ class _DiscountSheetState extends State<DiscountSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Order Discount', style: tt.titleLarge),
+          Text('Desconto do pedido', style: tt.titleLarge),
           const SizedBox(height: 16),
           SegmentedButton<bool>(
             segments: const [
-              ButtonSegment(value: false, label: Text('Flat amount')),
-              ButtonSegment(value: true, label: Text('Percentage (%)')),
+              ButtonSegment(value: false, label: Text('Valor fixo')),
+              ButtonSegment(value: true, label: Text('Porcentagem (%)')),
             ],
             selected: {_isPercent},
             onSelectionChanged: (s) => setState(() {
@@ -90,7 +90,7 @@ class _DiscountSheetState extends State<DiscountSheet> {
               FilteringTextInputFormatter.allow(kDiscountInputPattern),
             ],
             decoration: InputDecoration(
-              labelText: _isPercent ? 'Discount %' : 'Discount amount',
+              labelText: _isPercent ? 'Desconto %' : 'Valor do desconto',
               suffixText: _isPercent ? '%' : null,
               border: const OutlineInputBorder(),
             ),
@@ -106,7 +106,7 @@ class _DiscountSheetState extends State<DiscountSheet> {
               ),
               child: Row(
                 children: [
-                  Text('Discount applied:',
+                  Text('Desconto aplicado:',
                       style: TextStyle(color: cs.onSurfaceVariant)),
                   const Spacer(),
                   Text(
@@ -128,7 +128,7 @@ class _DiscountSheetState extends State<DiscountSheet> {
                       widget.onApply(0, false);
                       Navigator.pop(context);
                     },
-                    child: const Text('Remove'),
+                    child: const Text('Remover'),
                   ),
                 ),
               if (widget.currentDiscount > 0) const SizedBox(width: 12),
@@ -141,7 +141,7 @@ class _DiscountSheetState extends State<DiscountSheet> {
                           widget.onApply(roundMoney(_parsed), _isPercent);
                           Navigator.pop(context);
                         },
-                  child: const Text('Apply'),
+                  child: const Text('Aplicar'),
                 ),
               ),
             ],

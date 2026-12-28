@@ -23,12 +23,12 @@ String cloudNavStatus({
   required bool on,
   required CloudStatusCache cache,
 }) {
-  if (!on) return 'Off';
+  if (!on) return 'Desligado';
   final access = cache.access;
-  if (access == null) return 'Not set up';
-  if (access != 'upload') return 'Restore only';
+  if (access == null) return 'Não configurado';
+  if (access != 'upload') return 'Só restaurar';
   final last = cache.lastBackupAt;
-  return last == null ? 'No cloud backup yet' : 'Last backup ${_time(last)}';
+  return last == null ? 'Ainda sem backup na nuvem' : 'Último backup ${_time(last)}';
 }
 
 /// "Cloud backup", pinned at the bottom of the side nav where Cloud
@@ -148,25 +148,25 @@ enum CloudIconState { backedUp, changes, running, failed }
 }) {
   if (running) {
     final pct = fraction == null ? '' : ', ${(fraction * 100).round()}%';
-    return (state: CloudIconState.running, label: 'Backing up$pct');
+    return (state: CloudIconState.running, label: 'Fazendo backup$pct');
   }
   if (lastError != null) {
     return (
       state: CloudIconState.failed,
-      label: 'Cloud backup failed: $lastError. Tap to back up now',
+      label: 'Backup na nuvem falhou: $lastError. Toque para fazer backup agora',
     );
   }
   if (lastBackupAt == null ||
       (lastChange != null && lastChange.isAfter(lastBackupAt))) {
     return (
       state: CloudIconState.changes,
-      label: 'Changes not backed up yet. Tap to back up now',
+      label: 'Alterações ainda sem backup. Toque para fazer backup agora',
     );
   }
   return (
     state: CloudIconState.backedUp,
-    label: 'Backed up ${DateFormat.jm().format(lastBackupAt)}. '
-        'Tap to back up now',
+    label: 'Backup feito ${DateFormat.jm().format(lastBackupAt)}. '
+        'Toque para fazer backup agora',
   );
 }
 
@@ -201,9 +201,9 @@ class _Icon extends ConsumerWidget {
     if (!r.ran) return; // one is already running: the tap is ignored
     messenger?.showSnackBar(SnackBar(
         content: Text(switch (r.error) {
-      null => 'Backed up',
+      null => 'Backup feito',
       kCloudSampleShop => kCloudSampleShop,
-      final e => 'Backup failed: $e',
+      final e => 'Falha no backup: $e',
     })));
   }
 

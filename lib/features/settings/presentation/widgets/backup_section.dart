@@ -11,10 +11,10 @@ import 'package:pos_app/features/cloud_backup/cloud_backup_entry.dart';
 
 /// "Daily · last backup <time> · keeps 7", "Daily · no backup yet" or "Off".
 String autoBackupRowSubtitle({required bool enabled, DateTime? lastAt}) {
-  if (!enabled) return 'Off';
-  if (lastAt == null) return 'Daily · no backup yet';
-  return 'Daily · last backup ${autoBackupTimeText(lastAt)} · '
-      'keeps $kAutoBackupKeep';
+  if (!enabled) return 'Desligado';
+  if (lastAt == null) return 'Diário · ainda sem backup';
+  return 'Diário · último backup ${autoBackupTimeText(lastAt)} · '
+      'guarda $kAutoBackupKeep';
 }
 
 class BackupSection extends StatelessWidget {
@@ -29,9 +29,9 @@ class BackupSection extends StatelessWidget {
         children: [
           ListTile(
             leading: const Icon(Icons.backup_outlined),
-            title: const Text('Backup & Restore'),
+            title: const Text('Backup e restauração'),
             subtitle: const Text(
-                'Back up everything, restore, or export and import CSV files'),
+                'Faça backup de tudo, restaure, ou exporte e importe arquivos CSV'),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => context.push('/settings/backup'),
           ),
@@ -60,12 +60,12 @@ class AutoBackupRow extends ConsumerWidget {
     final subtitle = autoBackupRowSubtitle(enabled: enabled, lastAt: lastAt);
     return Semantics(
       button: true,
-      label: 'Automatic backups. Opens the list of device backups',
+      label: 'Backups automáticos. Abre a lista de backups do aparelho',
       child: ListTile(
         key: const ValueKey('settings-auto-backups'),
         minTileHeight: 56,
         leading: const Icon(Icons.history_toggle_off_rounded),
-        title: const Text('Automatic backups'),
+        title: const Text('Backups automáticos'),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -76,7 +76,7 @@ class AutoBackupRow extends ConsumerWidget {
               builder: (context, err, _) => err == null
                   ? const SizedBox.shrink()
                   : Text(
-                      'Last auto-backup failed: $err',
+                      'Último backup automático falhou: $err',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: tt.bodySmall?.copyWith(color: cs.error),
@@ -85,7 +85,7 @@ class AutoBackupRow extends ConsumerWidget {
           ],
         ),
         trailing: Semantics(
-          label: 'Automatic backups switch',
+          label: 'Interruptor de backups automáticos',
           child: Switch(
             value: enabled,
             onChanged: (v) => setAutoBackups(ref, v),

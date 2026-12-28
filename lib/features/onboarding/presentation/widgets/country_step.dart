@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pos_app/features/onboarding/domain/country_default.dart';
 
 const kUnmatchedRegionText =
-    "We couldn't match your region — pick your country";
+    "Não conseguimos identificar sua região — escolha seu país";
 
 class CountryStep extends StatelessWidget {
   const CountryStep({
@@ -41,12 +41,12 @@ class CountryStep extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Where are you located?',
+                'Onde você está?',
                 style: tt.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 6),
               Text(
-                'Sets your currency, timezone, and default tax.',
+                'Define sua moeda, fuso horário e imposto padrão.',
                 style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
               ),
               if (unmatchedRegion) ...[
@@ -60,7 +60,7 @@ class CountryStep extends StatelessWidget {
                 controller: searchController,
                 onChanged: onSearch,
                 decoration: InputDecoration(
-                  hintText: 'Search country...',
+                  hintText: 'Buscar país...',
                   prefixIcon: const Icon(Icons.search_rounded),
                   border: const OutlineInputBorder(),
                   filled: true,

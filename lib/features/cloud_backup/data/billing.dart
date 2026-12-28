@@ -105,7 +105,7 @@ class StoreKitBilling implements BillingService {
           }
         case PurchaseStatus.error:
           _out.add(PurchaseEvent(p.productID, '',
-              error: p.error?.message ?? 'The purchase did not go through.'));
+              error: p.error?.message ?? 'A compra não foi concluída.'));
         case PurchaseStatus.pending:
         case PurchaseStatus.canceled:
           // No purchase and no error: the plan buttons come back. A

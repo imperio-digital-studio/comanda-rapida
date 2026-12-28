@@ -24,11 +24,11 @@ bool isForeignKeyFailure(Object error) {
 }
 
 /// Payment: the sale points at a product, customer or table that is gone.
-const kSaleForeignKeyMessage = 'Some items or the customer on this sale no '
-    'longer exist. Remove them and try again.';
+const kSaleForeignKeyMessage = 'Alguns itens ou o cliente desta venda não '
+    'existem mais. Remova e tente de novo.';
 
 /// Payment: any other failure to save the sale (never the raw error).
-const kSaleFailedMessage = "The sale couldn't be saved. Please try again.";
+const kSaleFailedMessage = "Não foi possível salvar a venda. Tente de novo.";
 
 /// What payment shows when saving the sale threw [error]. `placeOrder`'s
 /// own refusals (an [ArgumentError] such as a tip far past the cap) are

@@ -299,7 +299,7 @@ class ShiftsDao extends DatabaseAccessor<AppDatabase> with _$ShiftsDaoMixin {
         final open = await _open().getSingleOrNull();
         if (open != null) {
           throw ShiftStateException(
-              'Shift #${open.id} is still open; close it first');
+              'Turno #${open.id} ainda está aberto; feche ele primeiro');
         }
         return into(shifts).insert(ShiftsCompanion.insert(
           openingCash: Value(roundMoney(openingCash)),
@@ -354,7 +354,7 @@ class ShiftsDao extends DatabaseAccessor<AppDatabase> with _$ShiftsDaoMixin {
   Future<Shift> _require(int id) async {
     final shift = await (select(shifts)..where((s) => s.id.equals(id)))
         .getSingleOrNull();
-    if (shift == null) throw ShiftStateException('Shift #$id not found');
+    if (shift == null) throw ShiftStateException('Turno #$id não encontrado');
     return shift;
   }
 
@@ -403,7 +403,7 @@ class ShiftsDao extends DatabaseAccessor<AppDatabase> with _$ShiftsDaoMixin {
       transaction(() async {
         final shift = await _require(id);
         if (shift.closedAt != null) {
-          throw ShiftStateException('Shift #$id is already closed');
+          throw ShiftStateException('Turno #$id já está fechado');
         }
         final close = await _compute(shift,
             at: at, paidOut: paidOut, countedCash: countedCash);

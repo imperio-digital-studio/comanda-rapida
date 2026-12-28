@@ -34,13 +34,13 @@ class CartDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(cart.isEmpty
-            ? 'Cart'
-            : 'Cart (${cart.fold(0, (s, i) => s + i.quantity)})'),
+            ? 'Comanda'
+            : 'Comanda (${cart.fold(0, (s, i) => s + i.quantity)})'),
         actions: [
           if (cart.isNotEmpty)
             TextButton(
               onPressed: () => clearCartWithUndo(context, ref),
-              child: const Text('Clear'),
+              child: const Text('Limpar'),
             ),
         ],
       ),
@@ -93,7 +93,7 @@ class CartDetailScreen extends ConsumerWidget {
                       onPressed: () => context.push('/payment'),
                       style: AppTheme.ctaButtonStyle(cs),
                       child: Text(
-                        'Checkout  •  ${fmt.format(summary.total)}',
+                        'Finalizar venda  •  ${fmt.format(summary.total)}',
                       ),
                     ),
                   ),

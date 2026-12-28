@@ -7,8 +7,8 @@ import 'package:sqlite3/sqlite3.dart' show SqliteException;
 /// handlers still see it as one.
 class DatabaseTooNewError extends StateError {
   DatabaseTooNewError(this.fileVersion, this.appVersion)
-      : super('Database schema v$fileVersion is newer than this app '
-            '(v$appVersion). Update the app.');
+      : super('Banco de dados v$fileVersion é mais novo que este app '
+            '(v$appVersion). Atualize o app.');
 
   final int fileVersion;
   final int appVersion;
@@ -16,21 +16,21 @@ class DatabaseTooNewError extends StateError {
 
 /// Shown when the data was saved by a newer app. No retry: nothing this
 /// version can do will open it, and nothing destructive is offered.
-const kDataTooNewTitle = 'Update Open POS';
+const kDataTooNewTitle = 'Atualize a Comanda Rápida';
 const kDataTooNewMessage =
-    'This data was saved by a newer version of Open POS. '
-    'Update the app to open it.';
+    'Esses dados foram salvos por uma versão mais nova da Comanda Rápida. '
+    'Atualize o app para abrir.';
 
 /// Shown for any other failure to open the database.
-const kDataOpenFailedTitle = 'Something went wrong';
-const kDataOpenFailedMessage = "Open POS couldn't open its data.";
+const kDataOpenFailedTitle = 'Algo deu errado';
+const kDataOpenFailedMessage = "A Comanda Rápida não conseguiu abrir seus dados.";
 
 /// Whether [error] (as thrown by the first database query) means the file
 /// is from a newer app. The text check covers an error that crossed an
 /// isolate and lost its type.
 bool isDatabaseTooNew(Object error) =>
     error is DatabaseTooNewError ||
-    error.toString().contains('is newer than this app');
+    error.toString().contains('é mais novo que este app');
 
 /// The database file is missing or empty although onboarding was finished:
 /// the shop's data is gone from where it should be (deleted, a failed
@@ -39,7 +39,7 @@ bool isDatabaseTooNew(Object error) =>
 /// ("Open POS couldn't open its data.", Try again and WhatsApp).
 class DatabaseMissingError extends StateError {
   DatabaseMissingError(String path)
-      : super('The database file is missing or empty: $path');
+      : super('O arquivo do banco de dados sumiu ou está vazio: $path');
 }
 
 /// Throws [DatabaseMissingError] when [onboardingComplete] and [file] is

@@ -70,7 +70,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
         defaultDiscount: Value(discountVal),
         defaultDiscountIsPercent: Value(_discountIsPercent),
       )),
-      failurePrefix: 'Save failed',
+      failurePrefix: 'Falha ao salvar',
     );
     if (!mounted) return;
     setState(() => _loading = false);
@@ -81,13 +81,13 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AppDialog(
-        title: const Text('Delete customer?'),
+        title: const Text('Excluir cliente?'),
         content:
-            const Text('This will permanently remove the customer profile.'),
+            const Text('Isso remove o cadastro do cliente para sempre.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -95,7 +95,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -127,7 +127,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                 children: [
                   Expanded(
                     child: Text(
-                      _isEdit ? 'Edit Customer' : 'New Customer',
+                      _isEdit ? 'Editar cliente' : 'Novo cliente',
                       style: tt.titleLarge,
                     ),
                   ),
@@ -135,7 +135,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                     IconButton(
                       icon: Icon(Icons.delete_outline_rounded, color: cs.error),
                       onPressed: _delete,
-                      tooltip: 'Delete',
+                      tooltip: 'Excluir',
                     ),
                 ],
               ),
@@ -144,12 +144,12 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                 controller: _nameCtrl,
                 textCapitalization: TextCapitalization.words,
                 decoration: const InputDecoration(
-                  labelText: 'Name *',
+                  labelText: 'Nome *',
                   prefixIcon: Icon(Icons.person_outline_rounded),
                   border: OutlineInputBorder(),
                 ),
                 validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+                    (v == null || v.trim().isEmpty) ? 'O nome é obrigatório' : null,
               ),
               const SizedBox(height: 14),
               TextFormField(
@@ -159,7 +159,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                   FilteringTextInputFormatter.allow(RegExp(r'[0-9+\-\s()]'))
                 ],
                 decoration: const InputDecoration(
-                  labelText: 'Phone',
+                  labelText: 'Telefone',
                   prefixIcon: Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(),
                 ),
@@ -169,7 +169,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                 controller: _emailCtrl,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
-                  labelText: 'Email',
+                  labelText: 'E-mail',
                   prefixIcon: Icon(Icons.email_outlined),
                   border: OutlineInputBorder(),
                 ),
@@ -177,7 +177,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                   if (v == null || v.trim().isEmpty) return null;
                   return RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(v.trim())
                       ? null
-                      : 'Enter a valid email';
+                      : 'Informe um e-mail válido';
                 },
               ),
               const SizedBox(height: 14),
@@ -185,18 +185,18 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                 controller: _addressCtrl,
                 maxLines: 2,
                 decoration: const InputDecoration(
-                  labelText: 'Address',
+                  labelText: 'Endereço',
                   prefixIcon: Icon(Icons.location_on_outlined),
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 20),
-              Text('Default Discount', style: tt.labelLarge),
+              Text('Desconto padrão', style: tt.labelLarge),
               const SizedBox(height: 8),
               SegmentedButton<bool>(
                 segments: const [
-                  ButtonSegment(value: false, label: Text('Flat amount')),
-                  ButtonSegment(value: true, label: Text('Percentage (%)')),
+                  ButtonSegment(value: false, label: Text('Valor fixo')),
+                  ButtonSegment(value: true, label: Text('Porcentagem (%)')),
                 ],
                 selected: {_discountIsPercent},
                 onSelectionChanged: (s) => setState(() {
@@ -214,8 +214,8 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                 ],
                 decoration: InputDecoration(
                   labelText: _discountIsPercent
-                      ? 'Discount percentage'
-                      : 'Discount amount',
+                      ? 'Porcentagem de desconto'
+                      : 'Valor do desconto',
                   hintText: '0',
                   suffixText: _discountIsPercent ? '%' : null,
                   prefixIcon: const Icon(Icons.local_offer_outlined),
@@ -224,8 +224,8 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return null;
                   final n = double.tryParse(v);
-                  if (n == null || n < 0) return 'Enter a valid number';
-                  if (_discountIsPercent && n > 100) return 'Max 100%';
+                  if (n == null || n < 0) return 'Informe um número válido';
+                  if (_discountIsPercent && n > 100) return 'Máx. 100%';
                   return null;
                 },
               ),
@@ -238,7 +238,7 @@ class _CustomerFormState extends ConsumerState<CustomerForm> {
                         width: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(_isEdit ? 'Save Changes' : 'Add Customer'),
+                    : Text(_isEdit ? 'Salvar alterações' : 'Adicionar cliente'),
               ),
             ],
           ),

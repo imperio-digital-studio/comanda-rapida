@@ -22,7 +22,7 @@ class LoyaltyScreen extends ConsumerWidget {
 
     return Scaffold(
       drawer: const PosDrawer(),
-      appBar: AppBar(title: const Text('Loyalty')),
+      appBar: AppBar(title: const Text('Fidelidade')),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
@@ -32,18 +32,18 @@ class LoyaltyScreen extends ConsumerWidget {
               children: [
                 ListTile(
                   leading: const Icon(Icons.add_circle_outline_rounded),
-                  title: const Text('Earn Rate'),
+                  title: const Text('Taxa de ganho'),
                   subtitle: Text(
-                      '${earnRate.toStringAsFixed(earnRate % 1 == 0 ? 0 : 2)} pt per 1 currency unit spent'),
+                      '${earnRate.toStringAsFixed(earnRate % 1 == 0 ? 0 : 2)} pt por 1 unidade de moeda gasta'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: edit,
                 ),
                 const Divider(height: 1, indent: 16),
                 ListTile(
                   leading: const Icon(Icons.redeem_rounded),
-                  title: const Text('Point Value'),
+                  title: const Text('Valor do ponto'),
                   subtitle: Text(
-                      '1 pt = ${pointValue.toStringAsFixed(pointValue % 1 == 0 ? 0 : 2)} currency unit'),
+                      '1 pt = ${pointValue.toStringAsFixed(pointValue % 1 == 0 ? 0 : 2)} unidade de moeda'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: edit,
                 ),
@@ -91,11 +91,11 @@ class _LoyaltyRateSheetState extends ConsumerState<_LoyaltyRateSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Loyalty Rates',
+          Text('Taxas de fidelidade',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 6),
           Text(
-            'Set how many points customers earn and what each point is worth.',
+            'Defina quantos pontos os clientes ganham e quanto vale cada ponto.',
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
@@ -107,8 +107,8 @@ class _LoyaltyRateSheetState extends ConsumerState<_LoyaltyRateSheet> {
             keyboardType:
                 const TextInputType.numberWithOptions(decimal: true),
             decoration: const InputDecoration(
-              labelText: 'Earn rate (pts per 1 currency unit)',
-              helperText: 'e.g. 1 means 1 pt earned per 1 unit spent',
+              labelText: 'Taxa de ganho (pts por 1 unidade de moeda)',
+              helperText: 'ex.: 1 significa 1 pt ganho por 1 unidade gasta',
               border: OutlineInputBorder(),
             ),
           ),
@@ -118,8 +118,8 @@ class _LoyaltyRateSheetState extends ConsumerState<_LoyaltyRateSheet> {
             keyboardType:
                 const TextInputType.numberWithOptions(decimal: true),
             decoration: const InputDecoration(
-              labelText: 'Point value (currency per 1 pt)',
-              helperText: 'e.g. 1 means 1 pt = 1 currency unit discount',
+              labelText: 'Valor do ponto (moeda por 1 pt)',
+              helperText: 'ex.: 1 significa 1 pt = 1 unidade de moeda de desconto',
               border: OutlineInputBorder(),
             ),
           ),
@@ -136,7 +136,7 @@ class _LoyaltyRateSheetState extends ConsumerState<_LoyaltyRateSheet> {
                   .setLoyaltyRates(earnRate: earn, pointValue: value);
               if (context.mounted) Navigator.pop(context);
             },
-            child: const Text('Save'),
+            child: const Text('Guardar'),
           ),
         ],
       ),

@@ -402,27 +402,27 @@ class AppDatabase extends _$AppDatabase {
     await batch((b) {
       b.insertAll(expenseCategories, [
         ExpenseCategoriesCompanion.insert(
-          name: 'Rent',
+          name: 'Aluguel',
           color: const Value('#EF4444'),
           isDefault: const Value(true),
         ),
         ExpenseCategoriesCompanion.insert(
-          name: 'Utilities',
+          name: 'Contas de água e luz',
           color: const Value('#F59E0B'),
           isDefault: const Value(true),
         ),
         ExpenseCategoriesCompanion.insert(
-          name: 'Wages',
+          name: 'Salários',
           color: const Value('#10B981'),
           isDefault: const Value(true),
         ),
         ExpenseCategoriesCompanion.insert(
-          name: 'Supplies',
+          name: 'Materiais',
           color: const Value('#6366F1'),
           isDefault: const Value(true),
         ),
         ExpenseCategoriesCompanion.insert(
-          name: 'Other',
+          name: 'Outros',
           color: const Value('#64748B'),
           isDefault: const Value(true),
         ),

@@ -26,7 +26,7 @@ class InventoryCard extends ConsumerWidget {
   }
 
   String _qtyLabel() {
-    if (product.isOutOfStock || product.stockQuantity < 0) return 'Out';
+    if (product.isOutOfStock || product.stockQuantity < 0) return 'Sem';
     if (product.stockQuantity == 0) return '∞';
     return '${product.stockQuantity}';
   }
@@ -121,7 +121,7 @@ class InventoryCard extends ConsumerWidget {
           ),
         );
       }),
-      failurePrefix: 'Stock update failed',
+      failurePrefix: 'Falha ao atualizar o estoque',
     );
   }
 
@@ -139,8 +139,8 @@ class InventoryCard extends ConsumerWidget {
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           decoration: const InputDecoration(
-            labelText: 'New stock quantity',
-            helperText: '0 = out of stock',
+            labelText: 'Nova quantidade em estoque',
+            helperText: '0 = sem estoque',
             border: OutlineInputBorder(),
             suffixText: 'units',
           ),
@@ -148,11 +148,11 @@ class InventoryCard extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, int.tryParse(ctrl.text)),
-            child: const Text('Set'),
+            child: const Text('Definir'),
           ),
         ],
       ),
@@ -239,7 +239,7 @@ class InventoryCard extends ConsumerWidget {
             // Overflow menu
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert_rounded, size: 20),
-              tooltip: 'More',
+              tooltip: 'Mais',
               onSelected: (v) async {
                 if (v == 'mark_out') {
                   await _apply(context, ref,
@@ -276,8 +276,8 @@ class InventoryCard extends ConsumerWidget {
                       value: 'start_tracking',
                       child: ListTile(
                         leading: Icon(Icons.analytics_outlined),
-                        title: Text('Track stock'),
-                        subtitle: Text('Start counting inventory'),
+                        title: Text('Controlar estoque'),
+                        subtitle: Text('Começar a contar o estoque'),
                         contentPadding: EdgeInsets.zero,
                       ),
                     )
@@ -287,7 +287,7 @@ class InventoryCard extends ConsumerWidget {
                         value: 'mark_out',
                         child: ListTile(
                           leading: Icon(Icons.block_rounded),
-                          title: Text('Mark out of stock'),
+                          title: Text('Marcar sem estoque'),
                           contentPadding: EdgeInsets.zero,
                         ),
                       )
@@ -296,7 +296,7 @@ class InventoryCard extends ConsumerWidget {
                         value: 'mark_in',
                         child: ListTile(
                           leading: Icon(Icons.check_circle_outline_rounded),
-                          title: Text('Back in stock'),
+                          title: Text('De volta em estoque'),
                           contentPadding: EdgeInsets.zero,
                         ),
                       ),
@@ -304,8 +304,8 @@ class InventoryCard extends ConsumerWidget {
                       value: 'stop_tracking',
                       child: ListTile(
                         leading: Icon(Icons.all_inclusive_rounded),
-                        title: Text('Don\'t track stock'),
-                        subtitle: Text('Mark as unlimited'),
+                        title: Text('Não controlar estoque'),
+                        subtitle: Text('Marcar como ilimitado'),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),

@@ -28,17 +28,17 @@ Future<RestockResult> voidOrder(
   return db.transaction(() async {
     final order = await db.ordersDao.getById(orderId);
     if (order == null) {
-      throw StateError('Order #$orderId not found');
+      throw StateError('Pedido #$orderId não encontrado');
     }
     if (order.status != 'completed') {
       throw StateError(
-          'Order #$orderId is already ${order.status} and cannot be voided');
+          'Pedido #$orderId não pode ser cancelado');
     }
 
     // Read inside the transaction: a concurrent refund can't restock twice.
     final plan = await readRestockPlan(db, order, trackStock: trackStock);
     final restocked = await applyRestock(db, order, plan,
-        reasonCode: 'void', note: 'Void Order');
+        reasonCode: 'void', note: 'Cancelamento do pedido');
     await reverseLoyalty(db, order);
 
     await db.ordersDao.voidOrder(orderId);

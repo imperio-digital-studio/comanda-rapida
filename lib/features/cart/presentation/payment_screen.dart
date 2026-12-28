@@ -127,8 +127,8 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content: Text(tip > 0
-                ? 'Tendered amount is less than the total with tip'
-                : 'Tendered amount is less than the total')),
+                ? 'O valor recebido é menor que o total com gorjeta'
+                : 'O valor recebido é menor que o total')),
       );
       return;
     }
@@ -149,16 +149,16 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
       final keep = await showDialog<bool>(
         context: context,
         builder: (ctx) => AppDialog(
-          title: const Text('Large tip'),
-          content: Text('Tip is larger than the sale: ${fmt.format(tip)} on '
-              '${fmt.format(summary.total)}. Keep it?'),
+          title: const Text('Gorjeta grande'),
+          content: Text('A gorjeta é maior que a venda: ${fmt.format(tip)} em '
+              '${fmt.format(summary.total)}. Manter?'),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Change tip')),
+                child: const Text('Mudar a gorjeta')),
             FilledButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Keep tip')),
+                child: const Text('Manter a gorjeta')),
           ],
         ),
       );
@@ -299,7 +299,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Payment'),
+        title: const Text('Pagamento'),
       ),
       bottomNavigationBar: _PaymentActionBar(
         onConfirm: _placeOrder,
@@ -310,14 +310,14 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           if (tipsOn) ...[
-            Text('Tip', style: tt.titleMedium),
+            Text('Gorjeta', style: tt.titleMedium),
             const SizedBox(height: 12),
             Wrap(
               spacing: 10,
               runSpacing: 8,
               children: [
                 ChoiceChip(
-                  label: const Text('No tip'),
+                  label: const Text('Sem gorjeta'),
                   selected: _tipPercent == null && !_customTip,
                   onSelected: (_) {
                     setState(() {
@@ -342,7 +342,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                           },
                   ),
                 ChoiceChip(
-                  label: const Text('Custom'),
+                  label: const Text('Outro valor'),
                   selected: _customTip,
                   onSelected: (_) {
                     setState(() {
@@ -356,7 +356,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             ),
             if (noBase) ...[
               const SizedBox(height: 8),
-              Text('Nothing to tip on: use a custom amount.',
+              Text('Nada para dar gorjeta: use outro valor.',
                   key: const ValueKey('tip-no-base'), style: tt.bodySmall),
             ],
             if (_customTip) ...[
@@ -370,7 +370,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                   FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
                 ],
                 decoration: InputDecoration(
-                  labelText: 'Tip amount',
+                  labelText: 'Valor da gorjeta',
                   prefixText: '$symbol ',
                   border: const OutlineInputBorder(),
                 ),
@@ -382,28 +382,28 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             ],
             if (tip > 0) ...[
               const SizedBox(height: 12),
-              _TipLine(label: 'Tip', value: fmt.format(tip)),
+              _TipLine(label: 'Gorjeta', value: fmt.format(tip)),
               _TipLine(
-                  label: 'Total with tip',
+                  label: 'Total com gorjeta',
                   value: fmt.format(due),
                   strong: true),
             ],
             const SizedBox(height: 20),
           ],
-          Text('Payment method', style: tt.titleMedium),
+          Text('Forma de pagamento', style: tt.titleMedium),
           const SizedBox(height: 12),
           Wrap(
             spacing: 10,
             runSpacing: 8,
             children: [
               _PaymentChip(
-                label: 'Cash',
+                label: 'Dinheiro',
                 icon: Icons.payments_rounded,
                 selected: _paymentMethod == 'cash',
                 onTap: () => setState(() => _paymentMethod = 'cash'),
               ),
               _PaymentChip(
-                label: 'Card',
+                label: 'Cartão',
                 icon: Icons.credit_card_rounded,
                 selected: _paymentMethod == 'card',
                 onTap: () => setState(() => _paymentMethod = 'card'),
@@ -412,7 +412,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
           ),
           if (_paymentMethod == 'cash') ...[
             const SizedBox(height: 20),
-            Text('Cash tendered', style: tt.titleSmall),
+            Text('Dinheiro recebido', style: tt.titleSmall),
             const SizedBox(height: 8),
             TextField(
               controller: _tenderedCtrl,
@@ -422,7 +422,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                 FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
               ],
               decoration: InputDecoration(
-                labelText: 'Amount received from customer',
+                labelText: 'Valor recebido do cliente',
                 prefixText: '$symbol ',
                 border: const OutlineInputBorder(),
               ),
@@ -440,7 +440,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Change',
+                      'Troco',
                       style: tt.titleMedium
                           ?.copyWith(color: cs.onSecondaryContainer),
                     ),
@@ -517,7 +517,7 @@ class _PaymentActionBar extends ConsumerWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : Text(
-                      'Confirm & Charge  ${fmt.format(paidWithTip(summary.total, tip))}',
+                      'Confirmar e cobrar  ${fmt.format(paidWithTip(summary.total, tip))}',
                       textAlign: TextAlign.center,
                     ),
             ),
@@ -647,7 +647,7 @@ class _LoyaltySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Loyalty Points', style: tt.titleMedium),
+        Text('Pontos de fidelidade', style: tt.titleMedium),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(14),
@@ -664,13 +664,13 @@ class _LoyaltySection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${customer.name} has $available pts available',
+                      '${customer.name} tem $available pts disponíveis',
                       style:
                           tt.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     if (summary.pointsToEarn > 0)
                       Text(
-                        'Will earn +${summary.pointsToEarn} pts from this sale',
+                        'Vai ganhar +${summary.pointsToEarn} pts nesta venda',
                         style:
                             tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                       ),
@@ -687,11 +687,11 @@ class _LoyaltySection extends StatelessWidget {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
-              labelText: 'Points to redeem (max $maxPoints)',
+              labelText: 'Pontos para usar (máx. $maxPoints)',
               prefixIcon: const Icon(Icons.redeem_rounded),
               border: const OutlineInputBorder(),
               helperText: summary.loyaltyDiscount > 0
-                  ? 'Discount: ${fmt.format(summary.loyaltyDiscount)}'
+                  ? 'Desconto: ${fmt.format(summary.loyaltyDiscount)}'
                   : null,
             ),
             onChanged: (v) {

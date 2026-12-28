@@ -27,70 +27,70 @@ typedef CloudRestoreZip = Future<void> Function(File zip,
     {String? origin, bool warning});
 
 // Plain, global wording.
-const kCloudSectionTitle = 'Cloud backup';
-const kCloudIntro = 'Keep a copy of your backups off this device, and '
-    'restore them by signing in with Apple.';
+const kCloudSectionTitle = 'Backup na nuvem';
+const kCloudIntro = 'Guarda uma cópia dos seus backups fora deste aparelho e '
+    'restaure entrando com a Apple.';
 
 /// Said wherever Cloud backup is explained: where the backups are and
 /// that the app does not encrypt them.
-const kCloudStoredPlain = 'Your backups are stored on our server. They are '
-    'sent over an encrypted connection and are not encrypted by the app.';
-const kCloudNotConfigured = 'Not configured';
+const kCloudStoredPlain = 'Seus backups ficam no nosso servidor. Eles são '
+    'enviados por conexão criptografada e não são criptografados pelo app.';
+const kCloudNotConfigured = 'Não configurado';
 const kCloudNotConfiguredBody =
-    'Cloud backup is not set up in this version of the app.';
-const kCloudAppleSignIn = 'Sign in with Apple';
-const kCloudSubscribeBody = 'A subscription is needed to back up to the '
-    'cloud. You can cancel at any time in the App Store.';
-const kCloudNoPlans = 'Subscriptions are not available right now.';
-const kCloudRestorePurchases = 'Restore purchases';
+    'O backup na nuvem não está configurado nesta versão do app.';
+const kCloudAppleSignIn = 'Entrar com a Apple';
+const kCloudSubscribeBody = 'É preciso uma assinatura para fazer backup na '
+    'nuvem. Você pode cancelar quando quiser na App Store.';
+const kCloudNoPlans = 'Assinaturas não estão disponíveis agora.';
+const kCloudRestorePurchases = 'Restaurar compras';
 
 /// Under the plans while a purchase waits for approval (Ask to Buy).
-const kCloudPurchasePending = 'Waiting for approval. Your subscription '
-    'starts when the purchase is approved.';
-const kCloudBackUpNow = 'Back up now';
-const kCloudReadOnly = 'Your subscription has ended. You can still restore '
-    'your cloud backups for a while, but not add new ones.';
+const kCloudPurchasePending = 'Aguardando aprovação. Sua assinatura '
+    'começa quando a compra for aprovada.';
+const kCloudBackUpNow = 'Fazer backup agora';
+const kCloudReadOnly = 'Sua assinatura terminou. Você ainda pode restaurar '
+    'seus backups na nuvem por um tempo, mas não adicionar novos.';
 
 /// Lapsed, with the server's date: when restore access ends, in the
 /// device's own date and time format (local time, the minute the server
 /// gave, never rounded up).
 String cloudReadOnlyUntilLine(DateTime until) =>
-    'Your subscription has ended. You can still restore your cloud backups '
-    'until ${DateFormat.yMMMd().add_jm().format(until.toLocal())}, but not '
-    'add new ones. After that they may be deleted.';
+    'Sua assinatura terminou. Você ainda pode restaurar seus backups na nuvem '
+    'até ${DateFormat.yMMMd().add_jm().format(until.toLocal())}, mas não '
+    'adicionar novos. Depois disso eles podem ser apagados.';
 
 /// No access left, on an account that has had a subscription, when the
 /// server lists no backups: only then is "none remain" said.
 const kCloudLapsedNoneLeft =
-    'There are no cloud backups in this account. After '
-    'a subscription ends you can restore for $kCloudRestoreOnlyDays days; '
-    'after that cloud backups may be deleted.';
+    'Não há backups na nuvem nesta conta. Depois que '
+    'a assinatura termina, você pode restaurar por $kCloudRestoreOnlyDays dias; '
+    'depois disso os backups na nuvem podem ser apagados.';
 
 /// No access left and backups still listed. Subscribing again gives
 /// access back and the server leaves them as they are.
-const kCloudLapsedSomeLeft = 'Restore access has ended. These cloud backups '
-    'may now be deleted. Subscribe again while they still exist to restore '
+const kCloudLapsedSomeLeft = 'O acesso de restauração terminou. Estes backups na nuvem '
+    'já podem ser apagados. Assine de novo enquanto eles ainda existem para restaurar '
     'them.';
-const kCloudNoBackups = 'No cloud backups yet';
-const kCloudNoBackupsBody = 'Your cloud backups will be listed here.';
-const kCloudSignOut = 'Sign out';
-const kCloudDeleteAccount = 'Delete account';
-const kCloudDeleteTitle = 'Delete your cloud account?';
-const kCloudDeleteBody = 'This deletes your account and every cloud backup, '
-    'for good. Backups on this device are not affected.\n\nYou will confirm '
-    'with Sign in with Apple.';
-const kCloudDeletedNote = 'Your cloud account and cloud backups are deleted. '
-    'Deleting the account does not stop the subscription: cancel it in '
-    'Settings › your name › Subscriptions.';
-const kCloudTryAgain = 'Try again';
-const kCloudManageSubscription = 'Manage subscription';
-const kCloudManageFailed = "Couldn't open the App Store. Open Settings › "
-    'your name › Subscriptions.';
-const kCloudTermsOfUse = 'Terms of Use';
-const kCloudPrivacyPolicy = 'Privacy Policy';
+const kCloudNoBackups = 'Ainda sem backups na nuvem';
+const kCloudNoBackupsBody = 'Seus backups na nuvem vão aparecer aqui.';
+const kCloudSignOut = 'Sair';
+const kCloudDeleteAccount = 'Excluir conta';
+const kCloudDeleteTitle = 'Excluir sua conta na nuvem?';
+const kCloudDeleteBody = 'Isso apaga sua conta e todos os backups na nuvem, '
+    'para sempre. Backups neste aparelho não são afetados.\n\nVocê vai confirmar '
+    'com Entrar com a Apple.';
+const kCloudDeletedNote = 'Sua conta na nuvem e seus backups na nuvem foram apagados. '
+    'Excluir a conta não para a assinatura: cancele em '
+    'Ajustes › seu nome › Assinaturas.';
+const kCloudTryAgain = 'Tentar de novo';
+const kCloudManageSubscription = 'Gerenciar assinatura';
+const kCloudManageFailed = "Não foi possível abrir a App Store. Abra Ajustes › "
+    'seu nome › Assinaturas.';
+const kCloudTermsOfUse = 'Termos de Uso';
+const kCloudPrivacyPolicy = 'Política de Privacidade';
 
 /// A legal page that nothing could open: the address to type instead.
-String cloudLinkFailedLine(Uri uri) => "Couldn't open the page. Visit $uri";
+String cloudLinkFailedLine(Uri uri) => "Não foi possível abrir a página. Visite $uri";
 
 /// The "Cloud backup" section of Backup & Restore. [restoreZip] is the
 /// app's own restore (inspect, confirm, restore and restart); a cloud
@@ -219,7 +219,7 @@ List<Widget> _body(BuildContext context, CloudController c,
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-                group.thisDevice ? '${group.name} (This device)' : group.name,
+                group.thisDevice ? '${group.name} (Este aparelho)' : group.name,
                 key: ValueKey('cloud-device-group-${group.id ?? 'none'}'),
                 style: tt.labelLarge),
           ),
@@ -318,7 +318,7 @@ List<Widget> _body(BuildContext context, CloudController c,
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                  group.thisDevice ? '${group.name} (This device)' : group.name,
+                  group.thisDevice ? '${group.name} (Este aparelho)' : group.name,
                   key: ValueKey('cloud-device-group-${group.id ?? 'none'}'),
                   style: tt.labelLarge),
             ),
@@ -329,13 +329,13 @@ List<Widget> _body(BuildContext context, CloudController c,
   }
 }
 
-const kCloudBackUpNoPhotos = 'Back up without receipt photos';
-const kCloudRestoreLatest = 'Restore latest';
-const kCloudBackUpAnyway = 'Start backing up this device anyway';
-const kCloudBackUpAnywayConfirm = 'Back up this device anyway?';
-const kCloudBackUpAnywayBody = 'Its backups are kept apart from the ones '
-    'already in your account, which stay as they are. Automatic backup '
-    'then runs on this device too.';
+const kCloudBackUpNoPhotos = 'Fazer backup sem fotos de recibos';
+const kCloudRestoreLatest = 'Restaurar o mais recente';
+const kCloudBackUpAnyway = 'Começar a fazer backup deste aparelho mesmo assim';
+const kCloudBackUpAnywayConfirm = 'Fazer backup deste aparelho mesmo assim?';
+const kCloudBackUpAnywayBody = 'Os backups dele ficam separados dos que '
+    'já estão na sua conta, que continuam como estão. O backup automático '
+    'passa a rodar neste aparelho também.';
 
 String _mb(int b) => '${(b / (1024 * 1024)).toStringAsFixed(0)} MB';
 String _space(int b) => b >= 1024 * 1024 * 1024
@@ -345,9 +345,9 @@ String _space(int b) => b >= 1024 * 1024 * 1024
 /// "Cloud space full: 1.9 GB of 2.0 GB used. Delete old backups below."
 String cloudQuotaLine(int? used, int? quota) {
   final what = used != null && quota != null
-      ? ': ${_space(used)} of ${_space(quota)} used'
+      ? ': ${_space(used)} de ${_space(quota)} usados'
       : '';
-  return 'Your cloud space is full$what. Delete old backups below.';
+  return 'Seu espaço na nuvem está cheio$what. Apague backups antigos abaixo.';
 }
 
 /// Backups in groups by the device that made them: this device first,
@@ -368,7 +368,7 @@ List<({String? id, String name, bool thisDevice, List<RemoteBackup> backups})>
             key,
             () => (
                   id: b.deviceId,
-                  name: b.deviceName ?? 'Unnamed device',
+                  name: b.deviceName ?? 'Aparelho sem nome',
                   thisDevice: b.deviceId != null && b.deviceId == thisDeviceId,
                   backups: <RemoteBackup>[],
                 ))
@@ -398,11 +398,11 @@ class _RestoreFirst extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
               key: const ValueKey('cloud-back-up-anyway-confirm'),
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Back up')),
+              child: const Text('Fazer backup')),
         ],
       ),
     );
@@ -454,7 +454,7 @@ class _DeviceLine extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return Row(children: [
       Expanded(
-        child: Text('This device: ${c.deviceName}',
+        child: Text('Este aparelho: ${c.deviceName}',
             key: const ValueKey('cloud-device-name'),
             style: tt.bodySmall,
             overflow: TextOverflow.ellipsis),
@@ -462,7 +462,7 @@ class _DeviceLine extends StatelessWidget {
       TextButton(
           key: const ValueKey('cloud-rename-device'),
           onPressed: () => _rename(context),
-          child: const Text('Rename')),
+          child: const Text('Renomear')),
     ]);
   }
 }
@@ -484,23 +484,23 @@ class _RenameDialogState extends State<_RenameDialog> {
 
   @override
   Widget build(BuildContext context) => AppDialog(
-        title: const Text('Device name'),
+        title: const Text('Nome do aparelho'),
         content: TextField(
           key: const ValueKey('cloud-device-name-field'),
           controller: _name,
           autofocus: true,
           maxLength: kCloudDeviceNameMax,
           decoration: const InputDecoration(
-              helperText: 'Shown only to you, e.g. Front counter'),
+              helperText: 'Mostrado só para você, ex.: Balcão da frente'),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
               key: const ValueKey('cloud-device-name-save'),
               onPressed: () => Navigator.pop(context, _name.text),
-              child: const Text('Save')),
+              child: const Text('Guardar')),
         ],
       );
 }
@@ -508,7 +508,7 @@ class _RenameDialogState extends State<_RenameDialog> {
 /// " Device (from the list): …": shown when the backup's own manifest
 /// names no device, so the only name is the one the list gave.
 String _listedDevice(String? listedDevice) =>
-    ' Device (from the list): ${listedDevice ?? 'Unnamed device'}.';
+    ' Aparelho (da lista): ${listedDevice ?? \'Aparelho sem nome\'}.';
 
 /// The final confirmation's first line: the date and device from the
 /// backup's own manifest. [device] null (the manifest names none): the
@@ -517,8 +517,8 @@ String cloudMadeOnText(
     {required DateTime made, String? device, String? listedDevice}) {
   final when = DateFormat.yMMMd().add_jm().format(made);
   return device != null
-      ? 'This backup was made on $when on $device.'
-      : 'This backup was made on $when.${_listedDevice(listedDevice)}';
+      ? 'Este backup foi feito em $when em $device.'
+      : 'Este backup foi feito em $when.${_listedDevice(listedDevice)}';
 }
 
 /// The same when the manifest's date is not the one the list showed.
@@ -530,10 +530,10 @@ String cloudDateMismatchText(
   final when = DateFormat.yMMMd().add_jm().format(made);
   final shown = DateFormat.yMMMd().add_jm().format(listed);
   return device != null
-      ? 'This backup was made on $when on $device, not $shown as shown in '
-          'the list. Restore it anyway?'
-      : 'This backup was made on $when, not $shown as shown in the list.'
-          '${_listedDevice(listedDevice)} Restore it anyway?';
+      ? 'Este backup foi feito em $when em $device, não $shown como mostrado '
+          'na lista. Restaurar mesmo assim?'
+      : 'Este backup foi feito em $when, não $shown como mostrado na lista.'
+          '${_listedDevice(listedDevice)} Restaurar mesmo assim?';
 }
 
 /// Restore one cloud backup: confirm what the list says (device, date,
@@ -548,24 +548,24 @@ Future<void> restoreCloudBackup(BuildContext context, CloudController c,
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AppDialog(
-      title: const Text('Restore this cloud backup?'),
+      title: const Text('Restaurar este backup da nuvem?'),
       content: Text(
         [
-          'From the list: ${b.deviceName ?? 'Unnamed device'}, $when',
-          if (other) 'This backup is from another device.',
+          'Da lista: ${b.deviceName ?? \'Aparelho sem nome\'}, $when',
+          if (other) 'Este backup é de outro aparelho.',
           if (c.missingNewerBackups) kCloudMissingBackups,
-          'It replaces everything in Open POS on this device.',
+          'Ele substitui tudo na Comanda Rápida neste aparelho.',
         ].join('\n\n'),
         key: const ValueKey('cloud-restore-confirm-text'),
       ),
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel')),
+            child: const Text('Cancelar')),
         FilledButton(
             key: const ValueKey('cloud-restore-confirm'),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Restore')),
+            child: const Text('Restaurar')),
       ],
     ),
   );
@@ -595,8 +595,8 @@ Future<void> restoreCloudBackup(BuildContext context, CloudController c,
 /// "Last cloud backup: …", from the local status (this device's uploads,
 /// manual or automatic).
 String cloudLastBackupLine(DateTime? at) => at == null
-    ? 'Last cloud backup: none yet'
-    : 'Last cloud backup: ${DateFormat.yMMMd().add_jm().format(at)}';
+    ? 'Último backup na nuvem: ainda nenhum'
+    : 'Último backup na nuvem: ${DateFormat.yMMMd().add_jm().format(at)}';
 
 String _size(int b) {
   if (b < 1024 * 1024) return '${(b / 1024).toStringAsFixed(0)} KB';
@@ -621,21 +621,21 @@ class _BackupRow extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: const Text('Delete this cloud backup?'),
-        content: Text('${backup.deviceName ?? 'Unnamed device'}, $when\n\n'
-            'It is deleted for good. Backups on this device are not '
-            'affected.'),
+        title: const Text('Excluir este backup da nuvem?'),
+        content: Text('${backup.deviceName ?? \'Aparelho sem nome\'}, $when\n\n'
+            'Ele é apagado para sempre. Backups neste aparelho não são '
+            'afetados.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
             key: const ValueKey('cloud-delete-backup-confirm'),
             style: FilledButton.styleFrom(
                 backgroundColor: Theme.of(ctx).colorScheme.error,
                 foregroundColor: Theme.of(ctx).colorScheme.onError),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -657,11 +657,11 @@ class _BackupRow extends StatelessWidget {
           onPressed: c.busy
               ? null
               : () => restoreCloudBackup(context, c, backup, restoreZip),
-          child: const Text('Restore'),
+          child: const Text('Restaurar'),
         ),
       IconButton(
         key: ValueKey('cloud-delete-backup-${backup.id}'),
-        tooltip: 'Delete',
+        tooltip: 'Excluir',
         icon: const Icon(Icons.delete_outline),
         onPressed: c.busy ? null : () => _delete(context),
       ),
@@ -712,7 +712,7 @@ class _AccountLine extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
             key: const ValueKey('cloud-delete-confirm'),
             style: FilledButton.styleFrom(
@@ -736,14 +736,14 @@ class _AccountLine extends StatelessWidget {
         Expanded(
           child: Text(
               c.email == null
-                  ? 'Signed in with Apple'
-                  : 'Signed in as ${c.email}',
+                  ? 'Conectado com a Apple'
+                  : 'Conectado como ${c.email}',
               style: tt.bodyMedium,
               overflow: TextOverflow.ellipsis),
         ),
         PopupMenuButton<String>(
           key: const ValueKey('cloud-account-menu'),
-          tooltip: 'Account',
+          tooltip: 'Conta',
           onSelected: (v) {
             if (v == 'out') c.signOut();
             if (v == 'delete') _delete(context);
@@ -874,7 +874,7 @@ class _PlansState extends State<_Plans> {
                 key: ValueKey('cloud-plan-${p.productId}'),
                 onPressed: widget.c.busy ? null : () => widget.c.buy(p),
                 // The store's own localised price; never a hard-coded one.
-                child: Text('${p.price} / ${p.yearly ? 'year' : 'month'}'),
+                child: Text('${p.price} / ${p.yearly ? \'ano\' : \'mês\'}'),
               ),
             ),
         if (widget.c.purchasePending)

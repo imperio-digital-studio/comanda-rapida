@@ -7,9 +7,9 @@ import 'package:pos_app/features/guides/guide_controller.dart';
 import 'package:pos_app/features/guides/guides_catalog.dart';
 import 'package:pos_app/features/guides/presentation/guide_launcher.dart';
 
-const kGuidesHeading = 'Try it yourself';
-const kGuidesIntro = 'Follow the orange dot through a real task.';
-const kGuideDoneLabel = 'Done';
+const kGuidesHeading = 'Tente você mesmo';
+const kGuidesIntro = 'Siga o ponto laranja por uma tarefa de verdade.';
+const kGuideDoneLabel = 'Pronto';
 
 /// The guides at the top of Help > Learn, each with a tick once finished.
 /// Guides off: nothing at all (and the guide controller is never built).

@@ -14,9 +14,9 @@ class AppearanceSection extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
 
     final label = switch (themeMode) {
-      ThemeMode.dark => 'Dark',
-      ThemeMode.light => 'Light',
-      _ => 'System default',
+      ThemeMode.dark => 'Escuro',
+      ThemeMode.light => 'Claro',
+      _ => 'Padrão do sistema',
     };
 
     final icon = switch (themeMode) {
@@ -29,7 +29,7 @@ class AppearanceSection extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: ListTile(
         leading: Icon(icon),
-        title: const Text('Theme'),
+        title: const Text('Tema'),
         subtitle: Text(label),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => _showThemePicker(context, ref, themeMode),
@@ -52,9 +52,9 @@ class _ThemePickerSheet extends ConsumerWidget {
   final ThemeMode current;
 
   static const _options = [
-    (ThemeMode.system, 'System default', Icons.brightness_auto_rounded),
-    (ThemeMode.light, 'Light', Icons.light_mode_rounded),
-    (ThemeMode.dark, 'Dark', Icons.dark_mode_rounded),
+    (ThemeMode.system, 'Padrão do sistema', Icons.brightness_auto_rounded),
+    (ThemeMode.light, 'Claro', Icons.light_mode_rounded),
+    (ThemeMode.dark, 'Escuro', Icons.dark_mode_rounded),
   ];
 
   @override
@@ -66,7 +66,7 @@ class _ThemePickerSheet extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-          child: Text('Theme', style: Theme.of(context).textTheme.titleLarge),
+          child: Text('Tema', style: Theme.of(context).textTheme.titleLarge),
         ),
         ..._options.map((item) {
           final (mode, label, icon) = item;

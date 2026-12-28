@@ -4,7 +4,7 @@ import 'package:pos_app/core/utils/percent.dart';
 import 'package:pos_app/features/onboarding/domain/country_default.dart';
 import 'package:pos_app/features/onboarding/domain/onboarding_state.dart';
 
-const kTaxesOffSummary = 'off — turn on in Features';
+const kTaxesOffSummary = 'desligado — ligue em Funções';
 
 /// The Currency row: the country Finish will save; a dash while it is
 /// still being worked out.
@@ -48,12 +48,12 @@ class ConfirmStep extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           Text(
-            'You\'re all set!',
+            'Tudo pronto!',
             style: tt.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
-            'Here\'s a summary of your store setup.',
+            'Aqui está um resumo da configuração da sua loja.',
             style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 28),
@@ -61,47 +61,47 @@ class ConfirmStep extends StatelessWidget {
             children: [
               _SummaryRow(
                 icon: Icons.storefront_rounded,
-                label: 'Business',
+                label: 'Negócio',
                 value: state.businessName.isEmpty
-                    ? 'My Store'
+                    ? 'Minha loja'
                     : state.businessName,
               ),
               _SummaryRow(
                 icon: Icons.location_on_rounded,
-                label: 'Country',
+                label: 'País',
                 value: _orDash(resolvedCountry?.name),
               ),
               _SummaryRow(
                 icon: Icons.currency_exchange_rounded,
-                label: 'Currency',
+                label: 'Moeda',
                 value: currencySummary(resolvedCountry),
               ),
               _SummaryRow(
                 icon: Icons.schedule_rounded,
-                label: 'Timezone',
+                label: 'Fuso horário',
                 value: _orDash(resolvedCountry?.timezone),
               ),
               // Always the Taxes switch; the rate only while it is on.
               _SummaryRow(
                 icon: Icons.toggle_on_outlined,
-                label: 'Taxes',
+                label: 'Impostos',
                 value: state.taxesOn ? 'on' : kTaxesOffSummary,
                 isLast: !state.taxesOn,
               ),
               if (state.taxesOn)
                 _SummaryRow(
                   icon: Icons.percent_rounded,
-                  label: state.taxName.isNotEmpty ? state.taxName : 'Tax',
+                  label: state.taxName.isNotEmpty ? state.taxName : 'Imposto',
                   value: state.taxRate > 0
                       ? formatPercent(state.taxRate)
-                      : 'no rate yet',
+                      : 'ainda sem alíquota',
                   isLast: true,
                 ),
             ],
           ),
           const SizedBox(height: 16),
           Text(
-            'You can change these later in Settings.',
+            'Você pode mudar isso depois em Configurações.',
             textAlign: TextAlign.center,
             style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
           ),

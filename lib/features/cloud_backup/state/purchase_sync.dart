@@ -10,7 +10,7 @@ import 'package:pos_app/features/cloud_backup/state/cloud_status.dart';
 /// Restore purchases found no Cloud backup subscription on the device's
 /// Apple Account.
 const kCloudNoSubscriptionFound =
-    'No active subscription found for this Apple Account.';
+    'Nenhuma assinatura ativa achada para esta Conta Apple.';
 
 /// The outcome of one verify-purchase call: null message = verified.
 typedef VerifyResult = ({bool ok, String? message});

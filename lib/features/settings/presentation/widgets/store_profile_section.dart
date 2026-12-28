@@ -33,7 +33,7 @@ class StoreProfileSection extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name.isEmpty ? 'Business name not set' : name,
+                      name.isEmpty ? 'Nome do negócio não definido' : name,
                       style: tt.titleMedium?.copyWith(
                         color: name.isEmpty ? cs.onSurfaceVariant : null,
                         fontStyle: name.isEmpty ? FontStyle.italic : null,
@@ -64,7 +64,7 @@ class StoreProfileSection extends ConsumerWidget {
                               tt: tt),
                         if (phone.isEmpty && address.isEmpty)
                           Text(
-                            'Phone & address not set',
+                            'Telefone e endereço não definidos',
                             style: tt.labelSmall?.copyWith(
                               color: cs.onSurfaceVariant
                                   .withValues(alpha: 0.55),

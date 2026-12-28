@@ -31,16 +31,16 @@ String voidDialogText({
   String? handBack,
 }) {
   final does = [
-    if (restocks) 'reverses every stock deduction',
-    if (points) 'reverses the loyalty points redeemed and earned on it',
+    if (restocks) 'desfaz cada baixa de estoque',
+    if (points) 'desfaz os pontos de fidelidade usados e ganhos nele',
   ];
   final what = switch (does.length) {
     0 => '',
-    1 => ' and ${does.single}',
-    _ => ', ${does.first} and ${does.last}',
+    1 => ' e ${does.single}',
+    _ => ', ${does.first} e ${does.last}',
   };
-  return 'This marks the order as voided$what.'
-      '${restocks ? ' Composite components are restocked automatically.' : ''}'
+  return 'Isso marca o pedido como cancelado$what.'
+      '${restocks ? \' Os itens do combo voltam ao estoque automaticamente.\' : \'\'}'
       '${handBack != null ? ' $handBack' : ''}';
 }
 
@@ -48,15 +48,15 @@ String voidDialogText({
 /// and the tip with it.
 @visibleForTesting
 String voidHandBackText(String total, String tip) =>
-    'Hand back $total including the tip of $tip.';
+    'Dê de volta $total incluindo a gorjeta de $tip.';
 
 /// "3 units put back in stock." / "No stock to put back." — what a void or
 /// refund actually restocked, as its transaction found it.
 @visibleForTesting
-String restockedText(RestockResult r, {String none = 'No stock to put back.'}) =>
+String restockedText(RestockResult r, {String none = 'Sem estoque para devolver.'}) =>
     !r.any
         ? none
-        : '${r.units} ${r.units == 1 ? 'unit' : 'units'} put back in stock.';
+        : '${r.units} ${r.units == 1 ? 'unidade devolvida' : 'unidades devolvidas'} ao estoque.';
 
 // ─── Data bundle ──────────────────────────────────────────────────────────────
 
@@ -87,7 +87,7 @@ final _orderDetailProvider =
     FutureProvider.family<_DetailData, int>((ref, orderId) async {
   final db = ref.read(databaseProvider);
   final order = await db.ordersDao.getById(orderId);
-  if (order == null) throw Exception('Order #$orderId not found');
+  if (order == null) throw Exception('Pedido #$orderId não encontrado');
   final items = await db.ordersDao.getItems(orderId);
   final taxes = await db.ordersDao.getTaxBreakdown(orderId);
   final businessName = ref.read(settingsProvider).businessNameOrDefault;
@@ -130,7 +130,7 @@ class OrderDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-            'Order ${detailAsync.valueOrNull?.order.billNo ?? '#$orderId'}'),
+            'Pedido ${detailAsync.valueOrNull?.order.billNo ?? \'#$orderId\'}'),
         actions: [
           // The Builder gives the PDF share the menu button's own rectangle
           // to anchor to (iPad shows the share sheet as a popover).
@@ -148,9 +148,9 @@ class OrderDetailScreen extends ConsumerWidget {
                           // (right for auto-print, confusing for a tapped Print).
                           if (ref.read(printerDeviceAddressProvider) == null) {
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: const Text('No printer set up yet'),
+                              content: const Text('Nenhuma impressora configurada ainda'),
                               action: SnackBarAction(
-                                label: 'Set up',
+                                label: 'Configurar',
                                 onPressed: () =>
                                     context.push('/settings/printer'),
                               ),
@@ -174,7 +174,7 @@ class OrderDetailScreen extends ConsumerWidget {
                         value: 'pdf',
                         child: ListTile(
                           leading: Icon(Icons.picture_as_pdf_outlined),
-                          title: Text('Download PDF'),
+                          title: Text('Baixar PDF'),
                           contentPadding: EdgeInsets.zero,
                         ),
                       ),
@@ -182,7 +182,7 @@ class OrderDetailScreen extends ConsumerWidget {
                         value: 'print',
                         child: ListTile(
                           leading: Icon(Icons.print_outlined),
-                          title: Text('Print'),
+                          title: Text('Imprimir'),
                           contentPadding: EdgeInsets.zero,
                         ),
                       ),
@@ -194,7 +194,7 @@ class OrderDetailScreen extends ConsumerWidget {
         data: (data) =>
             _DetailBody(data: data, fmt: fmt, orderId: orderId, ref: ref),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
     );
   }
@@ -257,7 +257,7 @@ class _DetailBody extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Flexible(
-                          child: Text(order.paymentMethod.toUpperCase(),
+                          child: Text(order.paymentLabel.toUpperCase(),
                               style: tt.labelMedium
                                   ?.copyWith(color: cs.onSurfaceVariant)),
                         ),
@@ -289,7 +289,7 @@ class _DetailBody extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.undo_rounded),
-                      label: const Text('Refund'),
+                      label: const Text('Estornar'),
                       style: OutlinedButton.styleFrom(
                           foregroundColor: cs.tertiary),
                       onPressed: () => _showRefundDialog(context),
@@ -299,7 +299,7 @@ class _DetailBody extends StatelessWidget {
                   Expanded(
                     child: FilledButton.icon(
                       icon: const Icon(Icons.block_rounded),
-                      label: const Text('Void'),
+                      label: const Text('Cancelar venda'),
                       style: FilledButton.styleFrom(
                           backgroundColor: cs.error,
                           foregroundColor: cs.onError),
@@ -333,7 +333,7 @@ class _DetailBody extends StatelessWidget {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AppDialog(
-        title: const Text('Void transaction?'),
+        title: const Text('Cancelar a transação?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -343,7 +343,7 @@ class _DetailBody extends StatelessWidget {
             TextField(
               controller: reasonCtrl,
               decoration: const InputDecoration(
-                labelText: 'Reason (optional)',
+                labelText: 'Motivo (opcional)',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -352,13 +352,13 @@ class _DetailBody extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: const Text('Cancelar')),
           FilledButton(
             style: FilledButton.styleFrom(
                 backgroundColor: Theme.of(ctx).colorScheme.error,
                 foregroundColor: Theme.of(ctx).colorScheme.onError),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Void'),
+            child: const Text('Cancelar venda'),
           ),
         ],
       ),
@@ -376,10 +376,10 @@ class _DetailBody extends StatelessWidget {
         db,
         audit,
         orderId: orderId,
-        reason: reason.isEmpty ? '(no reason given)' : reason,
+        reason: reason.isEmpty ? '(sem motivo informado)' : reason,
         trackStock: trackStock,
       ),
-      failurePrefix: 'Void failed',
+      failurePrefix: 'Falha ao cancelar',
     );
     if (restocked == null) return;
     usage.record(UsageEvent.orderVoided);
@@ -388,7 +388,7 @@ class _DetailBody extends StatelessWidget {
       ref.invalidate(_orderDetailProvider(orderId));
       // What the transaction did, not what the dialog expected.
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Order voided. '
+          content: Text('Pedido cancelado. '
               '${handBack != null ? '$handBack ' : ''}'
               '${restockedText(restocked)}')));
       Navigator.pop(context);
@@ -422,12 +422,12 @@ class _DetailBody extends StatelessWidget {
     // confirming rather than as a failure afterwards.
     String? amountError(String raw) {
       final value = double.tryParse(raw.trim());
-      if (value == null) return 'Enter the amount to refund';
+      if (value == null) return 'Digite o valor para estornar';
       if (value < 0 || (value == 0 && !(refundTip && tipLeft > 0))) {
-        return 'Amount must be greater than zero';
+        return 'O valor deve ser maior que zero';
       }
       if (value > refundable) {
-        return 'At most ${fmt.format(refundable)} can be refunded';
+        return 'No máximo ${fmt.format(refundable)} pode ser estornado';
       }
       return null;
     }
@@ -438,12 +438,12 @@ class _DetailBody extends StatelessWidget {
         builder: (ctx, setState) {
           final error = tipOnlyOrder ? null : amountError(amountCtrl.text);
           return AppDialog(
-            title: Text(tipOnlyOrder ? 'Refund tip?' : 'Refund order?'),
+            title: Text(tipOnlyOrder ? 'Estornar a gorjeta?' : 'Estornar o pedido?'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (tipOnlyOrder)
-                  Text('Refund tip only (${fmt.format(tipLeft)})')
+                  Text('Estornar só a gorjeta (${fmt.format(tipLeft)})')
                 else
                   TextField(
                     controller: amountCtrl,
@@ -461,19 +461,19 @@ class _DetailBody extends StatelessWidget {
                       }
                     }),
                     decoration: InputDecoration(
-                      labelText: 'Refund amount',
+                      labelText: 'Valor do estorno',
                       border: const OutlineInputBorder(),
                       errorText: error,
                       helperText: alreadyRefunded > 0
-                          ? '${fmt.format(alreadyRefunded)} already refunded'
-                          : 'Refund less than the total for a partial refund',
+                          ? '${fmt.format(alreadyRefunded)} já estornado'
+                          : 'Estorne menos que o total para um estorno parcial',
                     ),
                   ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: reasonCtrl,
                   decoration: const InputDecoration(
-                    labelText: 'Reason (optional)',
+                    labelText: 'Motivo (opcional)',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -482,9 +482,9 @@ class _DetailBody extends StatelessWidget {
                   if ((double.tryParse(amountCtrl.text.trim()) ?? 0) <
                       refundable - 0.005)
                     CheckboxListTile(
-                      title: const Text('Also refund tip'),
+                      title: const Text('Estornar a gorjeta também'),
                       subtitle: Text(
-                          '${fmt.format(tipLeft)} · amount 0 refunds the tip only'),
+                          '${fmt.format(tipLeft)} · valor 0 estorna só a gorjeta'),
                       value: refundTip,
                       onChanged: (v) => setState(() => refundTip = v ?? false),
                       contentPadding: EdgeInsets.zero,
@@ -494,13 +494,13 @@ class _DetailBody extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Text(
-                          'The tip of ${fmt.format(tipLeft)} is refunded too'),
+                          'A gorjeta de ${fmt.format(tipLeft)} também é estornada'),
                     ),
                 if (canRestock && !tipOnlyOrder)
                   SwitchListTile(
                     key: const ValueKey('refund-restock'),
-                    title: const Text('Restock items'),
-                    subtitle: const Text('Puts every item of this order back in stock'),
+                    title: const Text('Devolver itens ao estoque'),
+                    subtitle: const Text('Coloca cada item deste pedido de volta no estoque'),
                     value: restock,
                     onChanged: (v) => setState(() {
                       restock = v;
@@ -513,11 +513,11 @@ class _DetailBody extends StatelessWidget {
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Cancel')),
+                  child: const Text('Cancelar')),
               FilledButton(
                 onPressed:
                     error == null ? () => Navigator.pop(ctx, true) : null,
-                child: Text(tipOnlyOrder ? 'Refund tip' : 'Refund'),
+                child: Text(tipOnlyOrder ? 'Estornar gorjeta' : 'Estornar'),
               ),
             ],
           );
@@ -547,7 +547,7 @@ class _DetailBody extends StatelessWidget {
         trackStock: trackStock,
         refundTip: refundTip,
       ),
-      failurePrefix: 'Refund failed',
+      failurePrefix: 'Falha ao estornar',
     );
     if (result == null) return;
     usage.record(UsageEvent.refundIssued);
@@ -557,14 +557,14 @@ class _DetailBody extends StatelessWidget {
       // The tip handed back: as the transaction applied it.
       final tipBack = result.tipReturned;
       final stock = restock && !tipOnlyOrder && amount > 0
-          ? ' ${restockedText(result.restocked, none: 'No stock was put back.')}'
+          ? ' ${restockedText(result.restocked, none: \'Nenhum estoque foi devolvido.\')}'
           : '';
       final text = tipOnlyOrder || amount == 0
-          ? 'Tip of ${fmt.format(tipBack)} refunded.'
+          ? 'Gorjeta de ${fmt.format(tipBack)} estornada.'
           : tipBack > 0
-              ? 'Refund of ${fmt.format(amount)} '
-                  '(+ tip ${fmt.format(tipBack)}) recorded.$stock'
-              : 'Refund of ${fmt.format(amount)} recorded.$stock';
+              ? 'Estorno de ${fmt.format(amount)} '
+                  '(+ gorjeta ${fmt.format(tipBack)}) registrado.$stock'
+              : 'Estorno de ${fmt.format(amount)} registrado.$stock';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
       Navigator.pop(context);
     }
@@ -581,11 +581,11 @@ class _StatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final (label, color) = switch (status) {
-      'voided' => ('Voided', cs.error),
-      'refunded' => ('Refunded', cs.tertiary),
-      'partly_refunded' => ('Partly refunded', cs.tertiary),
-      'held' => ('Held', cs.secondary),
-      _ => ('Completed', cs.primary),
+      'voided' => ('Cancelado', cs.error),
+      'refunded' => ('Estornado', cs.tertiary),
+      'partly_refunded' => ('Parcialmente estornado', cs.tertiary),
+      'held' => ('Guardado', cs.secondary),
+      _ => ('Concluído', cs.primary),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

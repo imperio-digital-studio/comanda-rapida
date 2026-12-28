@@ -49,12 +49,12 @@ class TaxStep extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           Text(
-            'Set up your tax rate',
+            'Configure sua alíquota de imposto',
             style: tt.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
-            'We\'ve pre-filled values from your selected country. You can customise them here.',
+            'Pré-preenchemos valores do país selecionado. Você pode ajustar aqui.',
             style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 32),
@@ -63,7 +63,7 @@ class TaxStep extends StatelessWidget {
             suggestion: suggestedName,
             textCapitalization: TextCapitalization.words,
             decoration: const InputDecoration(
-              labelText: 'Tax name',
+              labelText: 'Nome do imposto',
               prefixIcon: Icon(Icons.label_rounded),
               border: OutlineInputBorder(),
             ),
@@ -78,7 +78,7 @@ class TaxStep extends StatelessWidget {
               FilteringTextInputFormatter.allow(kPercentInputPattern),
             ],
             decoration: const InputDecoration(
-              labelText: 'Tax rate (%)',
+              labelText: 'Alíquota do imposto (%)',
               prefixIcon: Icon(Icons.percent_rounded),
               border: OutlineInputBorder(),
               suffixText: '%',
@@ -99,7 +99,7 @@ class TaxStep extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Tax is calculated as exclusive — added on top of the item price.',
+                    'O imposto é calculado como exclusivo — adicionado por cima do preço do item.',
                     style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                   ),
                 ),

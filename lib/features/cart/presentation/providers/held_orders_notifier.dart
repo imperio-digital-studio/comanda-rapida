@@ -251,7 +251,7 @@ class HeldOrdersNotifier extends Notifier<List<HeldOrder>> {
     // never reissued. A clock-derived key collides when two tickets are saved
     // inside the same millisecond, silently overwriting the first.
     final id = ticketNumber;
-    final auto = customerName ?? 'Ticket $ticketNumber';
+    final auto = customerName ?? 'Comanda $ticketNumber';
     final ticket = HeldOrder(
       customLabel: label != null && label != auto,
       id: id,
@@ -293,7 +293,7 @@ class HeldOrdersNotifier extends Notifier<List<HeldOrder>> {
     final existing = _ticket(id) ?? state.firstWhere((t) => t.id == id);
     // An automatic label follows the customer both ways (added: their name;
     // removed: "Ticket N"); a hand-picked one never changes by itself.
-    final auto = customerName ?? 'Ticket ${existing.ticketNumber}';
+    final auto = customerName ?? 'Comanda ${existing.ticketNumber}';
     final custom = label != null ? label != auto : existing.customLabel;
     final updated = HeldOrder(
       id: existing.id,
@@ -381,12 +381,12 @@ class HeldOrdersNotifier extends Notifier<List<HeldOrder>> {
     final customer = ref.read(featureOnProvider(Feature.customers))
         ? ref.read(cartCustomerNameProvider)
         : null;
-    return customer ?? 'Ticket ${session.ticketNumber}';
+    return customer ?? 'Comanda ${session.ticketNumber}';
   }
 
   /// The label a ticket gets when no name is picked.
   static String autoLabelOf(HeldOrder t) =>
-      t.customerName ?? 'Ticket ${t.ticketNumber}';
+      t.customerName ?? 'Comanda ${t.ticketNumber}';
 
   /// Renames ticket [id]: [name] trimmed and cut to [kTicketNameMax]; empty
   /// goes back to the automatic label. Returns the saved ticket, or null

@@ -27,19 +27,19 @@ class InventoryFilterBar extends StatelessWidget {
         spacing: 8,
         children: [
           _Chip(
-            label: 'All ($total)',
+            label: 'Todos ($total)',
             selected: selected == null,
             color: cs.onSurfaceVariant,
             onTap: () => onSelect(null),
           ),
           _Chip(
-            label: 'Low ($lowCount)',
+            label: 'Baixo ($lowCount)',
             selected: selected == 'low',
             color: StatusColors.warning(cs),
             onTap: () => onSelect(selected == 'low' ? null : 'low'),
           ),
           _Chip(
-            label: 'Out ($outCount)',
+            label: 'Sem ($outCount)',
             selected: selected == 'out',
             color: cs.error,
             onTap: () => onSelect(selected == 'out' ? null : 'out'),

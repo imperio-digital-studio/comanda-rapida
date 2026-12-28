@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart' show PlatformException;
 
-const kRepairPrinterNote = 'Pair this printer again on this device.';
+const kRepairPrinterNote = 'Pareie esta impressora de novo neste aparelho.';
 
 /// Turns a driver failure into something a shopkeeper can act on.
 ///
@@ -23,40 +23,40 @@ String friendlyPrinterError(Object error, {required String printerName}) {
 String? _match(String raw) {
   // Channel-level failures raised by our own bridges.
   if (raw.contains('bluetooth_off')) {
-    return 'Bluetooth is switched off';
+    return 'Bluetooth está desligado';
   }
   if (raw.contains('permission_denied')) {
-    return 'Bluetooth permission is not granted';
+    return 'Permissão de Bluetooth não concedida';
   }
   if (raw.contains('bluetooth_unavailable')) {
-    return 'This device has no Bluetooth';
+    return 'Este aparelho não tem Bluetooth';
   }
 
   // Star StarXpand SDK error types (same names on Android and iOS).
   if (raw.contains('NotFound')) {
-    return 'Printer not found — check it is switched on, paired and in range';
+    return 'Impressora não achada — confira se está ligada, pareada e no alcance';
   }
   if (raw.contains('InUse')) {
-    return 'Printer is busy — another device or app is connected to it';
+    return 'Impressora ocupada — outro aparelho ou app está conectado nela';
   }
   if (raw.contains('Communication') || raw.contains('IOException')) {
-    return 'Lost connection to the printer — move closer and try again';
+    return 'Conexão com a impressora perdida — chegue mais perto e tente de novo';
   }
   if (raw.contains('Unprintable')) {
-    return 'Printer cannot print — check the paper roll and that the cover is shut';
+    return 'A impressora não consegue imprimir — confira o rolo de papel e se a tampa está fechada';
   }
   if (raw.contains('DeviceHasError')) {
-    return 'Printer reports an error — check paper, cover and any jam';
+    return 'A impressora relata um erro — confira papel, tampa e qualquer atolamento';
   }
   if (raw.contains('Unsupported')) {
-    return 'This printer model is not supported by the Star driver';
+    return 'Este modelo de impressora não é suportado pelo driver Star';
   }
 
   // Classic-Bluetooth socket failures surface as plain IO text.
   if (raw.contains('read failed') ||
       raw.contains('socket might closed') ||
       raw.contains('Connection refused')) {
-    return 'Could not open the printer connection — switch the printer off and on, then retry';
+    return 'Não foi possível abrir a conexão com a impressora — desligue e ligue a impressora, depois tente de novo';
   }
   return null;
 }

@@ -16,7 +16,7 @@ class UploadException implements Exception {
 
 /// The upload was asked to stop ([TusUploader.cancelled]).
 class UploadCancelledException extends UploadException {
-  UploadCancelledException() : super('The backup was stopped.');
+  UploadCancelledException() : super('O backup foi parado.');
 }
 
 /// Minimal TUS 1.0 client for Supabase Storage resumable uploads. Sends the
@@ -67,17 +67,17 @@ class TusUploader {
     });
     if (create.statusCode != 201) {
       throw UploadException(
-          'Could not start the upload (${create.statusCode}).');
+          'Não foi possível começar o envio (${create.statusCode}).');
     }
     final loc = create.headers['location'];
-    if (loc == null) throw UploadException('No upload location returned.');
+    if (loc == null) throw UploadException('Nenhum local de envio retornado.');
     final base = Uri.parse(endpoint);
     final url = base.resolve(loc);
     // The chunks carry the user's token: only ever to the storage host.
     if (url.scheme != base.scheme ||
         url.host != base.host ||
         url.port != base.port) {
-      throw UploadException('The upload location was not the storage host.');
+      throw UploadException('O local de envio não era o servidor de armazenamento.');
     }
 
     var offset = 0;
@@ -110,7 +110,7 @@ class TusUploader {
           onProgress?.call(offset, total);
         } else {
           if (++failures > maxRetries) {
-            throw UploadException('Upload failed (${res.statusCode}).');
+            throw UploadException('Falha no envio (${res.statusCode}).');
           }
           offset = await _serverOffset(url, offset);
         }

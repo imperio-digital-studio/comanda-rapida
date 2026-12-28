@@ -95,8 +95,8 @@ class CustomerCard extends ConsumerWidget {
                             _Badge(
                               icon: Icons.local_offer_rounded,
                               label: customer.defaultDiscountIsPercent
-                                  ? '${customer.defaultDiscount.toStringAsFixed(customer.defaultDiscount % 1 == 0 ? 0 : 1)}% off'
-                                  : '${customer.defaultDiscount.toStringAsFixed(0)} off',
+                                  ? '${customer.defaultDiscount.toStringAsFixed(customer.defaultDiscount % 1 == 0 ? 0 : 1)}% de desconto'
+                                  : '${customer.defaultDiscount.toStringAsFixed(0)}% de desconto',
                               bg: cs.errorContainer,
                               fg: cs.onErrorContainer,
                             ),
@@ -110,7 +110,7 @@ class CustomerCard extends ConsumerWidget {
                           if (customer.isTaxExempt)
                             _Badge(
                               icon: Icons.receipt_long_outlined,
-                              label: 'Tax exempt',
+                              label: 'Isento de imposto',
                               bg: cs.secondaryContainer,
                               fg: cs.onSecondaryContainer,
                             ),
@@ -129,7 +129,7 @@ class CustomerCard extends ConsumerWidget {
                         ? cs.onPrimaryContainer.withValues(alpha: 0.7)
                         : cs.onSurfaceVariant),
                 onPressed: onEdit,
-                tooltip: 'Edit',
+                tooltip: 'Editar',
                 visualDensity: VisualDensity.compact,
               ),
             ],

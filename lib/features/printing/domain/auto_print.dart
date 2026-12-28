@@ -31,7 +31,7 @@ class AutoPrintService {
       final fmt = _ref.read(currencyFormatterProvider);
 
       final order = await db.ordersDao.getById(orderId);
-      if (order == null) return 'Order not found for printing';
+      if (order == null) return 'Pedido não achado para imprimir';
       final items = await db.ordersDao.getItems(orderId);
       final taxes = await db.ordersDao.getTaxBreakdown(orderId);
       final businessName = _ref.read(settingsProvider).businessNameOrDefault;
@@ -67,7 +67,7 @@ class AutoPrintService {
       _ref.read(usageCounterProvider).record(UsageEvent.receiptPrinted);
       return null;
     } catch (e) {
-      return 'Printer: $e';
+      return 'Impressora: $e';
     }
   }
 }

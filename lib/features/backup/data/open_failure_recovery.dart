@@ -10,35 +10,35 @@ import 'package:pos_app/features/backup/data/snapshot_service.dart';
 /// never has to clear the app's data — which on Android also deletes the
 /// automatic backups. Nothing here runs without the user choosing it.
 
-const kRestoreLatestBackupButton = 'Restore latest automatic backup';
-const kPickBackupTitle = 'Restore which backup?';
-const kNoAutoBackups = 'There are no automatic backups on this device.';
+const kRestoreLatestBackupButton = 'Restaurar o backup automático mais recente';
+const kPickBackupTitle = 'Restaurar qual backup?';
+const kNoAutoBackups = 'Não há backups automáticos neste aparelho.';
 const kNewestBackupTag = ' (newest)';
 
 /// A backup picked on that screen could not be restored.
 const kBackupRestoreFailedTryAnother =
-    "That backup couldn't be restored. Try another one.";
+    "Não foi possível restaurar esse backup. Tente outro.";
 
-const kStartFreshButton = 'Start fresh';
-const kStartFreshTitle = 'Start fresh?';
-const kStartFreshMessage = 'This creates a new, empty database. The sales '
-    'data on this device is gone unless you restore a backup. The damaged '
-    'file is kept on this device for support.';
-const kStartFreshProgress = 'Starting fresh…';
+const kStartFreshButton = 'Começar do zero';
+const kStartFreshTitle = 'Começar do zero?';
+const kStartFreshMessage = 'Isso cria um banco de dados novo e vazio. Os dados de vendas '
+    'neste aparelho somem, a menos que você restaure um backup. O arquivo '
+    'danificado fica guardado neste aparelho para o suporte.';
+const kStartFreshProgress = 'Começando do zero…';
 
 /// Start fresh refused: a restore's journal is still on disk.
 const kStartFreshRestorePending =
-    'A restore is still being finished. Tap Try again first.';
+    'Uma restauração ainda está terminando. Toque em Tentar de novo primeiro.';
 
 /// Start fresh refused: a pending factory reset could not be cleared first.
-const kStartFreshCannotSave = "Open POS couldn't save a change. Free up some "
-    'space on this device, then try again.';
+const kStartFreshCannotSave = "A Comanda Rápida não conseguiu salvar uma alteração. Libere "
+    'espaço neste aparelho e tente de novo.';
 
 /// Start fresh refused: the stores it needs are not open (nothing touched).
 const kStartFreshNeedsStores =
-    "Open POS can't start fresh right now. Tap Try again first.";
-const kStartFreshDoneNotice = 'Started with an empty database. Earlier '
-    'sales are gone unless you restore a backup.';
+    "A Comanda Rápida não pode começar do zero agora. Toque em Tentar de novo primeiro.";
+const kStartFreshDoneNotice = 'Começou com um banco de dados vazio. As vendas '
+    'anteriores somem, a menos que você restaure um backup.';
 
 /// The automatic backups in `backups/auto`, newest first, with their
 /// dates. Empty when there are none or the folder cannot be read.

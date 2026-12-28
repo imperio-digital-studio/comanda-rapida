@@ -69,8 +69,8 @@ const kCloudDeviceKeys = [
 ];
 
 /// Short reasons the icon shows.
-const kCloudReasonOffline = 'No internet';
-const kCloudReasonFailed = 'Backup failed';
+const kCloudReasonOffline = 'Sem internet';
+const kCloudReasonFailed = 'Falha no backup';
 
 /// The cached Cloud backup status in the settings box.
 class CloudStatusCache {

@@ -75,7 +75,7 @@ class ArticleDetailScreen extends StatelessWidget {
                               size: 14, color: cs.onSurfaceVariant),
                           const SizedBox(width: 4),
                           Text(
-                            '$readTime read',
+                            '$readTime de leitura',
                             style: tt.labelSmall?.copyWith(
                               color: cs.onSurfaceVariant,
                             ),

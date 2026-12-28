@@ -17,10 +17,10 @@ enum ReportPeriod { today, week, month, year }
 
 extension ReportPeriodX on ReportPeriod {
   String get label => switch (this) {
-        ReportPeriod.today => 'Today',
-        ReportPeriod.week => 'Week',
-        ReportPeriod.month => 'Month',
-        ReportPeriod.year => 'Year',
+        ReportPeriod.today => 'Hoje',
+        ReportPeriod.week => 'Semana',
+        ReportPeriod.month => 'Mês',
+        ReportPeriod.year => 'Ano',
       };
 
   DateTime get from {
@@ -117,7 +117,7 @@ class ReportData {
 
   /// What the dashboard calls tax when the shop's own name for it is not
   /// unambiguous.
-  static const genericTaxLabel = 'Tax';
+  static const genericTaxLabel = 'Imposto';
 
   /// The shop's own word for its tax ("VAT", "Sales Tax", "GST"), used in
   /// the dashboard's labels — see [resolveTaxLabel].
@@ -191,10 +191,10 @@ String resolveTaxLabel({
 // ── Provider ──────────────────────────────────────────────────────────────────
 
 String _hourLabel(int h) {
-  if (h == 0) return '12am';
-  if (h < 12) return '${h}am';
-  if (h == 12) return '12pm';
-  return '${h - 12}pm';
+  if (h == 0) return '0h';
+  if (h < 12) return '${h}h';
+  if (h == 12) return '12h';
+  return '${h}h';
 }
 
 /// Which optional parts of the dashboard are on. A part that is off is not
@@ -337,7 +337,7 @@ Future<ReportData> loadReport(
     chartHighlightIndex = -1;
   } else if (days < 1) {
     // ── Hourly (2-hour slots, full 24h) ──────────────────────────────────
-    chartTitle = 'Hourly Sales';
+    chartTitle = 'Vendas por hora';
     const slotCount = 12;
     final totals = List<double>.filled(slotCount, 0.0);
     for (final o in periodOrders) {
@@ -348,7 +348,7 @@ Future<ReportData> loadReport(
     chartHighlightIndex = DateTime.now().hour ~/ 2;
   } else if (days <= 14) {
     // ── Daily ─────────────────────────────────────────────────────────────
-    chartTitle = 'Daily Sales';
+    chartTitle = 'Vendas diárias';
     final keyFmt = DateFormat('yyyy-MM-dd');
     final labelFmt = DateFormat('d/M');
     final daysList = <DateTime>[
@@ -372,7 +372,7 @@ Future<ReportData> loadReport(
     if (chartHighlightIndex < 0) chartHighlightIndex = chartDates.length - 1;
   } else if (days <= 93) {
     // ── Weekly buckets ────────────────────────────────────────────────────
-    chartTitle = 'Weekly Sales';
+    chartTitle = 'Vendas semanais';
     // Build week buckets starting from 'from'
     final buckets = <DateTime>[];
     var ws = DateTime(from.year, from.month, from.day);
@@ -402,7 +402,7 @@ Future<ReportData> loadReport(
     }
   } else {
     // ── Monthly ───────────────────────────────────────────────────────────
-    chartTitle = 'Monthly Sales';
+    chartTitle = 'Vendas mensais';
     final monthFmt = DateFormat('MMM');
     final now = DateTime.now();
     final months = <DateTime>[];

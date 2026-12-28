@@ -17,61 +17,61 @@ class ShortcutsScreen extends ConsumerWidget {
 
     return Scaffold(
       drawer: const PosDrawer(),
-      appBar: AppBar(title: const Text('Shortcuts')),
+      appBar: AppBar(title: const Text('Atalhos')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _SectionHeader('Navigation', tt, cs),
+          _SectionHeader('Navegação', tt, cs),
           _ShortcutRow(
-              keys: const ['⌘', 'H'], label: 'POS (home)', tt: tt, cs: cs),
+              keys: const ['⌘', 'H'], label: 'Comanda (início)', tt: tt, cs: cs),
           _ShortcutRow(
-              keys: const ['⌘', 'P'], label: 'Products', tt: tt, cs: cs),
-          _ShortcutRow(keys: const ['⌘', 'O'], label: 'Orders', tt: tt, cs: cs),
+              keys: const ['⌘', 'P'], label: 'Produtos', tt: tt, cs: cs),
+          _ShortcutRow(keys: const ['⌘', 'O'], label: 'Pedidos', tt: tt, cs: cs),
           if (flags.customers)
             _ShortcutRow(
-                keys: const ['⌘', 'U'], label: 'Customers', tt: tt, cs: cs),
+                keys: const ['⌘', 'U'], label: 'Clientes', tt: tt, cs: cs),
           if (flags.tables)
             _ShortcutRow(
-                keys: const ['⌘', 'T'], label: 'Tables', tt: tt, cs: cs),
+                keys: const ['⌘', 'T'], label: 'Mesas', tt: tt, cs: cs),
           if (flags.expenses)
             _ShortcutRow(
-                keys: const ['⌘', 'E'], label: 'Expenses', tt: tt, cs: cs),
+                keys: const ['⌘', 'E'], label: 'Despesas', tt: tt, cs: cs),
           if (flags.stockTracking)
             _ShortcutRow(
-                keys: const ['⌘', 'I'], label: 'Inventory', tt: tt, cs: cs),
+                keys: const ['⌘', 'I'], label: 'Estoque', tt: tt, cs: cs),
           _ShortcutRow(
-              keys: const ['⌘', ','], label: 'Settings', tt: tt, cs: cs),
+              keys: const ['⌘', ','], label: 'Configurações', tt: tt, cs: cs),
           const SizedBox(height: 20),
-          _SectionHeader('POS screen', tt, cs),
+          _SectionHeader('Tela da comanda', tt, cs),
           _ShortcutRow(
-              keys: const ['⌘', 'F'], label: 'Focus search', tt: tt, cs: cs),
+              keys: const ['⌘', 'F'], label: 'Focar a busca', tt: tt, cs: cs),
           _ShortcutRow(
-              keys: const ['Esc'], label: 'Clear search', tt: tt, cs: cs),
+              keys: const ['Esc'], label: 'Limpar busca', tt: tt, cs: cs),
           _ShortcutRow(
-              keys: const ['⌘', 'Enter'], label: 'Open cart', tt: tt, cs: cs),
+              keys: const ['⌘', 'Enter'], label: 'Abrir comanda', tt: tt, cs: cs),
           _ShortcutRow(
-              keys: const ['⌘', 'K'], label: 'Clear cart', tt: tt, cs: cs),
+              keys: const ['⌘', 'K'], label: 'Limpar comanda', tt: tt, cs: cs),
           _ShortcutRow(
               keys: const ['⌘', 'G'],
-              label: 'Toggle grid / list',
+              label: 'Alternar grade / lista',
               tt: tt,
               cs: cs),
           const SizedBox(height: 20),
-          _SectionHeader('Products', tt, cs),
+          _SectionHeader('Produtos', tt, cs),
           _ShortcutRow(
-              keys: const ['⌘', 'N'], label: 'New product', tt: tt, cs: cs),
+              keys: const ['⌘', 'N'], label: 'Novo produto', tt: tt, cs: cs),
           const SizedBox(height: 20),
-          _SectionHeader('General', tt, cs),
+          _SectionHeader('Geral', tt, cs),
           _ShortcutRow(
-              keys: const ['⌘', 'W'], label: 'Close / Back', tt: tt, cs: cs),
+              keys: const ['⌘', 'W'], label: 'Fechar / Voltar', tt: tt, cs: cs),
           _ShortcutRow(
               keys: const ['⌘', 'S'],
-              label: 'Keyboard Shortcuts',
+              label: 'Atalhos de teclado',
               tt: tt,
               cs: cs),
           _ShortcutRow(
               keys: const ['⌘', '⇧', '/'],
-              label: 'Keyboard Shortcuts',
+              label: 'Atalhos de teclado',
               tt: tt,
               cs: cs),
           const SizedBox(height: 20),
@@ -88,9 +88,9 @@ class ShortcutsScreen extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Keyboard shortcuts work on Mac, and on iPad with a keyboard. '
-                    'A shortcut to a feature that is switched off in Features '
-                    'opens POS instead.',
+                    'Atalhos de teclado funcionam no Mac e no iPad com teclado. '
+                    'Um atalho para uma função desligada em Funções '
+                    'abre a Comanda no lugar.',
                     style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                   ),
                 ),

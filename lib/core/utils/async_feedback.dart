@@ -16,7 +16,7 @@ Future<T?> withErrorSnackbar<T>(
   BuildContext context,
   Future<T> Function() operation, {
   String? successMessage,
-  String failurePrefix = 'Failed',
+  String failurePrefix = 'Falhou',
 }) async {
   final messenger = ScaffoldMessenger.of(context);
   final cs = Theme.of(context).colorScheme;

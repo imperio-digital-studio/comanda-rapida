@@ -34,7 +34,7 @@ class TaxSettingsScreen extends ConsumerWidget {
       drawer: const PosDrawer(),
       appBar: AppBar(
         leading: showBack ? const BackButton() : null,
-        title: const Text('Tax Rates'),
+        title: const Text('Alíquotas de imposto'),
       ),
       body: taxAsync.when(
         data: (rates) => rates.isEmpty
@@ -48,9 +48,9 @@ class TaxSettingsScreen extends ConsumerWidget {
                     return Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                       child: Text(
-                        'Rates switched on are added to every new sale. '
-                        'You can change them on a sale, and give a product '
-                        'its own rates on its page.',
+                        'Alíquotas ligadas entram em toda venda nova. '
+                        'Você pode mudar elas em uma venda e dar a um produto '
+                        'as alíquotas próprias dele na página dele.',
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall
@@ -77,7 +77,7 @@ class TaxSettingsScreen extends ConsumerWidget {
                     title: Text(t.name),
                     subtitle: Text(
                       '${taxRateKindLabel(t)}'
-                      ' · ${t.roundingMode.replaceAll('_', ' ')}',
+                      ' · ${switch (t.roundingMode) { 'half_up' => 'meio para cima', 'half_even' => 'meio para par', 'truncate' => 'truncar', _ => t.roundingMode }}',
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -100,7 +100,7 @@ class TaxSettingsScreen extends ConsumerWidget {
                               value: 'edit',
                               child: ListTile(
                                 leading: Icon(Icons.edit_outlined),
-                                title: Text('Edit'),
+                                title: Text('Editar'),
                                 contentPadding: EdgeInsets.zero,
                               ),
                             ),
@@ -108,7 +108,7 @@ class TaxSettingsScreen extends ConsumerWidget {
                               value: 'deactivate',
                               child: ListTile(
                                 leading: Icon(Icons.toggle_off_outlined),
-                                title: Text('Deactivate'),
+                                title: Text('Desativar'),
                                 contentPadding: EdgeInsets.zero,
                               ),
                             ),
@@ -120,7 +120,7 @@ class TaxSettingsScreen extends ConsumerWidget {
                 },
               ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Erro: $e')),
       ),
       floatingActionButton: taxAsync.hasError ||
               taxAsync.valueOrNull?.isEmpty == false
@@ -165,15 +165,15 @@ class TaxSettingsScreen extends ConsumerWidget {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AppDialog(
-          title: Text('Turn off ${t.name}?'),
+          title: Text('Desligar ${t.name}?'),
           content: Text(deactivateRateQuestion(using, isDefault)),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+                child: const Text('Cancelar')),
             FilledButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Turn off')),
+                child: const Text('Desligar')),
           ],
         ),
       );
@@ -215,7 +215,7 @@ Future<String?> editedRateMixProblem(
   for (final ids in own.values) {
     if (!ids.contains(edited.id)) continue;
     final problem = taxMixProblem(pick(ids));
-    if (problem != null) return '$problem (on a product\'s own rates)';
+    if (problem != null) return '$problem (nas alíquotas próprias de um produto)';
   }
   return null;
 }
@@ -223,17 +223,17 @@ Future<String?> editedRateMixProblem(
 /// The confirm text before turning off a rate that is in use.
 String deactivateRateQuestion(int products, bool isDefault) => [
       if (products > 0)
-        '${products == 1 ? '1 product' : '$products products'} will stop '
-            'using it.',
-      if (isDefault) 'It will no longer be added to new sales.',
+        '${products == 1 ? '1 produto' : '$products produtos'} ${products == 1 ? 'vai' : 'vão'} parar '
+            'de usar ela.',
+      if (isDefault) 'Ela não será mais adicionada a vendas novas.',
     ].join(' ');
 
 /// The snack bar after a rate is deactivated.
 String deactivatedRateMessage(String name, int products) => products == 0
-    ? '$name deactivated'
-    : '$name deactivated and removed from '
-        '${products == 1 ? '1 product' : '$products products'}. '
-        'A product with no rates of its own left uses the default taxes.';
+    ? '$name desativada'
+    : '$name desativada e removida de '
+        '${products == 1 ? '1 produto' : '$products produtos'}. '
+        'Um produto sem alíquotas próprias restantes usa os impostos padrão.';
 
 /// The add / edit sheet for one tax rate. Public so it can be pumped on its
 /// own in tests.
@@ -316,7 +316,7 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.existing == null ? 'New Tax Rate' : 'Edit Tax Rate',
+              widget.existing == null ? 'Nova alíquota' : 'Editar alíquota',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 20),
@@ -324,11 +324,11 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
               controller: _nameCtrl,
               textCapitalization: TextCapitalization.words,
               decoration: const InputDecoration(
-                labelText: 'Tax name (e.g. VAT, GST)',
+                labelText: 'Nome do imposto (ex.: ICMS, ISS)',
                 border: OutlineInputBorder(),
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  (v == null || v.trim().isEmpty) ? 'Obrigatório' : null,
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -339,13 +339,13 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
                 FilteringTextInputFormatter.allow(kPercentInputPattern),
               ],
               decoration: const InputDecoration(
-                labelText: 'Rate (%)',
+                labelText: 'Alíquota (%)',
                 suffixText: '%',
                 border: OutlineInputBorder(),
               ),
               validator: (v) {
-                if (v == null || v.isEmpty) return 'Required';
-                if (double.tryParse(v) == null) return 'Invalid number';
+                if (v == null || v.isEmpty) return 'Obrigatório';
+                if (double.tryParse(v) == null) return 'Número inválido';
                 return null;
               },
             ),
@@ -353,15 +353,15 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
             DropdownButtonFormField<String>(
               initialValue: _inclusionType,
               decoration: const InputDecoration(
-                labelText: 'Inclusion type',
+                labelText: 'Tipo de inclusão',
                 border: OutlineInputBorder(),
               ),
               items: const [
                 DropdownMenuItem(
-                    value: 'exclusive', child: Text('Exclusive (added on top)')),
+                    value: 'exclusive', child: Text('Exclusivo (adicionado por cima)')),
                 DropdownMenuItem(
                     value: 'inclusive',
-                    child: Text('Inclusive (embedded in price)')),
+                    child: Text('Incluído (embutido no preço)')),
               ],
               onChanged: (v) => setState(() => _inclusionType = v!),
             ),
@@ -369,13 +369,13 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
             DropdownButtonFormField<String>(
               initialValue: _roundingMode,
               decoration: const InputDecoration(
-                labelText: 'Rounding mode',
+                labelText: 'Modo de arredondamento',
                 border: OutlineInputBorder(),
               ),
               items: const [
-                DropdownMenuItem(value: 'half_up', child: Text('Half up')),
-                DropdownMenuItem(value: 'half_even', child: Text('Half even (banker\'s)')),
-                DropdownMenuItem(value: 'truncate', child: Text('Truncate')),
+                DropdownMenuItem(value: 'half_up', child: Text('Meio para cima')),
+                DropdownMenuItem(value: 'half_even', child: Text('Meio para par (do banqueiro)')),
+                DropdownMenuItem(value: 'truncate', child: Text('Truncar')),
               ],
               onChanged: (v) => setState(() => _roundingMode = v!),
             ),
@@ -384,10 +384,10 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
               key: const ValueKey('tax-compound'),
               contentPadding: EdgeInsets.zero,
               value: _compound,
-              title: const Text('Charge on top of other taxes'),
+              title: const Text('Cobrar por cima de outros impostos'),
               subtitle: const Text(
-                  'Tax on the price plus the other taxes, like VAT on a '
-                  'service charge'),
+                  'Imposto sobre o preço mais os outros impostos, como IVA sobre '
+                  'taxa de serviço'),
               onChanged: (v) => setState(() => _compound = v),
             ),
             if (_refusal != null)
@@ -401,7 +401,7 @@ class TaxRateFormState extends ConsumerState<TaxRateForm> {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: _save,
-              child: Text(widget.existing == null ? 'Add Rate' : 'Save Changes'),
+              child: Text(widget.existing == null ? 'Adicionar alíquota' : 'Salvar alterações'),
             ),
           ],
         ),

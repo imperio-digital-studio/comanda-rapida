@@ -15,22 +15,22 @@ import 'package:pos_app/features/settings/presentation/widgets/danger_section.da
 import 'package:pos_app/shared/widgets/app_dialog.dart';
 
 const kTrySampleTileMeans =
-    'Practice with sample products, customers and sales.';
+    'Pratique com produtos, clientes e vendas de exemplo.';
 
 /// A shop with data: the sample is never loaded over it.
-const kTrySampleHasDataTitle = 'Your shop has data';
+const kTrySampleHasDataTitle = 'Sua loja tem dados';
 const kTrySampleHasDataBody =
-    'The sample shop only opens on an empty shop, so it never mixes with '
-    'or replaces your data. To try it, erase this shop with Factory Reset '
-    '(a backup is saved first), then choose "$kTrySampleShop" in setup.';
-const kTrySampleGoToReset = 'Factory Reset…';
+    'A loja de exemplo só abre em uma loja vazia, então nunca mistura com '
+    'nem substitui seus dados. Para testar, apague esta loja com Apagar tudo '
+    '(um backup é salvo primeiro), depois escolha "$kTrySampleShop" na configuração.';
+const kTrySampleGoToReset = 'Apagar tudo…';
 
 /// An empty shop that was set up: the sample replaces its settings.
-const kTrySampleConfirmTitle = 'Open the sample shop?';
+const kTrySampleConfirmTitle = 'Abrir a loja de exemplo?';
 const kTrySampleConfirmBody =
-    'Your shop name, currency and tax settings are replaced by the '
-    "sample's. Later, \"Start my real shop\" erases the sample and all "
-    'settings on this device, then opens setup.';
+    'O nome, a moeda e o imposto da sua loja são substituídos pelos '
+    "da loja de exemplo. Depois, \"Começar minha loja de verdade\" apaga a loja de exemplo e todas as "
+    'configurações neste aparelho, depois abre a configuração.';
 
 /// Settings › Data Management: "Try a sample shop" after setup. Not shown
 /// while the shop is the sample shop (its banner offers the way out).
@@ -70,7 +70,7 @@ class TrySampleShopTile extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
@@ -114,7 +114,7 @@ Future<bool> openSampleShopOnEmptyShop(BuildContext context, WidgetRef ref,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),

@@ -6,12 +6,12 @@ import 'package:pos_app/features/onboarding/domain/country_default.dart';
 /// [OnboardingState.steps] (the Tax step only while Taxes is on); the
 /// step count, the header and the nav bar all come from that list.
 enum OnboardingStep {
-  businessType('Type'),
-  features('Features'),
-  name('Business'),
-  country('Country'),
-  tax('Tax'),
-  confirm('Confirm');
+  businessType('Tipo'),
+  features('Funções'),
+  name('Negócio'),
+  country('País'),
+  tax('Imposto'),
+  confirm('Confirmar');
 
   const OnboardingStep(this.label);
 

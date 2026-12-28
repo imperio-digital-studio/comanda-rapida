@@ -75,7 +75,7 @@ List<double> prorateMoney(double amount, List<double> weights) {
 const double kMaxMoneyAmount = 9999999.99;
 
 /// [kMaxMoneyAmount] written for humans, for use in error messages.
-const String kMaxMoneyAmountLabel = '9,999,999.99';
+const String kMaxMoneyAmountLabel = '9.999.999,99';
 
 /// Shared validator for money `TextFormField`s — amounts, prices, costs.
 ///
@@ -88,27 +88,27 @@ const String kMaxMoneyAmountLabel = '9,999,999.99';
 /// where a free item or zero cost is legitimate.
 String? validateMoneyAmount(
   String? raw, {
-  String noun = 'Amount',
+  String noun = 'Valor',
   bool isRequired = true,
   bool allowZero = false,
 }) {
   final text = raw?.trim() ?? '';
-  if (text.isEmpty) return isRequired ? '$noun is required' : null;
+  if (text.isEmpty) return isRequired ? '$noun é obrigatório' : null;
 
   final value = double.tryParse(text);
   if (value == null || value.isNaN || value.isInfinite) {
-    return 'Enter a valid ${noun.toLowerCase()}';
+    return 'Informe um ${noun.toLowerCase()} válido';
   }
-  if (value < 0) return '$noun cannot be negative';
-  if (value == 0 && !allowZero) return '$noun must be greater than zero';
+  if (value < 0) return '$noun não pode ser negativo';
+  if (value == 0 && !allowZero) return '$noun deve ser maior que zero';
   if (value > kMaxMoneyAmount) {
-    return '$noun cannot exceed $kMaxMoneyAmountLabel';
+    return '$noun não pode passar de $kMaxMoneyAmountLabel';
   }
   return null;
 }
 
 /// What to show when a typed amount is not one [parseMoneyInput] accepts.
-const kMoneyInputHint = 'Enter the amount as a number, for example 1234.50';
+const kMoneyInputHint = 'Digite o valor como número, por exemplo 1234,50';
 
 final _moneyInput = RegExp(r'^(\d*)(?:[.,](\d*))?$');
 

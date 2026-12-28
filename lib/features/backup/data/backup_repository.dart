@@ -29,27 +29,27 @@ final backupRepositoryProvider = Provider((ref) {
 /// What each CSV import does to records that are already here, as the
 /// import screen tells it before the file is picked.
 const csvImportExplanation = (
-  products: 'Each row is matched to a product by SKU, or by exact name when '
-      'the row has no SKU. A matching product is updated in place with the '
-      "file's name, price, category, stock and flags, and a deleted product "
-      'is restored. Rows with no match are added as new products.\n\n'
-      'Importing the same file again creates no duplicates; it sets the '
-      "file's values again.",
-  customers: 'Each row is matched to a customer by phone number, or by exact '
-      'name and email when the row has no phone. A matching customer is '
-      "updated in place, including their loyalty points, with the file's "
-      'values. Rows with no match are added as new customers.\n\n'
-      'Importing the same file again creates no duplicates; it sets the '
-      "file's values again.",
-  expenses: 'Every row is added as a new expense. Expense files carry no '
-      'identifier, so nothing is matched or updated: importing a file that '
-      'was imported before records every expense in it a second time.',
-  orders: 'Orders already in this database (same Order ID, date and total) '
-      'are skipped, so importing the same file again adds nothing. The rest '
-      'are added as new orders numbered IMP-<Order ID>, separate from your own '
-      'invoice numbers. Stock and loyalty points are not changed.\n\n'
-      'Import Products and Customers first: an order line whose product is '
-      'not found by SKU or name is left out and listed in the order notes.',
+  products: 'Cada linha é ligada a um produto pelo SKU, ou pelo nome exato quando '
+      'a linha não tem SKU. Um produto que bate é atualizado no lugar com '
+      "nome, preço, categoria, estoque e marcações do arquivo, e um produto apagado "
+      'é restaurado. Linhas sem correspondência entram como produtos novos.\n\n'
+      'Importar o mesmo arquivo de novo não cria duplicados; só aplica '
+      "os valores do arquivo outra vez.",
+  customers: 'Cada linha é ligada a um cliente pelo telefone, ou pelo '
+      'nome e e-mail exatos quando a linha não tem telefone. Um cliente que bate é '
+      "atualizado no lugar, inclusive os pontos de fidelidade, com os valores do arquivo. "
+      'Linhas sem correspondência entram como clientes novos.\n\n'
+      'Importar o mesmo arquivo de novo não cria duplicados; só aplica '
+      "os valores do arquivo outra vez.",
+  expenses: 'Cada linha entra como uma despesa nova. Arquivos de despesas não têm '
+      'identificador, então nada é ligado nem atualizado: importar um arquivo que '
+      'já foi importado registra cada despesa dele uma segunda vez.',
+  orders: 'Pedidos que já estão neste banco (mesmo Order ID, data e total) '
+      'são pulados, então importar o mesmo arquivo de novo não adiciona nada. O resto '
+      'entra como pedidos novos numerados IMP-<Order ID>, separados dos seus '
+      'números de nota. Estoque e pontos de fidelidade não mudam.\n\n'
+      'Importe Produtos e Clientes primeiro: um item do pedido cujo produto '
+      'não é achado pelo SKU ou nome fica de fora e aparece nas observações do pedido.',
 );
 
 /// How many rejected rows an import summary names before "… and N more".
@@ -97,28 +97,28 @@ class CsvImportReport {
   /// One line for the cashier, e.g. `Products: 3 added, 5 updated`.
   String summary(String noun) {
     final parts = [
-      if (added > 0 || written + skipped == 0) '$added added',
-      if (updated > 0) '$updated updated',
+      if (added > 0 || written + skipped == 0) '$added adicionados',
+      if (updated > 0) '$updated atualizados',
       if (skipped > 0)
         noun == 'orders'
-            ? '$skipped already here (skipped)'
-            : '$skipped skipped',
+            ? '$skipped já estavam aqui (pulados)'
+            : '$skipped pulados',
     ];
     final title = '${noun[0].toUpperCase()}${noun.substring(1)}';
-    final lines = unmatchedLines == 1 ? '1 line' : '$unmatchedLines lines';
+    final lines = unmatchedLines == 1 ? '1 linha' : '$unmatchedLines linhas';
     final taxNote = unknownTaxNames.isEmpty
         ? ''
-        : '. Tax rates not found (skipped): ${unknownTaxNames.join(', ')}';
+        : '. Alíquotas não achadas (puladas): ${unknownTaxNames.join(\', \')}';
     final mixNote = invalidTaxMixProducts.isEmpty
         ? ''
-        : '. Invalid tax mix, rates not applied: '
+        : '. Mistura de impostos inválida, alíquotas não aplicadas: '
             '${invalidTaxMixProducts.join(', ')}';
     // A long list is cut short: the first few say what was wrong.
     final shownRejected = rejectedRows.take(kRejectedRowsShown).join('; ');
     final moreRejected = rejectedRows.length - kRejectedRowsShown;
     final rejectedNote = rejectedRows.isEmpty
         ? ''
-        : '. Not imported: $shownRejected'
+        : '. Não importados: $shownRejected'
             '${moreRejected > 0 ? ' … and $moreRejected more' : ''}';
     return '$title: ${parts.join(', ')}'
         '${unmatchedLines > 0 ? '. $lines left out: product not found (see order notes)' : ''}'
@@ -289,7 +289,7 @@ class BackupRepository {
                 productId: existing.id,
                 delta: stock - existing.stockQuantity,
                 reasonCode: 'count',
-                notes: const Value('CSV import'),
+                notes: const Value('Importação CSV'),
               ),
             );
           }
@@ -366,8 +366,8 @@ class BackupRepository {
     final active = sameName.where((p) => p.isActive).toList();
     if (active.length == 1) return active.single;
     throw row.error(
-        '"$name" has no SKU and ${sameName.length} products have that '
-        'name. Add the SKU so the right one is updated');
+        '"$name" não tem SKU e ${sameName.length} produtos têm esse '
+        'nome. Adicione o SKU para atualizar o certo');
   }
 
   /// A SKU for a row that came without one, as the product form makes them.
@@ -576,9 +576,9 @@ class BackupRepository {
           rejectedRows.add('$e');
           continue;
         }
-        if (amount == null) throw row.error('Amount is blank');
+        if (amount == null) throw row.error('A coluna Amount está em branco');
         final date = row.dateOf('date');
-        if (date == null) throw row.error('Date is blank');
+        if (date == null) throw row.error('A coluna Date está em branco');
         final catName = row.textOrNull('category') ?? 'General';
 
         // 1. Category
@@ -759,7 +759,7 @@ class BackupRepository {
     for (final row in table.rows) {
       if (row.isBlank) continue;
       final key = row.text('order id');
-      if (key.isEmpty) throw row.error('Order ID is blank');
+      if (key.isEmpty) throw row.error('A coluna Order ID está em branco');
       orderGroups.putIfAbsent(key, () => []).add(row);
     }
 
@@ -769,9 +769,9 @@ class BackupRepository {
         final first = group.first;
 
         final createdAt = first.dateOf('created at');
-        if (createdAt == null) throw first.error('Created At is blank');
+        if (createdAt == null) throw first.error('A coluna Created At está em branco');
         final total = first.numberOf('total');
-        if (total == null) throw first.error('Total is blank');
+        if (total == null) throw first.error('A coluna Total está em branco');
 
         // 1. Already here?
         final sourceId = int.tryParse(fileId);
@@ -856,10 +856,10 @@ class BackupRepository {
         var notes = first.textOrNull('notes');
         if (leftOut.isNotEmpty) {
           unmatchedLines += leftOut.length;
-          final lines = leftOut.length == 1 ? '1 line' : '${leftOut.length} lines';
+          final lines = leftOut.length == 1 ? '1 linha' : '${leftOut.length} linhas';
           notes = [
             if (notes != null) notes,
-            'CSV import: $lines left out, product not found — '
+            'Importação CSV: $lines ficaram de fora, produto não achado — '
                 '${leftOut.join('; ')}',
           ].join('\n');
         }
@@ -944,7 +944,7 @@ class BackupRepository {
           'Unit Price',
           'Line Total',
           'Payment',
-          'Customer',
+          'Cliente',
           'Status',
           'Bill No',
         ],
@@ -952,12 +952,12 @@ class BackupRepository {
         toCsvRow: (row) => [
           row.read<DateTime>('created_at').toIso8601String().split('T')[0],
           row.read<int>('o_id'),
-          row.read<String?>('product_name') ?? 'Unknown',
+          row.read<String?>('product_name') ?? 'Desconhecido',
           row.read<int?>('quantity') ?? 0,
           row.read<double?>('unit_price') ?? 0.0,
           row.read<double?>('line_total') ?? 0.0,
           row.read<String>('payment_method'),
-          row.read<String?>('customer_name') ?? 'Walk-in',
+          row.read<String?>('customer_name') ?? 'Cliente avulso',
           row.read<String>('status'),
           spreadsheetText(_salesReportBillNo(row)),
         ],
@@ -998,7 +998,7 @@ class BackupRepository {
     try {
       await _share(
         [XFile(file.path)],
-        text: 'POS Data Backup',
+        text: 'Backup de dados da Comanda Rápida',
         sharePositionOrigin: shareOrigin,
       );
     } finally {

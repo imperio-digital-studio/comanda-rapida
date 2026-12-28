@@ -5,12 +5,12 @@ import 'package:pos_app/app_root.dart';
 import 'package:pos_app/core/providers/hive_provider.dart';
 import 'package:pos_app/shared/widgets/app_dialog.dart';
 
-const kSampleBannerText = 'Sample shop: practice freely.';
-const kSampleBannerButton = 'Start my real shop';
-const kSampleExitTitle = 'Start your real shop?';
-const kSampleExitBody = 'This erases the sample products, customers and '
-    'practice sales, anything you added while trying it, and its settings. '
-    'No backup is made. Your real shop starts empty.';
+const kSampleBannerText = 'Loja de exemplo: pratique à vontade.';
+const kSampleBannerButton = 'Começar minha loja de verdade';
+const kSampleExitTitle = 'Começar sua loja de verdade?';
+const kSampleExitBody = 'Isso apaga os produtos, clientes e '
+    'vendas de treino da loja de exemplo, qualquer coisa que você adicionou testando, e as configurações dela. '
+    'Nenhum backup é feito. Sua loja de verdade começa vazia.';
 
 /// Puts a slim banner above every screen while the shop is the sample shop
 /// (and setup is done): [kSampleBannerText] and [kSampleBannerButton]. A
@@ -125,7 +125,7 @@ class SampleShopBanner extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),

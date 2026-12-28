@@ -116,7 +116,7 @@ class PosProductTile extends ConsumerWidget {
             // ── Price ───────────────────────────────────────────────────
             if (outOfStock)
               Text(
-                'Out of stock',
+                'Sem estoque',
                 style: tt.labelSmall?.copyWith(
                   color: cs.error.withValues(alpha: 0.6),
                   fontWeight: FontWeight.w600,

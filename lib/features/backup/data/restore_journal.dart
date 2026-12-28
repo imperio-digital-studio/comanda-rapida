@@ -29,7 +29,7 @@ class RestoreJournalFormatException implements Exception {
   const RestoreJournalFormatException(this.message);
   final String message;
   @override
-  String toString() => 'Unreadable restore journal: $message';
+  String toString() => 'Registro de restauração ilegível: $message';
 }
 
 /// What a journal file says about the restore that wrote it.
@@ -157,13 +157,13 @@ class RestoreJournal {
     try {
       final begin = jsonDecode(lines.first) as Map<String, dynamic>;
       if (begin['op'] != 'begin') {
-        throw const RestoreJournalFormatException('no begin record');
+        throw const RestoreJournalFormatException('sem registro de início');
       }
       // See [version]: a future bump must parse old versions here instead
       // of sending them to the corrupt-journal fallback.
       if (begin['v'] != version) {
         throw RestoreJournalFormatException(
-            'unsupported version ${begin['v']}');
+            'versão não suportada ${begin[\'v\']}');
       }
       final plan = [
         for (final m in begin['plan'] as List)
@@ -188,7 +188,7 @@ class RestoreJournal {
         if (r is Map && r['op'] == 'commit') {
           committed = true;
         } else {
-          throw RestoreJournalFormatException('unexpected record ${i + 1}');
+          throw RestoreJournalFormatException('registro inesperado ${i + 1}');
         }
       }
       return RestoreJournalContents(

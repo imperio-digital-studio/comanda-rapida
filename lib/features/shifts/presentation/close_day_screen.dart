@@ -28,8 +28,8 @@ double? parseMoneyField(String raw, {int decimalDigits = 2}) =>
 
 /// A plain sentence for an error shown to the shopkeeper.
 String friendlyShiftError(Object e) => e is ShiftStateException
-    ? 'The till changed. Pull down to refresh and try again.'
-    : 'Something went wrong. Please try again.';
+    ? 'O caixa mudou. Puxe para baixo para atualizar e tente de novo.'
+    : 'Algo deu errado. Tente de novo.';
 
 /// Close day: open the till, watch the live drawer figures, count the cash
 /// and close. Selling is never blocked by any of this.
@@ -113,7 +113,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _loading = false);
-      _toast('Could not load the till. ${friendlyShiftError(e)}');
+      _toast('Não foi possível carregar o caixa. ${friendlyShiftError(e)}');
     }
   }
 
@@ -137,7 +137,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
       _opening.clear();
       await _load();
     } catch (e) {
-      _toast('Could not open the till. ${friendlyShiftError(e)}');
+      _toast('Não foi possível abrir o caixa. ${friendlyShiftError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -165,10 +165,10 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
     try {
       final build = await _summaryBuilder();
       await ref.read(shiftServiceProvider).keepGapSeparate(summary: build);
-      _toast('Saved as its own day. See History.');
+      _toast('Salvo como dia próprio. Veja o Histórico.');
       await _load(firstLoad: true);
     } catch (e) {
-      _toast('Could not save it. ${friendlyShiftError(e)}');
+      _toast('Não foi possível salvar. ${friendlyShiftError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -208,23 +208,23 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AppDialog(
-          title: const Text('Close day?'),
+          title: const Text('Fechar o dia?'),
           content: Text(
-            'Expected cash ${_fmt.format(fresh.expectedCash)}\n'
-            'Counted cash ${_fmt.format(counted)}\n'
+            'Dinheiro esperado ${_fmt.format(fresh.expectedCash)}\n'
+            'Dinheiro contado ${_fmt.format(counted)}\n'
             '${_overShortText(fresh)}\n\n'
-            'The day will be closed and cannot be reopened.',
+            'O dia será fechado e não pode ser reaberto.',
           ),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+                child: const Text('Cancelar')),
             GuideTarget(
               id: kTargetConfirmClose,
               child: FilledButton(
                   key: const ValueKey('confirm-close'),
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Close day')),
+                  child: const Text('Fechar o dia')),
             ),
           ],
         ),
@@ -249,7 +249,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
       // Otherwise nothing happens and nothing is sent.
       cloudBackupAfterCloseDay(context);
     } catch (e) {
-      _toast('Could not close the day. ${friendlyShiftError(e)}');
+      _toast('Não foi possível fechar o dia. ${friendlyShiftError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -277,12 +277,12 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
     return Scaffold(
       drawer: const PosDrawer(),
       appBar: AppBar(
-        title: const Text('Close day'),
+        title: const Text('Fechar o dia'),
         actions: [
           TextButton(
             key: const ValueKey('open-history'),
             onPressed: () => context.push(kCloseDayHistoryRoute),
-            child: const Text('History'),
+            child: const Text('Histórico'),
           ),
         ],
       ),
@@ -311,7 +311,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
     final tt = Theme.of(context).textTheme;
     final msg = gapMessage(_gap);
     return [
-      Text('Open the till', style: tt.titleLarge),
+      Text('Abrir o caixa', style: tt.titleLarge),
       const SizedBox(height: 4),
       // No earlier close (gapBeforeOpen is null): the first day ever, whose
       // window starts at its own opening.
@@ -331,13 +331,13 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
                 if (_gap!.canKeepSeparate) ...[
                   const SizedBox(height: 8),
                   const Text(
-                      'It has been a long time. You can save them as their '
-                      'own closed day instead.'),
+                      'Faz muito tempo. Você pode salvar eles como um '
+                      'dia fechado próprio.'),
                   const SizedBox(height: 8),
                   OutlinedButton(
                     key: const ValueKey('keep-separate'),
                     onPressed: _busy ? null : _keepSeparate,
-                    child: const Text('Keep them separate'),
+                    child: const Text('Manter separados'),
                   ),
                 ],
               ],
@@ -346,7 +346,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
         ),
         const SizedBox(height: 16),
       ],
-      _moneyField(_opening, 'Opening cash',
+      _moneyField(_opening, 'Dinheiro de abertura',
           helper: _openingNote, onChanged: (_) => setState(() {})),
       const SizedBox(height: 16),
       GuideTarget(
@@ -354,7 +354,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
         child: FilledButton(
           key: const ValueKey('open-till'),
           onPressed: _busy ? null : _open,
-          child: const Text('Open'),
+          child: const Text('Abrir'),
         ),
       ),
     ];
@@ -406,8 +406,8 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
         );
 
     return [
-      Text('Open since ${summaryTime(shift.openedAt)}', style: tt.titleLarge),
-      Text('Pull down to refresh the figures.',
+      Text('Aberto desde ${summaryTime(shift.openedAt)}', style: tt.titleLarge),
+      Text('Puxe para baixo para atualizar os números.',
           style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
       if (longOpenNote(f.from, _loadedAt) case final long?)
         Padding(
@@ -416,9 +416,9 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
         ),
       ..._clockNote(f.from),
       const SizedBox(height: 16),
-      row('Net sales', fmt.format(f.netSales),
+      row('Vendas líquidas', fmt.format(f.netSales),
           key: const ValueKey('net-sales')),
-      row('Orders', '${f.sales.count}'),
+      row('Pedidos', '${f.sales.count}'),
       if (negative)
         Padding(
           padding: const EdgeInsets.only(top: 4),
@@ -427,28 +427,28 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
               style: tt.bodySmall?.copyWith(color: cs.error)),
         ),
       const Divider(height: 24),
-      Text('Cash drawer', style: tt.titleMedium),
-      row('Opening cash', fmt.format(live.openingCash)),
-      row('Cash sales', fmt.format(f.cashSales)),
-      if (f.cashTips != 0) row('Cash tips', fmt.format(f.cashTips)),
-      row('Cash refunds', fmt.format(f.refunds.cash.amount)),
-      row('Cash voids', fmt.format(f.voids.cash.amount)),
+      Text('Gaveta do caixa', style: tt.titleMedium),
+      row('Dinheiro de abertura', fmt.format(live.openingCash)),
+      row('Vendas em dinheiro', fmt.format(f.cashSales)),
+      if (f.cashTips != 0) row('Gorjetas em dinheiro', fmt.format(f.cashTips)),
+      row('Estornos em dinheiro', fmt.format(f.refunds.cash.amount)),
+      row('Cancelamentos em dinheiro', fmt.format(f.voids.cash.amount)),
       if (f.cashTipsReturned != 0)
-        row('Cash tips returned', fmt.format(f.cashTipsReturned)),
-      row('Paid out', fmt.format(live.paidOut)),
-      row('Expected cash', fmt.format(live.expectedCash),
+        row('Gorjetas em dinheiro devolvidas', fmt.format(f.cashTipsReturned)),
+      row('Saídas', fmt.format(live.paidOut)),
+      row('Dinheiro esperado', fmt.format(live.expectedCash),
           bold: true, key: const ValueKey('expected')),
       const SizedBox(height: 12),
-      _moneyField(_paidOut, 'Paid out', onChanged: (_) => setState(() {})),
+      _moneyField(_paidOut, 'Saídas', onChanged: (_) => setState(() {})),
       const SizedBox(height: 12),
-      _moneyField(_counted, 'Counted cash', onChanged: (_) => setState(() {})),
+      _moneyField(_counted, 'Dinheiro contado', onChanged: (_) => setState(() {})),
       const SizedBox(height: 8),
       if (live.overShortCents case final cents?)
         row(overShortLabel(cents),
             cents == 0 ? '' : fmt.format(live.overShort!.abs()),
             bold: true, key: const ValueKey('over-short'))
       else
-        Text('Enter the counted cash to see over or short.',
+        Text('Digite o dinheiro contado para ver sobra ou falta.',
             style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
       const SizedBox(height: 12),
       TextField(
@@ -456,7 +456,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
         controller: _notes,
         maxLines: 3,
         decoration: const InputDecoration(
-            labelText: 'Notes (optional)', border: OutlineInputBorder()),
+            labelText: 'Observações (opcional)', border: OutlineInputBorder()),
       ),
       const SizedBox(height: 16),
       GuideTarget(
@@ -464,7 +464,7 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
         child: FilledButton(
           key: const ValueKey('close-day'),
           onPressed: (_busy || !_hasCount) ? null : _closeDay,
-          child: const Text('Close day'),
+          child: const Text('Fechar o dia'),
         ),
       ),
     ];
@@ -475,18 +475,18 @@ class _CloseDayScreenState extends ConsumerState<CloseDayScreen> {
   List<Widget> _afterClose(Shift closed) {
     final tt = Theme.of(context).textTheme;
     return [
-      Text('Day closed', style: tt.titleLarge),
+      Text('Dia fechado', style: tt.titleLarge),
       const SizedBox(height: 12),
       ShiftSummaryPanel(
         text: closed.summaryText ?? '',
         subject:
-            'End of day, ${summaryTime(closed.closedAt ?? closed.openedAt)}',
+            'Fim do dia, ${summaryTime(closed.closedAt ?? closed.openedAt)}',
       ),
       const SizedBox(height: 16),
       OutlinedButton(
         key: const ValueKey('done'),
         onPressed: _done,
-        child: const Text('Done'),
+        child: const Text('Pronto'),
       ),
     ];
   }

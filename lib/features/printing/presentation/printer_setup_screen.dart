@@ -78,7 +78,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
         .request();
     if (!statuses.values.every((s) => s.isGranted || s.isLimited)) {
       _showPermissionSnackBar(
-        'Bluetooth permission is required',
+        'Permissão de Bluetooth é necessária',
         offerSettings: statuses.values.any((s) => s.isPermanentlyDenied),
       );
       return false;
@@ -99,20 +99,20 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
       final proceed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AppDialog(
-          title: const Text('Location access'),
+          title: const Text('Acesso à localização'),
           content: const Text(
-            'Android 11 and older require location access to find Bluetooth '
-            'printers. Open POS uses it only to find printers. It does not '
-            'read or store your location.',
+            'Android 11 e anteriores exigem acesso à localização para achar impressoras '
+            'Bluetooth. A Comanda Rápida usa só para achar impressoras. Não '
+            'lê nem guarda sua localização.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Not now'),
+              child: const Text('Agora não'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Continue'),
+              child: const Text('Continuar'),
             ),
           ],
         ),
@@ -122,8 +122,8 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
 
     if (status.isGranted || status.isLimited) return true;
     _showPermissionSnackBar(
-      'Bluetooth printers can\'t be found without location access. '
-      'Paired printers still work.',
+      'Impressoras Bluetooth não podem ser achadas sem acesso à localização. '
+      'Impressoras pareadas continuam funcionando.',
       offerSettings: status.isPermanentlyDenied,
     );
     return false;
@@ -136,7 +136,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
         content: Text(message),
         action: offerSettings
             ? const SnackBarAction(
-                label: 'Open settings',
+                label: 'Abrir configurações',
                 onPressed: openAppSettings,
               )
             : null,
@@ -156,7 +156,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
       if (mounted) {
         setState(() => _scanning = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to start Bluetooth scan: $e')),
+          SnackBar(content: Text('Falha ao começar a busca Bluetooth: $e')),
         );
       }
     }
@@ -175,7 +175,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
         );
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Saved "${device.name}" as the active printer')),
+        SnackBar(content: Text('Salvou "${device.name}" como impressora ativa')),
       );
     }
   }
@@ -203,7 +203,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
             );
         return true;
       },
-      failurePrefix: 'Test print failed',
+      failurePrefix: 'Falha no teste de impressão',
     );
     if (mounted) setState(() => _testing = false);
   }
@@ -221,7 +221,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
     final paper = ref.watch(printerPaperWidthProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Printer')),
+      appBar: AppBar(title: const Text('Impressora')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -232,14 +232,14 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Active Printer', style: tt.titleMedium),
+                  Text('Impressora ativa', style: tt.titleMedium),
                   const SizedBox(height: 8),
                   if (savedAddr == null)
-                    Text('None paired yet',
+                    Text('Nenhuma pareada ainda',
                         style:
                             tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant))
                   else ...[
-                    Text(savedName ?? 'Unknown', style: tt.titleSmall),
+                    Text(savedName ?? 'Desconhecido', style: tt.titleSmall),
                     Text(
                       '$savedAddr · ${_driverLabel(savedDriver)}',
                       style:
@@ -259,7 +259,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
                                         strokeWidth: 2),
                                   )
                                 : const Icon(Icons.print_outlined),
-                            label: const Text('Print Test Page'),
+                            label: const Text('Imprimir página de teste'),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -267,7 +267,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
                           child: TextButton.icon(
                             onPressed: _disconnectSavedPrinter,
                             icon: const Icon(Icons.link_off_rounded),
-                            label: const Text('Forget'),
+                            label: const Text('Esquecer'),
                           ),
                         ),
                       ],
@@ -286,7 +286,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Printer Type', style: tt.titleMedium),
+                  Text('Tipo de impressora', style: tt.titleMedium),
                   const SizedBox(height: 4),
                   Text(
                     _driverHelp(_driver),
@@ -303,7 +303,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
                       if (classicBluetoothDriversAvailable) ...const [
                         ButtonSegment(
                           value: PrinterDriver.spp,
-                          label: Text('Classic'),
+                          label: Text('Clássico'),
                         ),
                         ButtonSegment(
                           value: PrinterDriver.star,
@@ -335,10 +335,10 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Paper Width', style: tt.titleMedium),
+                  Text('Largura do papel', style: tt.titleMedium),
                   const SizedBox(height: 4),
                   Text(
-                    'Match your printer roll. Receipts are reformatted automatically.',
+                    'Combine com o rolo da sua impressora. Os recibos são reformatados automaticamente.',
                     style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                   ),
                   const SizedBox(height: 12),
@@ -368,9 +368,9 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
                       Expanded(
                         child: Text(
                           switch (_driver) {
-                            PrinterDriver.escPos => 'Nearby Bluetooth Printers',
-                            PrinterDriver.spp => 'Paired Printers',
-                            PrinterDriver.star => 'Paired Star Printers',
+                            PrinterDriver.escPos => 'Impressoras Bluetooth por perto',
+                            PrinterDriver.spp => 'Impressoras pareadas',
+                            PrinterDriver.star => 'Impressoras Star pareadas',
                           },
                           style: tt.titleMedium,
                         ),
@@ -379,15 +379,15 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
                         TextButton.icon(
                           onPressed: _stopScan,
                           icon: const Icon(Icons.stop_circle_outlined),
-                          label: const Text('Stop'),
+                          label: const Text('Parar'),
                         )
                       else
                         FilledButton.icon(
                           onPressed: _startScan,
                           icon: const Icon(Icons.bluetooth_searching_rounded),
                           label: Text(_driver == PrinterDriver.spp
-                              ? 'List'
-                              : 'Scan'),
+                              ? 'Listar'
+                              : 'Buscar'),
                         ),
                     ],
                   ),
@@ -397,11 +397,11 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
                         _scanning
-                            ? 'Scanning for printers…'
+                            ? 'Buscando impressoras…'
                             : _driver == PrinterDriver.spp
-                                ? 'Tap List to show printers paired in your '
-                                    'device Bluetooth settings.'
-                                : 'Tap Scan to find a printer.',
+                                ? 'Toque em Listar para mostrar impressoras pareadas nas '
+                                    'configurações Bluetooth do aparelho.'
+                                : 'Toque em Buscar para achar uma impressora.',
                         style:
                             tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
                       ),
@@ -438,20 +438,20 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
 
   String _driverLabel(PrinterDriver driver) => switch (driver) {
         PrinterDriver.escPos => 'Bluetooth LE',
-        PrinterDriver.spp => 'Bluetooth Classic',
+        PrinterDriver.spp => 'Bluetooth clássico',
         PrinterDriver.star => 'Star',
       };
 
   String _driverHelp(PrinterDriver driver) => switch (driver) {
         PrinterDriver.escPos =>
-          'Most newer ESC/POS printers. Switch the printer on and scan — no '
-              'pairing needed.',
+          'A maioria das impressoras ESC/POS mais novas. Ligue a impressora e busque — sem '
+              'precisar parear.',
         PrinterDriver.spp =>
-          'Older and cheaper ESC/POS printers. Pair the printer in your '
-              'device Bluetooth settings first, then list it here. Not '
-              'available on every device.',
+          'Impressoras ESC/POS mais antigas e baratas. Pareie a impressora nas '
+              'configurações Bluetooth do aparelho primeiro, depois liste aqui. Não está '
+              'disponível em todo aparelho.',
         PrinterDriver.star =>
-          'Star TSP100III and friends. Pair in Bluetooth settings first. '
-              'These print receipts as images — they cannot be sent text.',
+          'Star TSP100III e companhia. Pareie nas configurações Bluetooth primeiro. '
+              'Elas imprimem recibos como imagens — não dá para enviar texto.',
       };
 }

@@ -106,7 +106,7 @@ class CsvTable {
     ];
     if (missing.isNotEmpty) {
       throw FormatException(
-          'Missing required column${missing.length == 1 ? '' : 's'}: '
+          'Falta${missing.length == 1 ? '' : 'm'} a${missing.length == 1 ? '' : 's'} coluna${missing.length == 1 ? '' : 's'} obrigatória${missing.length == 1 ? '' : 's'}: '
           '${missing.join(', ')}');
     }
   }
@@ -146,7 +146,7 @@ class CsvRow {
     final t = text(column);
     if (t.isEmpty) return null;
     final v = double.tryParse(t);
-    if (v == null || !v.isFinite) throw _bad(column, t, 'a number');
+    if (v == null || !v.isFinite) throw _bad(column, t, 'um número');
     return v;
   }
 
@@ -159,11 +159,11 @@ class CsvRow {
     if (v == null) return null;
     if (v < 0) {
       throw CsvRowRejected(
-          number, '${_title(column)} ${text(column)} is below 0');
+          number, '${_title(column)} ${text(column)} está abaixo de 0');
     }
     if (v > kMaxMoneyAmount) {
       throw CsvRowRejected(number,
-          '${_title(column)} ${text(column)} is over $kMaxMoneyAmountLabel');
+          '${_title(column)} ${text(column)} passa de $kMaxMoneyAmountLabel');
     }
     return roundMoney(v);
   }
@@ -173,7 +173,7 @@ class CsvRow {
     final v = numberOf(column);
     if (v == null) return null;
     if (v != v.truncateToDouble()) {
-      throw _bad(column, text(column), 'a whole number');
+      throw _bad(column, text(column), 'um número inteiro');
     }
     return v.toInt();
   }
@@ -193,17 +193,17 @@ class CsvRow {
     if (t.isEmpty) return null;
     final v = DateTime.tryParse(t);
     if (v == null) {
-      throw _bad(column, t, 'a date such as 2026-03-01 or 2026-03-01T09:30:00');
+      throw _bad(column, t, 'uma data como 2026-03-01 ou 2026-03-01T09:30:00');
     }
     return v;
   }
 
   /// A [FormatException] for this row.
   FormatException error(String message) =>
-      FormatException('Row $number: $message');
+      FormatException('Linha $number: $message');
 
   FormatException _bad(String column, String value, String expected) =>
-      error('${_title(column)} "$value" is not $expected');
+      error('${_title(column)} "$value" não é $expected');
 
   static String _title(String column) => column
       .split(' ')
@@ -222,5 +222,5 @@ class CsvRowRejected implements Exception {
   final String reason;
 
   @override
-  String toString() => 'Row $row: $reason';
+  String toString() => 'Linha $row: $reason';
 }

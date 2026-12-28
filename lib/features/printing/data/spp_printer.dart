@@ -124,7 +124,7 @@ class SppPrinter implements ReceiptPrinter {
   void _requireAndroid() {
     if (defaultTargetPlatform != TargetPlatform.android) {
       throw StateError(
-          'Classic Bluetooth printers are not supported on this device.');
+          'Impressoras Bluetooth clássicas não são suportadas neste aparelho.');
     }
   }
 }

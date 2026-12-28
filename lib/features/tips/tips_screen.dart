@@ -16,7 +16,7 @@ class TipsScreen extends ConsumerWidget {
     final notifier = ref.read(tipsSettingsProvider.notifier);
     return Scaffold(
       drawer: const PosDrawer(),
-      appBar: AppBar(title: const Text('Tips')),
+      appBar: AppBar(title: const Text('Gorjetas')),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
@@ -24,10 +24,10 @@ class TipsScreen extends ConsumerWidget {
           Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: SwitchListTile(
-              title: const Text('Tip on total after tax'),
+              title: const Text('Gorjeta sobre o total com imposto'),
               subtitle: Text(s.postTax
-                  ? 'Percentages apply to the total with tax'
-                  : 'Percentages apply to the price before tax'),
+                  ? 'Porcentagens valem sobre o total com imposto'
+                  : 'Porcentagens valem sobre o preço antes do imposto'),
               value: s.postTax,
               onChanged: notifier.setPostTax,
             ),
@@ -55,13 +55,13 @@ class TipPresetsEditor extends ConsumerWidget {
       child: Column(
         children: [
           ListTile(
-            title: const Text('Tip percentages'),
+            title: const Text('Porcentagens de gorjeta'),
             subtitle: Text(canAdd
-                ? 'Up to $kMaxTipPresets, from above 0 to 100'
-                : 'Most added ($kMaxTipPresets). Remove one to add another'),
+                ? 'Até $kMaxTipPresets, de acima de 0 até 100'
+                : 'Máximo adicionado ($kMaxTipPresets). Remova uma para adicionar outra'),
             trailing: IconButton(
               key: const ValueKey('tip-add'),
-              tooltip: 'Add percentage',
+              tooltip: 'Adicionar porcentagem',
               icon: const Icon(Icons.add_rounded),
               onPressed: canAdd
                   ? () async {
@@ -102,7 +102,7 @@ class TipPresetsEditor extends ConsumerWidget {
                 },
                 trailing: IconButton(
                   key: ValueKey('tip-remove-$i'),
-                  tooltip: 'Remove',
+                  tooltip: 'Remover',
                   icon: const Icon(Icons.delete_outline_rounded),
                   // The list never goes empty (an empty list means defaults).
                   onPressed: presets.length > 1
@@ -145,14 +145,14 @@ class TipPresetsEditor extends ConsumerWidget {
           }
 
           return AppDialog(
-            title: Text(editing == null ? 'Add percentage' : 'Edit percentage'),
+            title: Text(editing == null ? 'Adicionar porcentagem' : 'Editar porcentagem'),
             content: TextField(
               controller: ctrl,
               autofocus: true,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
-                labelText: 'Percentage',
+                labelText: 'Porcentagem',
                 suffixText: '%',
                 errorText: error,
                 border: const OutlineInputBorder(),
@@ -165,8 +165,8 @@ class TipPresetsEditor extends ConsumerWidget {
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cancel')),
-              FilledButton(onPressed: save, child: const Text('Save')),
+                  child: const Text('Cancelar')),
+              FilledButton(onPressed: save, child: const Text('Guardar')),
             ],
           );
         });
@@ -190,7 +190,7 @@ class TipPreview extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Preview at payment', style: tt.titleSmall),
+            Text('Prévia no pagamento', style: tt.titleSmall),
             const SizedBox(height: 12),
             Wrap(
               key: const ValueKey('tip-preview'),
@@ -198,14 +198,14 @@ class TipPreview extends ConsumerWidget {
               runSpacing: 8,
               children: [
                 const ChoiceChip(
-                    label: Text('No tip'), selected: true, onSelected: null),
+                    label: Text('Sem gorjeta'), selected: true, onSelected: null),
                 for (final p in presets)
                   ChoiceChip(
                       label: Text(tipPercentLabel(p)),
                       selected: false,
                       onSelected: null),
                 const ChoiceChip(
-                    label: Text('Custom'), selected: false, onSelected: null),
+                    label: Text('Outro valor'), selected: false, onSelected: null),
               ],
             ),
           ],
