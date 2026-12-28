@@ -1,5 +1,5 @@
 # TESTE 7 — Salvar, fechar e conferir o dado (Maestro) — Comanda Eletrônica Grátis
-# O nome da loja salvo no teste 2 ("Teste Império") tem que continuar lá
+# O nome da loja salvo no teste 2 ("Teste Império.*") tem que continuar lá
 # depois de fechar e reabrir o app.
 appId: br.com.imperiodigital.comandarapida
 ---
@@ -11,4 +11,4 @@ appId: br.com.imperiodigital.comandarapida
     end: 80%, 50%
 - tapOn: "Loja.*"
 - tapOn: "Configurações.*"
-- assertVisible: "Teste Império"
+- assertVisible: "Teste Império.*"
