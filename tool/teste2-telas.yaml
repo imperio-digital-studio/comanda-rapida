@@ -47,9 +47,8 @@ appId: br.com.imperiodigital.comandarapida
     element: "Apoiar o app.*"
 - assertVisible: "Apoiar o app.*"
 - scrollUntilVisible:
-    element: "Aponte a câmera de outro celular para doar.*"
+    element: "Apoiar a Império Digital.*"
     visibilityPercentage: 50
-- assertVisible: "Apoiar a Império Digital.*"
 - takeScreenshot: doacao-qr
 - scrollUntilVisible:
     element: "Estúdio independente de apps gratuitos.*"
