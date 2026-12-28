@@ -13,6 +13,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: teste-emulador
+  cancel-in-progress: true
+
 jobs:
   emulador:
     runs-on: ubuntu-latest
