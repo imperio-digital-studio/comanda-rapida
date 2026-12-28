@@ -1,5 +1,6 @@
 /// Popular currencies offered in Settings → Currency (code, symbol, name).
 const kPopularCurrencies = [
+  (code: 'BRL', symbol: 'R\$', name: 'Real brasileiro'),
   (code: 'NPR', symbol: 'Rs', name: 'Nepali Rupee'),
   (code: 'USD', symbol: '\$', name: 'US Dollar'),
   (code: 'EUR', symbol: '€', name: 'Euro'),
@@ -19,7 +20,6 @@ const kPopularCurrencies = [
   (code: 'KES', symbol: 'KSh', name: 'Kenyan Shilling'),
   (code: 'NGN', symbol: '₦', name: 'Nigerian Naira'),
   (code: 'ZAR', symbol: 'R', name: 'South African Rand'),
-  (code: 'BRL', symbol: 'R\$', name: 'Brazilian Real'),
   (code: 'MXN', symbol: 'MX\$', name: 'Mexican Peso'),
   (code: 'JPY', symbol: '¥', name: 'Japanese Yen'),
   (code: 'CNY', symbol: '¥', name: 'Chinese Yuan'),
