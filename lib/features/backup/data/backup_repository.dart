@@ -108,7 +108,7 @@ class CsvImportReport {
     final lines = unmatchedLines == 1 ? '1 linha' : '$unmatchedLines linhas';
     final taxNote = unknownTaxNames.isEmpty
         ? ''
-        : '. Alíquotas não achadas (puladas): ${unknownTaxNames.join(\', \')}';
+        : '. Alíquotas não achadas (puladas): ${unknownTaxNames.join(', ')}';
     final mixNote = invalidTaxMixProducts.isEmpty
         ? ''
         : '. Mistura de impostos inválida, alíquotas não aplicadas: '

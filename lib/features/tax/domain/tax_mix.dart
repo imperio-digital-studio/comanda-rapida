@@ -21,4 +21,4 @@ String? taxMixProblem(Iterable<TaxRate> rates) {
 /// "Exclusive", "Inclusive · on top", … for lists of rates.
 String taxRateKindLabel(TaxRate r) =>
     '${r.inclusionType == 'inclusive' ? 'Incluído' : 'Exclusivo'}'
-    '${r.isCompound ? \' · por cima\' : \'\'}';
+    '${r.isCompound ? ' · por cima' : ''}';

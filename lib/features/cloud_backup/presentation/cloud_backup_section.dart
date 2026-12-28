@@ -508,7 +508,7 @@ class _RenameDialogState extends State<_RenameDialog> {
 /// " Device (from the list): …": shown when the backup's own manifest
 /// names no device, so the only name is the one the list gave.
 String _listedDevice(String? listedDevice) =>
-    ' Aparelho (da lista): ${listedDevice ?? \'Aparelho sem nome\'}.';
+    ' Aparelho (da lista): ${listedDevice ?? 'Aparelho sem nome'}.';
 
 /// The final confirmation's first line: the date and device from the
 /// backup's own manifest. [device] null (the manifest names none): the
@@ -551,7 +551,7 @@ Future<void> restoreCloudBackup(BuildContext context, CloudController c,
       title: const Text('Restaurar este backup da nuvem?'),
       content: Text(
         [
-          'Da lista: ${b.deviceName ?? \'Aparelho sem nome\'}, $when',
+          'Da lista: ${b.deviceName ?? 'Aparelho sem nome'}, $when',
           if (other) 'Este backup é de outro aparelho.',
           if (c.missingNewerBackups) kCloudMissingBackups,
           'Ele substitui tudo na Comanda Rápida neste aparelho.',
@@ -622,7 +622,7 @@ class _BackupRow extends StatelessWidget {
       context: context,
       builder: (ctx) => AppDialog(
         title: const Text('Excluir este backup da nuvem?'),
-        content: Text('${backup.deviceName ?? \'Aparelho sem nome\'}, $when\n\n'
+        content: Text('${backup.deviceName ?? 'Aparelho sem nome'}, $when\n\n'
             'Ele é apagado para sempre. Backups neste aparelho não são '
             'afetados.'),
         actions: [
@@ -874,7 +874,7 @@ class _PlansState extends State<_Plans> {
                 key: ValueKey('cloud-plan-${p.productId}'),
                 onPressed: widget.c.busy ? null : () => widget.c.buy(p),
                 // The store's own localised price; never a hard-coded one.
-                child: Text('${p.price} / ${p.yearly ? \'ano\' : \'mês\'}'),
+                child: Text('${p.price} / ${p.yearly ? 'ano' : 'mês'}'),
               ),
             ),
         if (widget.c.purchasePending)

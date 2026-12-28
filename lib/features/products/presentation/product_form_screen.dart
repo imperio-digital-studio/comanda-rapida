@@ -343,7 +343,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 '${_droppedTaxNames.join(', ')} '
                 '${_droppedTaxNames.length == 1 ? 'está desligada' : 'estão desligadas'} '
                 'e não ${_droppedTaxNames.length == 1 ? 'é' : 'são'} mais cobradas neste produto'
-                '${_ownTaxIds.isEmpty ? \'; ele usa os impostos padrão\' : \'\'}.',
+                '${_ownTaxIds.isEmpty ? '; ele usa os impostos padrão' : ''}.',
                 key: const ValueKey('product-tax-dropped'),
                 style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               ),
@@ -723,7 +723,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                           ],
                           decoration: InputDecoration(
                             labelText:
-                                '${_isEdit ? \'Quantidade em estoque\' : \'Estoque inicial\'} ($_unitLabel)',
+                                '${_isEdit ? 'Quantidade em estoque' : 'Estoque inicial'} ($_unitLabel)',
                             hintText: '0',
                             prefixIcon: const Icon(Icons.numbers_rounded),
                             border: const OutlineInputBorder(),

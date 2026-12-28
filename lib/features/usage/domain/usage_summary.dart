@@ -228,7 +228,7 @@ String buildUsageSummary({
     for (final a in FeatureArea.values)
       if (selection.picked.contains(a)) a.label,
   ];
-  if (picked.isNotEmpty) lines.add('Melhorar: ${picked.join(\', \')}');
+  if (picked.isNotEmpty) lines.add('Melhorar: ${picked.join(', ')}');
 
   for (final area in FeatureArea.values) {
     if (!selection.tickedAreas.contains(area)) continue;
@@ -252,11 +252,11 @@ String buildUsageSummary({
         p.hasMatch(v) ? v : fallback;
     final os = env.osMajorVersion;
     lines
-        .add('App: Comanda Rápida ${safe(env.appVersion, _versionPattern, \'desconhecida\')}'
-            ', ${safe(env.platform, _platformPattern, \'outra\')}'
+        .add('App: Comanda Rápida ${safe(env.appVersion, _versionPattern, 'desconhecida')}'
+            ', ${safe(env.platform, _platformPattern, 'outra')}'
             ', OS ${os == null || os < 0 || os > 999 ? 'unknown' : os}'
-            ', idioma ${safe(env.locale, _localePattern, \'desconhecido\')}'
-            ', moeda ${safe(env.currencyCode, _currencyPattern, \'outra\')}');
+            ', idioma ${safe(env.locale, _localePattern, 'desconhecido')}'
+            ', moeda ${safe(env.currencyCode, _currencyPattern, 'outra')}');
   }
 
   if (selection.shopSize && shop != null) {

@@ -328,7 +328,7 @@ class DashboardBody extends StatelessWidget {
                           r.isUnnamed
                               ? 'Imposto (sem nome)'
                               : '${r.name} ${formatRatePercent(r.percent)}'
-                                  '${r.isInclusive ? \' incluído\' : \'\'}',
+                                  '${r.isInclusive ? ' incluído' : ''}',
                           style: const TextStyle(fontSize: 13),
                         ),
                       ),
@@ -349,7 +349,7 @@ class DashboardBody extends StatelessWidget {
           child: Text(
             'Lucro líquido = vendas sem ${data.taxLabel} '
             '($symbol ${_fmt(data.salesExVat)}) '
-            '− custo das mercadorias${sections.expenses ? \' − despesas\' : \'\'}.',
+            '− custo das mercadorias${sections.expenses ? ' − despesas' : ''}.',
             style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
           ),
         ),

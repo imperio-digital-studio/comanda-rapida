@@ -30,7 +30,7 @@ String summaryRange(DateTime from, DateTime to) {
   final sameDay =
       from.year == to.year && from.month == to.month && from.day == to.day;
   if (sameDay) {
-    return '${DateFormat(\'d MMM yyyy, HH:mm\').format(from)} até '
+    return '${DateFormat('d MMM yyyy, HH:mm').format(from)} até '
         '${DateFormat('HH:mm').format(to)}';
   }
   return '${summaryTime(from)} até ${summaryTime(to)}';
@@ -41,7 +41,7 @@ String summaryRange(DateTime from, DateTime to) {
 String shiftTaxRateLabel(ShiftTaxRate r) => r.isUnnamed
     ? 'Imposto (sem nome)'
     : '${r.name} ${formatRatePercent(r.percent)}'
-        '${r.isInclusive ? \' incluído\' : \'\'}';
+        '${r.isInclusive ? ' incluído' : ''}';
 
 /// The plain-text end-of-day summary, at most [columns] wide (32 or 48).
 /// Pure: called once inside `ShiftsDao.closeShift` and stored; it is never

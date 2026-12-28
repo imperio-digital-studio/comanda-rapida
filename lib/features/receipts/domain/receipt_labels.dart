@@ -12,7 +12,7 @@ import 'package:pos_app/core/utils/percent.dart';
 ///                      receipt does not add up
 String taxLineLabel(OrderTaxe tax) =>
     '${tax.taxRateName} (${formatRatePercent(tax.taxRatePercent)}'
-    '${tax.isInclusive ? \', incluído\' : \'\'})';
+    '${tax.isInclusive ? ', incluído' : ''})';
 
 /// Which optional sections a receipt prints, shared by every format (on
 /// screen, A4 PDF, roll PDF, ESC/POS, share text). Decided by the ORDER's

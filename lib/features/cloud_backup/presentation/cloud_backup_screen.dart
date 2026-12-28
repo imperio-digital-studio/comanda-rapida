@@ -112,7 +112,7 @@ class _TurnOnState extends ConsumerState<_TurnOn> {
           const Text(kCloudNoPlans)
         else
           for (final p in plans)
-            Text('${p.price} / ${p.yearly ? \'ano\' : \'mês\'}',
+            Text('${p.price} / ${p.yearly ? 'ano' : 'mês'}',
                 key: ValueKey('cloud-price-${p.productId}'),
                 style: tt.bodyLarge),
         const SizedBox(height: 8),

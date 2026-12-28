@@ -53,7 +53,7 @@ class OrderSummary extends ConsumerWidget {
             _TappableRow(
               key: const ValueKey('summary-discount'),
               label: summary.orderDiscount > 0
-                  ? 'Desconto${session.orderDiscountIsPercent ? \' (${formatPercent(session.orderDiscount)})\' : \'\'}'
+                  ? 'Desconto${session.orderDiscountIsPercent ? ' (${formatPercent(session.orderDiscount)})' : ''}'
                   : '+ Adicionar desconto',
               value: summary.orderDiscount > 0
                   ? '− ${fmt.format(summary.orderDiscount)}'
@@ -76,8 +76,8 @@ class OrderSummary extends ConsumerWidget {
             final (index, line) = entry;
             final removable = selectedIds.contains(line.taxRateId);
             final label = '${line.name} (${formatRatePercent(line.rate)}'
-                '${line.isInclusive ? \', incluído\' : \'\'}'
-                '${line.isCompound ? \', por cima\' : \'\'})';
+                '${line.isInclusive ? ', incluído' : ''}'
+                '${line.isCompound ? ', por cima' : ''})';
             return Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Row(

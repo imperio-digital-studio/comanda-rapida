@@ -29,7 +29,7 @@ String buildReceiptText(ReceiptBodyData data, CurrencyFormatter fmt) {
     if (o.loyaltyDiscount > 0)
       'Fidelidade (${o.pointsRedeemed} pts): -${fmt.format(o.loyaltyDiscount)}',
     if (o.hasTip) 'Gorjeta: ${fmt.format(o.tipAmount)}',
-    '${o.hasTip ? \'Total pago\' : \'Total\'}: ${fmt.format(o.paidTotal)}',
+    '${o.hasTip ? 'Total pago' : 'Total'}: ${fmt.format(o.paidTotal)}',
     'Pago: ${o.paymentLabel}',
   ];
   return lines.join('\n');

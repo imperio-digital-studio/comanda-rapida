@@ -163,7 +163,7 @@ class RestoreJournal {
       // of sending them to the corrupt-journal fallback.
       if (begin['v'] != version) {
         throw RestoreJournalFormatException(
-            'versão não suportada ${begin[\'v\']}');
+            'versão não suportada ${begin['v']}');
       }
       final plan = [
         for (final m in begin['plan'] as List)

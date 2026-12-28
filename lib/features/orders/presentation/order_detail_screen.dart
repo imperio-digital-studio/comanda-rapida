@@ -40,7 +40,7 @@ String voidDialogText({
     _ => ', ${does.first} e ${does.last}',
   };
   return 'Isso marca o pedido como cancelado$what.'
-      '${restocks ? \' Os itens do combo voltam ao estoque automaticamente.\' : \'\'}'
+      '${restocks ? ' Os itens do combo voltam ao estoque automaticamente.' : ''}'
       '${handBack != null ? ' $handBack' : ''}';
 }
 
@@ -130,7 +130,7 @@ class OrderDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-            'Pedido ${detailAsync.valueOrNull?.order.billNo ?? \'#$orderId\'}'),
+            'Pedido ${detailAsync.valueOrNull?.order.billNo ?? '#$orderId'}'),
         actions: [
           // The Builder gives the PDF share the menu button's own rectangle
           // to anchor to (iPad shows the share sheet as a popover).
@@ -557,7 +557,7 @@ class _DetailBody extends StatelessWidget {
       // The tip handed back: as the transaction applied it.
       final tipBack = result.tipReturned;
       final stock = restock && !tipOnlyOrder && amount > 0
-          ? ' ${restockedText(result.restocked, none: \'Nenhum estoque foi devolvido.\')}'
+          ? ' ${restockedText(result.restocked, none: 'Nenhum estoque foi devolvido.')}'
           : '';
       final text = tipOnlyOrder || amount == 0
           ? 'Gorjeta de ${fmt.format(tipBack)} estornada.'
