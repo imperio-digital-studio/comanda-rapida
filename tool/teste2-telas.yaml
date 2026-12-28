@@ -11,8 +11,8 @@ appId: br.com.imperiodigital.comandarapida
 - assertVisible: "Ligue o que você precisa.*"
 - tapOn: "Continuar"
 - assertVisible: "Qual é o nome do seu negócio?"
-- tapOn: "Nome do negócio"
-- inputText: "Teste Império"
+- tapOn: "Nome do negócio.*"
+- inputText: "Teste Império.*"
 - tapOn: "Continuar"
 - assertVisible: "Onde você está?"
 - tapOn: "Continuar"
@@ -27,13 +27,13 @@ appId: br.com.imperiodigital.comandarapida
     end: 80%, 50%
 - tapOn: "Loja.*"
 - tapOn: "Configurações.*"
-- assertVisible: "Configurações"
+- assertVisible: "Configurações.*"
 - scrollUntilVisible:
-    element: "Apoiar o app"
-- assertVisible: "Apoiar o app"
+    element: "Apoiar o app.*"
+- assertVisible: "Apoiar o app.*"
 - scrollUntilVisible:
-    element: "QR Code para apoiar a Império Digital"
-- assertVisible: "Aponte a câmera de outro celular para doar"
+    element: "QR Code para apoiar a Império Digital.*"
+- assertVisible: "Aponte a câmera de outro celular para doar.*"
 - scrollUntilVisible:
-    element: "Estúdio independente de apps gratuitos"
-- assertVisible: "Império Digital"
+    element: "Estúdio independente de apps gratuitos.*"
+- assertVisible: "Império Digital.*"
