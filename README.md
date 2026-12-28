@@ -33,7 +33,7 @@ tem Pix integrado. É comanda e caixa grátis para organizar o balcão.
 
 A Comanda Rápida é gratuita e nenhuma função fica travada atrás de pagamento.
 Se ela economiza sua mensalidade, considere apoiar com R$5, R$10 ou R$15:
-**__DOATIVA__**
+**https://www.doativa.com/ajude-a-manter-a-comanda-rapida-gratis-para-lanchonetes**
 
 ## Perguntas frequentes
 
