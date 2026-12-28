@@ -26,10 +26,16 @@ appId: br.com.imperiodigital.comandarapida
     visible: "Tudo pronto!.*"
     timeout: 30000
 - tapOn: "Terminar configuração"
-- takeScreenshot: screenshots/depois-terminar
 - extendedWaitUntil:
-    visible: "Ainda sem produtos.*|Adicione um produto.*|Sua comanda está vazia.*|Buscar produtos.*|Comanda Eletrônica Grátis.*"
+    visible: "Aprender fazendo.*|Produtos.*|Ainda sem produtos.*|Faça sua primeira venda.*"
     timeout: 30000
+- tapOn:
+    text: "Agora não"
+    optional: true
+- extendedWaitUntil:
+    visible: "Produtos.*|Ainda sem produtos.*|Adicione um produto.*"
+    timeout: 30000
+- takeScreenshot: screenshots/depois-terminar
 # Abre o menu lateral e vai para Configurações
 - swipe:
     start: 0%, 50%
