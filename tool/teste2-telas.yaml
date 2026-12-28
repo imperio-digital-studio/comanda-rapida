@@ -26,7 +26,9 @@ appId: br.com.imperiodigital.comandarapida
     visible: "Tudo pronto!.*"
     timeout: 30000
 - tapOn: "Terminar configuração"
-- assertVisible: "Buscar produtos.*"
+- extendedWaitUntil:
+    visible: "Ainda sem produtos.*"
+    timeout: 30000
 # Abre o menu lateral e vai para Configurações
 - swipe:
     start: 0%, 50%
