@@ -14,3 +14,7 @@ a partir do projeto de código aberto **Open POS**
 - A versão Android distribuída é o flavor `offline`: sem permissão de
   internet, sem conta, sem propaganda e sem rastreamento. Backup em nuvem
   do projeto original fica fora desta versão.
+
+---
+
+© 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. O código-fonte segue aberto sob a licença indicada neste repositório (veja LICENSE e NOTICE.md), com as atribuições dos autores originais mantidas.
