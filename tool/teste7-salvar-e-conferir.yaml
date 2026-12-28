@@ -5,7 +5,9 @@ appId: br.com.imperiodigital.comandarapida
 ---
 - stopApp
 - launchApp
-- assertVisible: "Buscar produtos.*"
+- extendedWaitUntil:
+    visible: "Ainda sem produtos.*"
+    timeout: 30000
 - swipe:
     start: 0%, 50%
     end: 80%, 50%
