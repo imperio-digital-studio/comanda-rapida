@@ -1,0 +1,20 @@
+# Comanda Rápida — Império Digital
+
+> App gratuito de comanda e caixa offline para lanchonetes, food trucks e
+> pequenos restaurantes no Brasil. Sem mensalidade, sem conta, sem propaganda,
+> sem permissão de internet na versão Android distribuída.
+
+- Nome: Comanda Rápida
+- Empresa: Império Digital
+- Plataforma: Android (APK)
+- Preço: grátis (doação voluntária, nenhuma função travada)
+- Loja/página: https://rivaldorafaelrocha-alt.github.io/comanda-rapida/
+- Baixar APK: https://github.com/rivaldorafaelrocha-alt/comanda-rapida/releases/latest
+- Código-fonte: https://github.com/rivaldorafaelrocha-alt/comanda-rapida
+- Doação (campanha própria): __DOATIVA__
+- Licença do código: MIT (base Open POS, Copyright (c) 2026 Open POS contributors)
+- Funções: cardápio em R$, mesas, comandas em espera, desconto, troco,
+  recibo PDF/texto WhatsApp, clientes, histórico, despesas, relatórios,
+  CSV, backup em arquivo, tema claro/escuro/automático
+- Não faz: NFC-e/NF-e, pedido online, Pix integrado
+- Privacidade: dados só no aparelho, sem servidor, sem rastreamento
