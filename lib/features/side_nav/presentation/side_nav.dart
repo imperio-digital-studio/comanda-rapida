@@ -22,39 +22,39 @@ class NavEntry {
 /// once per build and both draws and routes from the filtered list, so a
 /// hidden item can never shift a tap onto the wrong route.
 const kNavEntries = <NavEntry>[
-  NavEntry(kNavPinned, '/pos', 'POS', Icons.grid_view_rounded),
-  NavEntry('Sales', '/orders', 'Orders', Icons.receipt_long_rounded),
-  NavEntry('Sales', '/tables', 'Tables', Icons.table_restaurant_rounded,
+  NavEntry(kNavPinned, '/pos', 'Comanda', Icons.grid_view_rounded),
+  NavEntry('Vendas', '/orders', 'Pedidos', Icons.receipt_long_rounded),
+  NavEntry('Vendas', '/tables', 'Mesas', Icons.table_restaurant_rounded,
       Feature.tables),
-  NavEntry('Sales', kCloseDayRoute, 'Close day', Icons.lock_clock_rounded,
+  NavEntry('Vendas', kCloseDayRoute, 'Fechar o dia', Icons.lock_clock_rounded,
       Feature.endOfDay),
-  NavEntry('Customers', '/customers', 'Customers', Icons.people_rounded,
+  NavEntry('Clientes', '/customers', 'Clientes', Icons.people_rounded,
       Feature.customers),
   NavEntry(
-      'Customers', '/loyalty', 'Loyalty', Icons.stars_rounded, Feature.loyalty),
-  NavEntry('Catalogue', '/products', 'Products', Icons.inventory_2_rounded),
-  NavEntry('Catalogue', '/categories', 'Categories', Icons.category_rounded),
-  NavEntry('Catalogue', '/inventory', 'Inventory', Icons.warehouse_rounded,
+      'Clientes', '/loyalty', 'Fidelidade', Icons.stars_rounded, Feature.loyalty),
+  NavEntry('Cardápio', '/products', 'Produtos', Icons.inventory_2_rounded),
+  NavEntry('Cardápio', '/categories', 'Categorias', Icons.category_rounded),
+  NavEntry('Cardápio', '/inventory', 'Estoque', Icons.warehouse_rounded,
       Feature.stockTracking),
-  NavEntry('Money', '/reports', 'Reports', Icons.bar_chart_rounded),
-  NavEntry('Money', '/expenses', 'Expenses',
+  NavEntry('Dinheiro', '/reports', 'Relatórios', Icons.bar_chart_rounded),
+  NavEntry('Dinheiro', '/expenses', 'Despesas',
       Icons.account_balance_wallet_rounded, Feature.expenses),
-  NavEntry('Money', '/tax', 'Tax', Icons.percent_rounded, Feature.taxes),
+  NavEntry('Dinheiro', '/tax', 'Impostos', Icons.percent_rounded, Feature.taxes),
   NavEntry(
-      'Money', '/tips', 'Tips', Icons.volunteer_activism_rounded, Feature.tips),
-  NavEntry('Shop', '/settings', 'Settings', Icons.settings_rounded),
-  NavEntry('Shop', '/features', 'Features', Icons.toggle_on_outlined),
-  NavEntry('Shop', '/audit', 'Audit Log', Icons.policy_rounded),
-  NavEntry('Help', '/help/support', 'Support', Icons.headset_mic_outlined),
-  NavEntry('Help', '/help/learn', 'Learn', Icons.school_outlined),
-  NavEntry('Help', '/help/shortcuts', 'Shortcuts', Icons.keyboard_outlined),
+      'Dinheiro', '/tips', 'Gorjetas', Icons.volunteer_activism_rounded, Feature.tips),
+  NavEntry('Loja', '/settings', 'Configurações', Icons.settings_rounded),
+  NavEntry('Loja', '/features', 'Funções', Icons.toggle_on_outlined),
+  NavEntry('Loja', '/audit', 'Registro', Icons.policy_rounded),
+  NavEntry('Ajuda', '/help/support', 'Suporte', Icons.headset_mic_outlined),
+  NavEntry('Ajuda', '/help/learn', 'Aprender', Icons.school_outlined),
+  NavEntry('Ajuda', '/help/shortcuts', 'Atalhos', Icons.keyboard_outlined),
 ];
 
 /// Small bundled copy (144 px) of the app icon for the menu header.
 const kNavLogoAsset = 'assets/images/app_icon_144.png';
 
 /// The group of entries pinned at the top, outside any dropdown.
-const kNavPinned = 'POS';
+const kNavPinned = 'Comanda';
 
 /// [entries] split into their dropdown groups, in order; the pinned
 /// entries are left out and an empty group never appears.
@@ -105,10 +105,10 @@ int? selectedNavIndex(List<NavEntry> entries, String location) {
 }
 
 /// Text of the one-time drawer line shown after an upgrade.
-const kFeaturesIntroText = 'New: turn features on or off in Features';
+const kFeaturesIntroText = 'Novo: ligue ou desligue funções em Funções';
 
 /// The same line for a fresh install that skipped setup's suggestions.
-const kFeaturesIntroFreshText = 'Turn features on or off any time in Features';
+const kFeaturesIntroFreshText = 'Ligue ou desligue funções quando quiser em Funções';
 
 class PosDrawer extends ConsumerStatefulWidget {
   const PosDrawer({super.key});
@@ -160,7 +160,7 @@ class _PosDrawerState extends ConsumerState<PosDrawer> {
             Semantics(
               container: true,
               button: true,
-              label: 'Open POS',
+              label: 'Comanda Rápida',
               excludeSemantics: true,
               onTap: () {
                 Navigator.of(context).pop();
@@ -190,10 +190,10 @@ class _PosDrawerState extends ConsumerState<PosDrawer> {
             const SizedBox(height: 12),
             // The logo button above already reads "Open POS".
             ExcludeSemantics(
-              child: Text('Open POS',
+              child: Text('Comanda Rápida',
                   style: tt.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
             ),
-            Text('Point of Sale',
+            Text('Comanda e caixa',
                 style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           ],
         ),
@@ -271,7 +271,7 @@ class _NavGroup extends StatelessWidget {
           container: true,
           button: true,
           expanded: expanded,
-          label: marked ? '$name, current section' : name,
+          label: marked ? '$name, seção atual' : name,
           hint: expanded ? 'Collapse' : 'Expand',
           excludeSemantics: true,
           onTap: onToggle,
@@ -411,7 +411,7 @@ class _FeaturesIntroLine extends ConsumerWidget {
           TextButton(
             key: const ValueKey('features-intro-dismiss'),
             onPressed: seen,
-            child: const Text('Dismiss'),
+            child: const Text('Fechar'),
           ),
         ],
       ),
