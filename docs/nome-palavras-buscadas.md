@@ -65,3 +65,18 @@ descrições dos apps e sistemas que já aparecem** para quem procura:
 - O endereço do repositório/loja (`comanda-rapida`) e o identificador do
   app no Android foram mantidos de propósito: quem já instalou continua
   recebendo atualização e os links antigos seguem funcionando.
+
+## Conferência adicional (28/12/2026, refação no padrão novo)
+
+Buscas reais repetidas nesta refação: `app comanda eletrônica lanchonete
+restaurante caixa PDV Google Play Brasil` e `"comanda" app restaurante
+"sem internet" OR grátis cardápio mesas`. Títulos que apareceram:
+"Comanda eletrônica Pedidos PDV", "Comanda Fácil: Pedidos e PDV",
+"Comanda Bar" ("comanda eletrônica para... bar, restaurante,
+lanchonete"), "ControleNaMão: PDV Restaurante" e "WizPDV: PDV para
+restaurantes" — marcas dos outros, não usadas. As palavras que se
+repetem são as mesmas já registradas acima (comanda eletrônica, pedidos,
+PDV, mesas, caixa/frente de caixa, lanchonete, restaurante, grátis, sem
+internet, sem mensalidade), então o nome **Comanda Eletrônica Grátis**
+foi mantido e as demais palavras seguem no subtítulo da loja, na
+descrição, no README e no `llms.txt`. Sem volume de busca inventado.
