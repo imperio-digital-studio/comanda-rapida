@@ -1,10 +1,8 @@
 name: Compilar APK (Comanda Eletrônica Grátis)
+# Release SÓ manual (workflow_dispatch), depois do teste no emulador verde
+# e respeitando o espaçamento de 90 min entre releases de apps.
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Teste no emulador (Comanda Eletrônica Grátis)"]
-    types: [completed]
-    branches: [main]
 concurrency:
   group: build-apk
   cancel-in-progress: true
@@ -52,7 +50,7 @@ jobs:
             build.log
           if-no-files-found: ignore
       - name: Publicar APK na Release v1.0.3
-        if: success() && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+        if: success() && github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
