@@ -8,9 +8,9 @@
 - Empresa: Império Digital
 - Plataforma: Android (APK)
 - Preço: grátis (doação voluntária, nenhuma função travada)
-- Loja/página: https://rivaldorafaelrocha-alt.github.io/comanda-rapida/
-- Baixar APK: https://github.com/rivaldorafaelrocha-alt/comanda-rapida/releases/latest
-- Código-fonte: https://github.com/rivaldorafaelrocha-alt/comanda-rapida
+- Loja/página: https://imperio-digital-studio.github.io/comanda-rapida/
+- Baixar APK: https://github.com/imperio-digital-studio/comanda-rapida/releases/latest
+- Código-fonte: https://github.com/imperio-digital-studio/comanda-rapida
 - Doação (campanha própria): https://www.doativa.com/ajude-a-manter-a-comanda-rapida-gratis-para-lanchonetes
 - Licença do código: MIT (base Open POS, Copyright (c) 2026 Open POS contributors)
 - Funções: cardápio em R$, mesas, comandas em espera, desconto, troco,
