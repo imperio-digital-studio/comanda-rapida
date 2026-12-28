@@ -9,8 +9,8 @@ sem conta e sem propaganda. Seus dados ficam só no seu aparelho.
 
 ## Baixar
 
-- **Loja (página do app):** https://rivaldorafaelrocha-alt.github.io/comanda-rapida/
-- **APK Android (Release):** https://github.com/rivaldorafaelrocha-alt/comanda-rapida/releases/latest
+- **Loja (página do app):** https://imperio-digital-studio.github.io/comanda-rapida/
+- **APK Android (Release):** https://github.com/imperio-digital-studio/comanda-rapida/releases/latest
 
 ## O que faz
 
