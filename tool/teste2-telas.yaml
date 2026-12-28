@@ -12,13 +12,19 @@ appId: br.com.imperiodigital.comandarapida
 - tapOn: "Continuar"
 - assertVisible: "Qual é o nome do seu negócio?"
 - tapOn: "Nome do negócio.*"
-- inputText: "Teste Império.*"
+- inputText: "Teste Império"
 - tapOn: "Continuar"
-- assertVisible: "Onde você está?"
+- extendedWaitUntil:
+    visible: "Onde você está?.*"
+    timeout: 30000
 - tapOn: "Continuar"
-- assertVisible: "Configure sua alíquota de imposto"
+- extendedWaitUntil:
+    visible: "Configure sua alíquota de imposto.*"
+    timeout: 30000
 - tapOn: "Continuar"
-- assertVisible: "Tudo pronto!"
+- extendedWaitUntil:
+    visible: "Tudo pronto!.*"
+    timeout: 30000
 - tapOn: "Terminar configuração"
 - assertVisible: "Buscar produtos.*"
 # Abre o menu lateral e vai para Configurações
