@@ -54,3 +54,7 @@ Império Digital são próprios desta adaptação.
 
 Compilação do APK: GitHub Actions (`.github/workflows/build-apk.yml`),
 flavor `offline`, com stub foss no lugar das bibliotecas da Play.
+
+---
+
+© 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. O código-fonte segue aberto sob a licença indicada neste repositório (veja LICENSE e NOTICE.md), com as atribuições dos autores originais mantidas.
