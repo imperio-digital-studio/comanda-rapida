@@ -5,9 +5,9 @@ appId: br.com.imperiodigital.comandarapida
 ---
 - launchApp
 - assertVisible: "Bem-vindo à Comanda Eletrônica Grátis"
-- tapOn: "Configurar minha loja"
+- tapOn: "Configurar minha loja.*"
 - assertVisible: "Que tipo de negócio?"
-- tapOn: "Restaurante com mesas"
+- tapOn: "Restaurante com mesas.*"
 - assertVisible: "Ligue o que você precisa.*"
 - tapOn: "Continuar"
 - assertVisible: "Qual é o nome do seu negócio?"
@@ -25,8 +25,8 @@ appId: br.com.imperiodigital.comandarapida
 - swipe:
     start: 0%, 50%
     end: 80%, 50%
-- tapOn: "Loja"
-- tapOn: "Configurações"
+- tapOn: "Loja.*"
+- tapOn: "Configurações.*"
 - assertVisible: "Configurações"
 - scrollUntilVisible:
     element: "Apoiar o app"
