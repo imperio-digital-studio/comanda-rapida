@@ -114,6 +114,7 @@ flutter:
   assets:
     - assets/locales/
     - assets/images/app_icon_144.png
+    - assets/images/logo-imperio-digital.png
     - assets/fonts/
 
   fonts:
