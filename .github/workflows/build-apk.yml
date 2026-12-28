@@ -1,0 +1,56 @@
+name: Compilar APK (Comanda Rápida)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.2'
+          channel: stable
+          cache: true
+      # F-Droid/foss: stub no lugar do in_app_review (bibliotecas Play proprietárias)
+      - name: Override foss (sem in_app_review da Play)
+        run: |
+          if [ -d packages/in_app_review_stub ]; then
+            printf 'dependency_overrides:\n  in_app_review:\n    path: packages/in_app_review_stub\n' > pubspec_overrides.yaml
+            cat pubspec_overrides.yaml
+          fi
+      - run: flutter pub get
+      - name: Compilar APK offline (sem permissão de internet)
+        run: |
+          set -o pipefail
+          flutter build apk --release --flavor offline -v 2>&1 | tee build.log
+      - name: Resumo do erro
+        if: failure()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 120 build.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comanda-rapida-apk-e-log
+          path: |
+            build/app/outputs/flutter-apk/app-offline-release.apk
+            build.log
+          if-no-files-found: ignore
+      - name: Publicar APK na Release v1.0.0
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-offline-release.apk comanda-rapida-v1.0.0.apk
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "Comanda Rápida v1.0.0" --notes "App grátis de comanda e caixa offline para lanchonetes e pequenos restaurantes. Império Digital. Baixe o APK abaixo e instale no Android."
+          gh release upload v1.0.0 comanda-rapida-v1.0.0.apk --clobber
