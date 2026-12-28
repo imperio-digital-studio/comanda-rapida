@@ -90,7 +90,7 @@ class POSApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'Open POS : Offline',
+      title: 'Comanda Rápida',
       debugShowCheckedModeBanner: false,
       themeMode: themeMode,
       theme: AppTheme.light(),
