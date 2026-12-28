@@ -60,7 +60,7 @@ jobs:
             mkdir -p screenshots
             APK=build/app/outputs/flutter-apk/app-offline-release.apk PACOTE=br.com.imperiodigital.comandarapida NOME='Comanda Eletrônica Grátis' bash tool/teste1-abre-instala.sh
             curl -Ls "https://get.maestro.mobile.dev" | bash
-            "$HOME/.maestro/bin/maestro" test tool/teste2-telas.yaml
+            "$HOME/.maestro/bin/maestro" test tool/teste2-telas.yaml; COD=$?; cp -r "$HOME/.maestro/tests" screenshots/maestro-debug 2>/dev/null || true; ls -R screenshots; exit $COD
             PACOTE=br.com.imperiodigital.comandarapida bash tool/teste3-tema-reabrir.sh
             PACOTE=br.com.imperiodigital.comandarapida bash tool/teste4-celular-fraco.sh
             PACOTE=br.com.imperiodigital.comandarapida bash tool/teste5-tela-pequena-letra-grande.sh
