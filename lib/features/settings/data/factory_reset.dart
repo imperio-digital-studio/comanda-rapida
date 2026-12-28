@@ -34,7 +34,7 @@ import 'package:pos_app/features/usage/data/usage_counter.dart';
 /// the reset erases something new.
 const kFactoryResetTitle = 'Apagar tudo?';
 const kFactoryResetBody =
-    'Isso apaga para sempre tudo na Comanda Rápida neste aparelho: vendas, '
+    'Isso apaga para sempre tudo na Comanda Eletrônica Grátis neste aparelho: vendas, '
     'estornos e fechamentos do dia, produtos e categorias, clientes, despesas '
     'e categorias de despesas, alíquotas de imposto, histórico de estoque, comandas guardadas, mesas, '
     'fotos de recibos, contagens de uso, o registro de atividades e suas configurações.';
@@ -130,7 +130,7 @@ const kFactoryResetFailedNotice =
 /// [kFactoryResetPendingKey] is still set.
 const kFactoryResetIncompleteTitle = "Apagar não terminou";
 const kFactoryResetIncompleteNotice =
-    "A Comanda Rápida não conseguiu terminar de apagar este aparelho. Tente de novo para terminar.";
+    "A Comanda Eletrônica Grátis não conseguiu terminar de apagar este aparelho. Tente de novo para terminar.";
 
 /// Shown on the next launch after a reset interrupted part-way (app killed,
 /// phone switched off) was finished.

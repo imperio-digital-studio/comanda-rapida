@@ -21,6 +21,8 @@ if grep -qiE 'Welcome to Open POS|How do you want to start|Set up my shop|Try a 
   exit 17
 fi
 echo "sem textos em ingles na tela inicial" | tee traducao.txt
+# Nome novo (palavra buscada) tem que aparecer na tela inicial.
+grep -q "Comanda Eletrônica Grátis" textos-inicial.txt || { echo "NOME NOVO NAO APARECEU NA TELA INICIAL"; exit 18; }
 adb logcat -d > logcat.txt
 grep -iE "FATAL EXCEPTION" logcat.txt > crash.txt || true
 test ! -s crash.txt || exit 15

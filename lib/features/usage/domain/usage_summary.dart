@@ -194,7 +194,7 @@ bool canSendUsageSummary(UsageSelection s, String message) =>
 
 // ── The payload ──────────────────────────────────────────────────────────────
 
-const kUsageSummaryHeader = 'Opinião e resumo de uso da Comanda Rápida';
+const kUsageSummaryHeader = 'Opinião e resumo de uso da Comanda Eletrônica Grátis';
 
 /// Line that starts the shopkeeper's own words; everything after it is the
 /// message. It is always the last section, so nothing typed can be
@@ -252,7 +252,7 @@ String buildUsageSummary({
         p.hasMatch(v) ? v : fallback;
     final os = env.osMajorVersion;
     lines
-        .add('App: Comanda Rápida ${safe(env.appVersion, _versionPattern, 'desconhecida')}'
+        .add('App: Comanda Eletrônica Grátis ${safe(env.appVersion, _versionPattern, 'desconhecida')}'
             ', ${safe(env.platform, _platformPattern, 'outra')}'
             ', OS ${os == null || os < 0 || os > 999 ? 'unknown' : os}'
             ', idioma ${safe(env.locale, _localePattern, 'desconhecido')}'

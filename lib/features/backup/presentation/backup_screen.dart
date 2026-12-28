@@ -167,7 +167,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['zip'],
-      dialogTitle: 'Escolha um backup da Comanda Rápida (.zip)',
+      dialogTitle: 'Escolha um backup da Comanda Eletrônica Grátis (.zip)',
     );
     final path = result?.files.single.path;
     if (path == null) return;

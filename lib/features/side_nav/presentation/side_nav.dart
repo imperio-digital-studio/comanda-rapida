@@ -160,7 +160,7 @@ class _PosDrawerState extends ConsumerState<PosDrawer> {
             Semantics(
               container: true,
               button: true,
-              label: 'Comanda Rápida',
+              label: 'Comanda Eletrônica Grátis',
               excludeSemantics: true,
               onTap: () {
                 Navigator.of(context).pop();
@@ -190,7 +190,7 @@ class _PosDrawerState extends ConsumerState<PosDrawer> {
             const SizedBox(height: 12),
             // The logo button above already reads "Open POS".
             ExcludeSemantics(
-              child: Text('Comanda Rápida',
+              child: Text('Comanda Eletrônica Grátis',
                   style: tt.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
             ),
             Text('Comanda e caixa',

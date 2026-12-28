@@ -16,14 +16,14 @@ class DatabaseTooNewError extends StateError {
 
 /// Shown when the data was saved by a newer app. No retry: nothing this
 /// version can do will open it, and nothing destructive is offered.
-const kDataTooNewTitle = 'Atualize a Comanda Rápida';
+const kDataTooNewTitle = 'Atualize a Comanda Eletrônica Grátis';
 const kDataTooNewMessage =
-    'Esses dados foram salvos por uma versão mais nova da Comanda Rápida. '
+    'Esses dados foram salvos por uma versão mais nova da Comanda Eletrônica Grátis. '
     'Atualize o app para abrir.';
 
 /// Shown for any other failure to open the database.
 const kDataOpenFailedTitle = 'Algo deu errado';
-const kDataOpenFailedMessage = "A Comanda Rápida não conseguiu abrir seus dados.";
+const kDataOpenFailedMessage = "A Comanda Eletrônica Grátis não conseguiu abrir seus dados.";
 
 /// Whether [error] (as thrown by the first database query) means the file
 /// is from a newer app. The text check covers an error that crossed an

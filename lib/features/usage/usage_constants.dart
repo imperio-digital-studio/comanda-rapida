@@ -14,7 +14,7 @@ const bool kUsageFirstRunDisclosure = true;
 /// to existing installs upgrading to this version alike: it is keyed on
 /// "disclosure shown" being absent from the usage box.
 const kUsageDisclosureText =
-    'A Comanda Rápida conta quais funções você usa. As contagens ficam neste aparelho '
+    'A Comanda Eletrônica Grátis conta quais funções você usa. As contagens ficam neste aparelho '
     'e nos seus backups, a menos que você escolha enviar. Veja elas ou desligue a contagem em Uso '
     'resumo.';
 
@@ -32,11 +32,11 @@ const kFeedbackInstruction =
 /// Friendly offline-first line shown under the instruction (UI only; never
 /// part of the sent text).
 const kOfflineFirstLine =
-    'A Comanda Rápida funciona offline primeiro. Design baseado em texto e funções que funcionam '
+    'A Comanda Eletrônica Grátis funciona offline primeiro. Design baseado em texto e funções que funcionam '
     'sem internet são sempre nossa maior prioridade.';
 
 /// Shorter form of [kOfflineFirstLine] used on the timed ask.
-const kOfflineFirstShortLine = 'A Comanda Rápida funciona offline primeiro.';
+const kOfflineFirstShortLine = 'A Comanda Eletrônica Grátis funciona offline primeiro.';
 
 /// Under the counts on the Usage summary screen (UI only, not sent):
 /// popping back to a screen counts it again.
@@ -48,11 +48,11 @@ const kUsageCountingOffNote =
     'em Funções.';
 
 /// Question above the feature-area choices.
-const kFeedbackAreaQuestion = 'Que parte da Comanda Rápida devemos melhorar?';
+const kFeedbackAreaQuestion = 'Que parte da Comanda Eletrônica Grátis devemos melhorar?';
 
 /// The single question of the timed ask (a SnackBar after a receipt is
 /// closed, see `UsageAskController`).
-const kFeedbackAskText = "Qual é a única coisa que você mudaria na Comanda Rápida?";
+const kFeedbackAskText = "Qual é a única coisa que você mudaria na Comanda Eletrônica Grátis?";
 
 /// Action on the timed ask; opens the feedback & usage screen.
 const kFeedbackAskAction = 'Conte para a gente';
@@ -69,7 +69,7 @@ const kFeedbackMessageMaxLength = 500;
 /// or their mail app (the app itself never sends anything).
 const kUsageWhatsAppNumber = '9779802850777';
 const kUsageEmailAddress = 'mail@brandbuilder.com.np';
-const kUsageEmailSubject = 'Resumo de uso da Comanda Rápida';
+const kUsageEmailSubject = 'Resumo de uso da Comanda Eletrônica Grátis';
 
 /// wa.me links longer than this go to the share sheet as a .txt file
 /// instead (some WhatsApp builds and browsers truncate long links).

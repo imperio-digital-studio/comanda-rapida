@@ -998,7 +998,7 @@ class BackupRepository {
     try {
       await _share(
         [XFile(file.path)],
-        text: 'Backup de dados da Comanda Rápida',
+        text: 'Backup de dados da Comanda Eletrônica Grátis',
         sharePositionOrigin: shareOrigin,
       );
     } finally {

@@ -102,7 +102,7 @@ class _PrinterSetupScreenState extends ConsumerState<PrinterSetupScreen> {
           title: const Text('Acesso à localização'),
           content: const Text(
             'Android 11 e anteriores exigem acesso à localização para achar impressoras '
-            'Bluetooth. A Comanda Rápida usa só para achar impressoras. Não '
+            'Bluetooth. A Comanda Eletrônica Grátis usa só para achar impressoras. Não '
             'lê nem guarda sua localização.',
           ),
           actions: [

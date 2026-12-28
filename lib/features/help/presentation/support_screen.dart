@@ -73,7 +73,7 @@ class SupportScreen extends ConsumerWidget {
           if (storeReviewSupported)
             _SupportTile(
               icon: Icons.star_outline_rounded,
-              title: 'Avaliar a Comanda Rápida',
+              title: 'Avaliar a Comanda Eletrônica Grátis',
               subtitle: 'Deixe uma avaliação na loja',
               cs: cs,
               tt: tt,
@@ -112,12 +112,12 @@ class SupportScreen extends ConsumerWidget {
           _SupportTile(
             icon: Icons.description_outlined,
             title: 'Licenças de código aberto',
-            subtitle: 'Fontes e bibliotecas com que a Comanda Rápida é feita',
+            subtitle: 'Fontes e bibliotecas com que a Comanda Eletrônica Grátis é feita',
             cs: cs,
             tt: tt,
             onTap: () => showLicensePage(
               context: context,
-              applicationName: 'Comanda Rápida',
+              applicationName: 'Comanda Eletrônica Grátis',
               applicationVersion: kAppVersion,
             ),
           ),

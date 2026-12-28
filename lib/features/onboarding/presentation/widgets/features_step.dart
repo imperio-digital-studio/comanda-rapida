@@ -12,7 +12,7 @@ const kSuggestFooter = 'Você pode mudar isso quando quiser em Funções.';
 
 /// Why the two always-suggested switches are on, under their line.
 const kSuggestWhy = {
-  Feature.reviewReminder: 'Por quê: ajuda outros lojistas a achar a Comanda Rápida.',
+  Feature.reviewReminder: 'Por quê: ajuda outros lojistas a achar a Comanda Eletrônica Grátis.',
   Feature.usageCounting: 'Por quê: deixa você enviar detalhes de uso para a gente, se escolher.',
 };
 

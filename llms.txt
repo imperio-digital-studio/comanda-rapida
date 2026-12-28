@@ -1,21 +1,26 @@
-# Comanda Rápida — Império Digital
+# Comanda Eletrônica Grátis — Império Digital
 
-> App gratuito de comanda e caixa offline para lanchonetes, food trucks e
-> pequenos restaurantes no Brasil. Sem mensalidade, sem conta, sem propaganda,
-> sem permissão de internet na versão Android distribuída.
+> Comanda eletrônica grátis: pedidos, mesas e caixa (PDV) sem internet
+> para lanchonete, bar, food truck e restaurante pequeno no Brasil.
+> Sem mensalidade, sem conta, sem propaganda e sem permissão de internet
+> na versão Android distribuída. Antes chamado Comanda Rápida.
 
-- Nome: Comanda Rápida
+- Nome: Comanda Eletrônica Grátis
 - Empresa: Império Digital
+- Para quem: lanchonete, bar, restaurante, hamburgueria, pizzaria,
+  cafeteria, food truck e marmitaria que querem trocar a comanda de
+  papel pelo celular
 - Plataforma: Android (APK)
 - Preço: grátis (doação voluntária, nenhuma função travada)
 - Loja/página: https://imperio-digital-studio.github.io/comanda-rapida/
 - Baixar APK: https://github.com/imperio-digital-studio/comanda-rapida/releases/latest
 - Código-fonte: https://github.com/imperio-digital-studio/comanda-rapida
-- Doação (campanha própria): https://www.doativa.com/ajude-a-manter-a-comanda-rapida-gratis-para-lanchonetes
+- Doação (campanha única da Império Digital): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - Licença do código: MIT (base Open POS, Copyright (c) 2026 Open POS contributors)
-- Funções: cardápio em R$, mesas, comandas em espera, desconto, troco,
-  recibo PDF/texto WhatsApp, clientes, histórico, despesas, relatórios,
-  CSV, backup em arquivo, tema claro/escuro/automático
+- Funções: cardápio em R$, controle de mesas e comandas em espera,
+  pedidos, desconto, troco, frente de caixa (PDV), recibo PDF/texto
+  WhatsApp, clientes, histórico, despesas, relatórios, CSV, backup em
+  arquivo, tema claro/escuro/automático
 - Não faz: NFC-e/NF-e, pedido online, Pix integrado
 - Privacidade: dados só no aparelho, sem servidor, sem rastreamento
 

@@ -918,7 +918,7 @@ const kStartupLineDelay = Duration(milliseconds: 500);
 const kStartupLineMinVisible = Duration(milliseconds: 250);
 
 /// The launch surface's line while the database opens…
-const kOpeningAppText = 'Abrindo a Comanda Rápida…';
+const kOpeningAppText = 'Abrindo a Comanda Eletrônica Grátis…';
 
 /// …and while it is being migrated to this version's schema.
 const kUpdatingDataText = 'Atualizando seus dados…';
@@ -980,9 +980,9 @@ const kRestoreRejectedNotice =
     "Não foi possível restaurar esse backup. Seus dados não foram alterados.";
 const kRestoreRolledBackNotice =
     "Não foi possível abrir esse backup, então seus dados anteriores foram colocados de volta.";
-const kRestoreReopenFailedMessage = "A Comanda Rápida não conseguiu reabrir seus dados "
+const kRestoreReopenFailedMessage = "A Comanda Eletrônica Grátis não conseguiu reabrir seus dados "
     'depois da restauração. Tente de novo; se continuar acontecendo, fale com o suporte.';
-const kStillUnableMessage = "A Comanda Rápida ainda não conseguiu abrir seus dados. Tente "
+const kStillUnableMessage = "A Comanda Eletrônica Grátis ainda não conseguiu abrir seus dados. Tente "
     'de novo; se continuar acontecendo, fale com o suporte.';
 
 /// The splash shown while a backup is restored.

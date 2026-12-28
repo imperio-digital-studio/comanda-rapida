@@ -959,7 +959,7 @@ class SnapshotService {
       }
       if (userVersion <= 0) {
         throw const SnapshotFormatException(
-            'O banco de dados do backup não tem versão de schema — não é um banco da Comanda Rápida');
+            'O banco de dados do backup não tem versão de schema — não é um banco da Comanda Eletrônica Grátis');
       }
       if (userVersion > currentSchemaVersion) {
         throw SnapshotFormatException(
@@ -1042,7 +1042,7 @@ class SnapshotService {
     final entry = archive.find(manifestName);
     if (entry == null) {
       throw const SnapshotFormatException(
-          'Não é um backup da Comanda Rápida (falta o manifest.json)');
+          'Não é um backup da Comanda Eletrônica Grátis (falta o manifest.json)');
     }
     final SnapshotManifest manifest;
     try {
@@ -1067,7 +1067,7 @@ class SnapshotService {
   /// inflated chunk by chunk into a sink that stops at the cap.
   static Uint8List _manifestBytes(ArchiveFile entry) {
     const tooLarge = SnapshotFormatException(
-        'Não é um backup da Comanda Rápida (manifesto grande demais)');
+        'Não é um backup da Comanda Eletrônica Grátis (manifesto grande demais)');
     final zf = entry.rawContent;
     if (zf is! ZipFile) {
       throw const SnapshotFormatException('Manifesto corrompido: entrada ilegível');

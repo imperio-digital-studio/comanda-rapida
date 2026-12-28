@@ -31,12 +31,12 @@ const kStartFreshRestorePending =
     'Uma restauração ainda está terminando. Toque em Tentar de novo primeiro.';
 
 /// Start fresh refused: a pending factory reset could not be cleared first.
-const kStartFreshCannotSave = "A Comanda Rápida não conseguiu salvar uma alteração. Libere "
+const kStartFreshCannotSave = "A Comanda Eletrônica Grátis não conseguiu salvar uma alteração. Libere "
     'espaço neste aparelho e tente de novo.';
 
 /// Start fresh refused: the stores it needs are not open (nothing touched).
 const kStartFreshNeedsStores =
-    "A Comanda Rápida não pode começar do zero agora. Toque em Tentar de novo primeiro.";
+    "A Comanda Eletrônica Grátis não pode começar do zero agora. Toque em Tentar de novo primeiro.";
 const kStartFreshDoneNotice = 'Começou com um banco de dados vazio. As vendas '
     'anteriores somem, a menos que você restaure um backup.';
 

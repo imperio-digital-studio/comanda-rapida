@@ -65,6 +65,19 @@ String whatsNewFooter({bool? cloud}) =>
 /// that is what makes the pop-up appear after an update.
 const kReleaseNotes = <ReleaseNote>[
   ReleaseNote(
+    version: '1.0.3',
+    major: true,
+    title: 'Nome novo: Comanda Eletrônica Grátis',
+    bullets: [
+      'O app que você conhecia como Comanda Rápida agora se chama '
+          'Comanda Eletrônica Grátis. É o mesmo app, com os mesmos dados.',
+      'Em Configurações, a área de apoiar ganhou um QR Code para doar '
+          'apontando a câmera de outro celular.',
+      'A doação agora vai para a campanha única da Império Digital, '
+          'que mantém todos os nossos apps gratuitos.',
+    ],
+  ),
+  ReleaseNote(
     version: '1.3.0',
     major: true,
     title: 'Impostos por produto, loja de exemplo e menu mais organizado',
@@ -82,9 +95,9 @@ const kReleaseNotes = <ReleaseNote>[
       'Suporte: o WhatsApp agora é o principal jeito de falar com a gente, em Ajuda > '
           'Suporte.',
     ],
-    iosBullet: 'No iPhone e no iPad, os dados da Comanda Rápida não fazem mais parte dos '
+    iosBullet: 'No iPhone e no iPad, os dados da Comanda Eletrônica Grátis não fazem mais parte dos '
         'backups do iCloud ou do computador. Faça um arquivo de backup no app.',
-    iosCloudBullet: 'No iPhone e no iPad, os dados da Comanda Rápida não fazem mais parte dos '
+    iosCloudBullet: 'No iPhone e no iPad, os dados da Comanda Eletrônica Grátis não fazem mais parte dos '
         'backups do iCloud ou do computador. Faça um arquivo de backup no app ou ligue '
         'o backup na nuvem opcional e pago (Entrar com Apple) em '
         'Funções.',

@@ -91,7 +91,7 @@ class POSApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'Comanda Rápida',
+      title: 'Comanda Eletrônica Grátis',
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
       localizationsDelegates: const [

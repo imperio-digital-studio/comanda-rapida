@@ -312,7 +312,7 @@ class SnapshotCoordinator {
       await _ref.read(shareFilesProvider)(
         [XFile(zip.path, mimeType: 'application/zip')],
         subject: p.basename(zip.path),
-        text: 'Backup completo da Comanda Rápida',
+        text: 'Backup completo da Comanda Eletrônica Grátis',
         sharePositionOrigin: shareOrigin,
       );
     } finally {

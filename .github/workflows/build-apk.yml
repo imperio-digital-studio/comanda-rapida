@@ -1,8 +1,8 @@
-name: Compilar APK (Comanda Rápida)
+name: Compilar APK (Comanda Eletrônica Grátis)
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Teste no emulador (Comanda Rápida)"]
+    workflows: ["Teste no emulador (Comanda Eletrônica Grátis)"]
     types: [completed]
     branches: [main]
 concurrency:
@@ -51,12 +51,12 @@ jobs:
             build/app/outputs/flutter-apk/app-offline-release.apk
             build.log
           if-no-files-found: ignore
-      - name: Publicar APK na Release v1.0.2
+      - name: Publicar APK na Release v1.0.3
         if: success() && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp build/app/outputs/flutter-apk/app-offline-release.apk comanda-rapida-v1.0.2.apk
-          gh release view v1.0.2 >/dev/null 2>&1 || gh release create v1.0.2 --title "Comanda Rápida v1.0.2" --notes "Todas as telas e textos internos traduzidos para português do Brasil. App grátis de comanda e caixa offline para lanchonetes e pequenos restaurantes. Império Digital. Baixe o APK abaixo e instale no Android."
-          gh release upload v1.0.2 comanda-rapida-v1.0.2.apk --clobber
+          cp build/app/outputs/flutter-apk/app-offline-release.apk comanda-rapida-v1.0.3.apk
+          gh release view v1.0.3 >/dev/null 2>&1 || gh release create v1.0.3 --title "Comanda Eletrônica Grátis v1.0.3" --notes "Nome novo: Comanda Eletrônica Grátis (antes Comanda Rápida) — pedidos, mesas e caixa (PDV) sem internet para lanchonete, bar e restaurante, sem mensalidade. Doação pela campanha única da Império Digital, com QR Code no app. Baixe o APK abaixo e instale no Android."
+          gh release upload v1.0.3 comanda-rapida-v1.0.3.apk --clobber
 

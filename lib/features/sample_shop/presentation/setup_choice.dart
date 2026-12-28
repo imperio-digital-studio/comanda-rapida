@@ -11,7 +11,7 @@ import 'package:pos_app/features/onboarding/domain/country_default.dart';
 import 'package:pos_app/features/sample_shop/data/sample_shop_data.dart';
 import 'package:pos_app/features/sample_shop/data/sample_shop_loader.dart';
 
-const kSetupChoiceTitle = 'Bem-vindo à Comanda Rápida';
+const kSetupChoiceTitle = 'Bem-vindo à Comanda Eletrônica Grátis';
 const kSetupChoiceSubtitle = 'Como você quer começar?';
 const kSetUpMyShop = 'Configurar minha loja';
 const kSetUpMyShopMeans = "Digite o nome, o país e o imposto da sua loja.";
